@@ -1,0 +1,6 @@
+@import '@fontsource-variable/nunito';
+@import '@fontsource/alegreya/cyrillic-800.css';
+@import '@fontsource/alegreya/latin-800.css';
+body { margin: 0; background: #143f3a; color: #fff3ce; font: 700 16px 'Nunito Variable', sans-serif }
+#app { display: grid; place-content: center; min-height: 100dvh; text-align: center }
+h1 { font: 800 3rem Alegreya, serif; margin: 0 }

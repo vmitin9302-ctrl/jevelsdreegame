@@ -1,0 +1,146 @@
+[
+  {
+    "id": "valley",
+    "file": "public/assets/art/valley.webp",
+    "size": [
+      900,
+      1800
+    ],
+    "transparent": false,
+    "purpose": "Главная, загрузка и фон уровней",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Portrait full-bleed 1:2 illustration, no characters. One enchanting sunlit magical farm in a lush high mountain valley. Upper 35 percent is beautiful open, rich gradient of cerulean and turquoise sky with soft wisps of clouds, framed by hanging apple branches, pink blossom clusters and glowing flecks on both edges, open center for future title. Middle distance has warm glowing apricot sunset on the left horizon, rolling hills, waterfalls and a very distinct idyllic stone windmill with terracotta pointed roof and moss to the RIGHT, pretty cottage on left, curving tiny sparkling blue stream and stepping stones in the meadow. Bottom third foreground is a close terrace of tall lively wildflowers, big green leaves and mushrooms framing an open grassy space for an added character. Strong depth, welcoming masterful painterly landscape, joyful summer, sparkling sunlight.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "meadow",
+    "file": "public/assets/art/meadow.webp",
+    "size": [
+      900,
+      1800
+    ],
+    "transparent": false,
+    "purpose": "Карта фермы",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Portrait full-bleed 1:2 illustration, raised isometric aerial view looking DOWN onto a broad playable magical farm meadow. No horizon, no structures, no buildings, no people or animals. The center 80 percent is open rolling fresh apple-green grass for placing farm buildings, a winding thin tan dirt path snaking in soft S down from the top to bottom, small wildflower specks and subtle stepping stones, tiny rocky ledges. Dense lovingly detailed pines, blossom trees, terraced rocks and bright teal water along left and right margins only, stream tumbling down a rock at top right, tiny wooden bridge, misty distant forest at top. Rich pools of dappled sunlight. Landscape fills frame.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "gems",
+    "file": "public/assets/art/gems.webp",
+    "size": [
+      1200,
+      1200
+    ],
+    "transparent": true,
+    "purpose": "Самоцветы, спецфигуры и предметы",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Square 4 columns x 4 rows of chunky, bold, luminous candy gemstones and icons, legible at 40px. Each item fills 82% cell width, dark saturated beveled rim, faceted deep inner reflections, crisp specular glints. ROW 1 left to right: scarlet ruby heart, bright sapphire blue round gem, emerald green square gem, honey yellow diamond rhombus gem. ROW 2: purple amethyst hexagon gem, vivid tangerine orange teardrop gem, magical striped rainbow pearl, round charcoal bomb with a lit gold fuse. ROW 3: cracked frosty pale blue translucent ice cube, bright red delicious apple with green leaf, embossed golden coin, five-point golden star. ROW 4: ceremonial wooden mallet with brass, two swirling curved turquoise arrows, round golden pocket watch with hands, brilliant white and gold four-point magical sparkle with tiny particles.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "buttons",
+    "file": "public/assets/art/buttons.webp",
+    "size": [
+      1024,
+      1536
+    ],
+    "transparent": true,
+    "purpose": "Кнопки и ресурсы интерфейса",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Portrait UI kit of exactly SIX empty wooden horizontal oblong rounded capsule BUTTONS, stacked vertically in a SINGLE COLUMN of SIX equally tall rows. All six same wide 5:1 aspect ratio width 90% canvas, height 12% canvas. Smooth luminous subtly carved inset face, thick beveled raised gold rim, clean unadorned blank central 80% for future text overlay, tiny decorative leaves on ends, satisfying chunky mobile game buttons. Top to bottom 1 emerald green, 2 warm deep caramel wood grain, 3 royal plum purple, 4 light creamy vanilla parchment, 5 amber honey gold, 6 deep petrol teal. Completely blank, no markings.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "panel",
+    "file": "public/assets/art/panel.webp",
+    "size": [
+      1080,
+      1200
+    ],
+    "transparent": true,
+    "purpose": "Окна, панели и рамка",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. A single nearly square tall empty warm pale ivory parchment UI panel for a premium mobile fantasy game. Covers 96 percent of the transparent canvas. All corners rounded, very narrow dimensional carved honey wood frame trimmed in warm brass and fine golden inlay, elegant tiny leaves and small pink wildflowers curling round outside corners only. Clean light center for text occupies 90% of total panel area, subtle parchment paper texture, no lines or information, front view perfectly straight.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "board",
+    "file": "public/assets/art/board.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "Подложка игрового поля",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Single square puzzle board, front view perfectly flat and straight. Occupies full square canvas. Smooth muted deep ocean teal velvety surface for placing gemstones, lightly mottled handpainted teal texture, subtly lighter in center. Absolutely empty, no grid or contents! Slim rounded carved walnut frame inset with brass fillet, small leaf motif with emerald rivets in four corners, thin uniform border less than 4 percent wide. Transparent outside the rounded corners.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "icons",
+    "file": "public/assets/art/icons.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "Навигация и эффекты",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Square 4x4 grid. Large tactile cute UI icons for a premium fantasy farm game. Each item has a rich walnut edge and brass outline. Order row 1: round settings gear, rustic farmhouse, lilac canvas tool satchel, wooden left arrow. Row 2: round red close X button, green checkmark button, creamy scroll list tied with red ribbon, gold padlock. Row 3: bright yellow sun, bone white music double note, golden small trumpet, plump rose pink flower. Row 4: two white feathered wings, red ribbon gift box, white horizontal double arrow pointing left and right, brilliant gold and white starburst explosion.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "friends",
+    "file": "public/assets/art/friends.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "Персонажи для костной анимации",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Wide 3:2 rectangular sheet with exactly SIX separate parts in 3 equal columns and 2 equal rows. Front facing, very appealing expressive cartoon storybook characters. TOP LEFT: a complete adorable young adult woman gardener, huge warm hazel eyes, freckles, big delighted smile, wavy flowing chestnut hair, flower trimmed yellow straw hat with teal bow, white puff blouse, deep green overalls and leather belt with tiny tools. Both arms relaxed near waist, portrait cut off at hips. TOP MIDDLE: small adorable hovering ivory fox spirit companion with large amber eyes, pointy mint tipped ears, tiny green sprouting leaf on head, two tiny floating paws, glowing golden collar, no wings. TOP RIGHT: single long mint and gold feathered fairy wing extending diagonally upper right, detached. BOTTOM LEFT: separate white puffy short sleeve with bare bent forearm and hand waving hi, fingertips pointing up, base at bottom. BOTTOM MIDDLE: detached golden watering can tilted left, decorated with green leaves. BOTTOM RIGHT: detached beautiful bouquet of pink and cream wildflowers tied with turquoise bow. Objects entirely separate.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "logo",
+    "file": "public/assets/art/logo.webp",
+    "size": [
+      1536,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "Титульный логотип и иконка",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. One compact beautiful illustrated game logotype with only the exact words “Jevels Dree”, spelled J e v e l s (with v) D r e e. Big chunky hand lettered whimsical storybook serif, upright yet playful with curved swashes. Two lines, top 'Jevels' and bottom 'Dree'. Thick ivory to golden yellow lettering with layered burnished chestnut 3D bevel extrusion and fine dark plum silhouette for readability over sky. Large sparkling emerald faceted gem, bright green foliage, a few pink wildflowers surrounding the words, antique gold flourishes. Letters dominate. No plaque, no scenery. Isolated on transparent canvas.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "farm0",
+    "file": "public/assets/art/farm0.webp",
+    "size": [
+      1536,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "Стадии объектов 1–4",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Rectangular 4:3 sprite sheet EXACTLY 4 columns by 3 rows. Twelve charming detailed little isometric game buildings seen from 35 degrees above with tiny grassy foundations. The FOUR columns always show these subjects in this order: orange roof cottage, blue stone wishing well, apple tree, red barn. Repeat those 4 subjects in the exact same order each row, making them progressively more elaborate. First row four simple small rustic versions, second row four improved colorful versions with flowers and details, third row four deluxe fairytale ornate versions with bright gold embellished roofs and details, magical blossoms. Consistent vantage and size.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "farm1",
+    "file": "public/assets/art/farm1.webp",
+    "size": [
+      1536,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "Стадии объектов 5–8",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Rectangular 4:3 sprite sheet EXACTLY 4 columns by 3 rows. Twelve charming detailed little isometric game buildings seen from 35 degrees above with tiny grassy foundations. The FOUR columns always show these subjects in this order: traditional four-sail windmill, chicken with coop, fenced carrot plot, beehive. Repeat those 4 subjects in the exact same order each row, making them progressively more elaborate. First row four simple small rustic versions, second row four improved colorful versions with flowers and details, third row four deluxe fairytale ornate versions with bright gold embellished roofs and details, magical blossoms. Consistent vantage and size.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  },
+  {
+    "id": "farm2",
+    "file": "public/assets/art/farm2.webp",
+    "size": [
+      1536,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "Стадии объектов 9–12",
+    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Rectangular 4:3 sprite sheet EXACTLY 4 columns by 3 rows. Twelve charming detailed little isometric game buildings seen from 35 degrees above with tiny grassy foundations. The FOUR columns always show these subjects in this order: glass greenhouse, flock of sheep, lily fountain, enchanted gazebo. Repeat those 4 subjects in the exact same order each row, making them progressively more elaborate. First row four simple small rustic versions, second row four improved colorful versions with flowers and details, third row four deluxe fairytale ornate versions with bright gold embellished roofs and details, magical blossoms. Consistent vantage and size.",
+    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+  }
+]
