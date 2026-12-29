@@ -1,6 +1,6 @@
 # Jevels Dree · Яблоневый ручей
 
-[**Открыть игру**](https://vmitin9302-ctrl.github.io/jevelsdreegame/) · [Снимки, видео и FAQ](https://vmitin9302-ctrl.github.io/jevelsdreegame/about/) · [Отчёт 1.3](docs/REPORT-1.3.md) · [Аудит 1.2](docs/AUDIT.md) · [Выпуски](https://github.com/vmitin9302-ctrl/jevelsdreegame/releases) · [История изменений](CHANGELOG.md) · [Сборки](https://github.com/vmitin9302-ctrl/jevelsdreegame/actions/workflows/pages.yml)
+[**Открыть игру**](https://vmitin9302-ctrl.github.io/jevelsdreegame/) · [Снимки, видео и FAQ](https://vmitin9302-ctrl.github.io/jevelsdreegame/about/) · [Отчёт 1.4](docs/REPORT-1.4.md) · [Отчёт 1.3](docs/REPORT-1.3.md) · [Аудит 1.2](docs/AUDIT.md) · [Выпуски](https://github.com/vmitin9302-ctrl/jevelsdreegame/releases) · [История изменений](CHANGELOG.md) · [Сборки](https://github.com/vmitin9302-ctrl/jevelsdreegame/actions/workflows/pages.yml)
 
 ![Мира и Искра в долине Яблоневого ручья](public/about/cover.webp)
 
@@ -11,6 +11,12 @@
   <img src="docs/screenshots/field20.webp" width="31%" alt="Встреча с хранителем">
   <img src="docs/screenshots/valley.webp" width="31%" alt="Ферма с питомцами">
 </p>
+
+## Радуга и эффекты в 1.4
+
+Соберите пять или больше кристаллов в одну линию. Коснитесь Радуги один раз для самого частого цвета. Для выбора другого цвета перетащите её на соседа или быстро коснитесь обоих. В «Школе» есть три отдельные практики с Радугой и урок двойной Радуги.
+
+При длинном каскаде коснитесь поля или нажмите «2×». В настройках можно включить «Меньше движения», отключить тряску и вибрацию, выбрать автоматическое, высокое или низкое качество эффектов.
 
 ## Что открылось в 1.3
 
@@ -49,16 +55,17 @@ npm run dev
 | `npm run typecheck` | Строгая проверка кода игры, Vitest и Playwright |
 | `npm test` | Vitest, правила, первые 200 полян и три дня экономики |
 | `npm run validate` | Двойная генерация 10 000 полян, проигрывание решений и 333 испытания |
-| `npm run balance` | 30 дней хозяйства и 150 реальных решений без графики |
+| `npm run balance` | Прогоны хозяйства на 30 и 90 дней, 300 решений, сравнение помощников |
 | `npm run build` | Строгие типы, Vite, лицензии, манифест кеша и service worker |
 | `npm run smoke` | Playwright с касаниями, мышью, полной главой и проверкой ошибок консоли |
 | `npm run benchmark` | Распределение времени генерации 10 000 полян. С аргументом `-- --compare` сверяются все результаты с исходным поиском |
 | `npm run startup` | Холодная загрузка на чистом профиле Chromium после сборки |
 | `npm run live` | Доступность опубликованной игры и четыре сквозных сценария. Переменная PLAY_URL позволяет проверить другой адрес |
 | `npm run packaging` | Проверка игровой графики, лицензий, страницы и карточки после сборки |
+| `npm run visual` | Время блокировки и интервалы перерисовки поля в шести сценах. Для предыдущего выпуска добавьте `-- каталог` |
 | `npm run soak` | 30 минут партий и замеры JS-памяти Chrome после сборки |
 | `npm run device` | Локальная страница для [измерений на устройстве](docs/QA.md) |
-| `npm run upgrade -- каталог` | Проверка перехода с распакованной 1.1.0 на текущий dist |
+| `npm run upgrade -- каталог` | Проверка перехода с распакованной предыдущей версии на текущий dist |
 | `npm run playtest -- каталог` | Локальный анализ [наблюдений и журналов](docs/PLAYTEST.md) |
 
 Для Playwright установите браузеры командой `npx playwright install chromium webkit firefox`. Для уже установленного Chrome задайте `PLAY_CHANNEL=chrome`. Чтобы проверять PWA, предварительно запустите локальную сборку. Пример для второго терминала PowerShell

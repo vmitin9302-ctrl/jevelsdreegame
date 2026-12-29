@@ -91,7 +91,7 @@ export class Field extends Phaser.Scene {
       const simple=!board.ice[i]&&v>=0&&v<10
       const p=simple?this.stones[i].setFrame(v).setDisplaySize(cell*.84,cell*.84)
         .setPosition(x(i),y(i)).setAlpha(1).setVisible(true):this.piece(v,i)
-      if (board.ice[i]&&p instanceof Phaser.GameObjects.Container) {
+      if (board.ice[i]&&'add' in p) {
         p.setScale(0.74)
         if (board.ice[i]===2) p.add(this.picture('gems',8,cell*1.18).setAlpha(0.52))
       }
