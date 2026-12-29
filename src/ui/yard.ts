@@ -1,3 +1,4 @@
+import { constructionScene } from './village'
 import { nursery as careConfig } from '../config/nursery'
 import { register,tend } from '../core/nursery'
 import { nursery } from './nursery'
@@ -31,7 +32,7 @@ export function progress(p:Save,now:number) {
   for(const gift of gifts)journalEntry('complete',p.level,gift.site)
   const {areas,looks}=unlocks(p)
   const visitor=visit(p,now)
-  if(gifts.length) return t.finished+' '+t.building[gifts[0].site]+(gifts[0].coins?' · +'+gifts[0].coins:'')
+  if(gifts.length) return constructionScene(gifts[0].site)||t.finished+' '+t.building[gifts[0].site]+(gifts[0].coins?' · +'+gifts[0].coins:'')
   if(areas.length) return t.opening+' '+t.zone[areas[0]]
   if(looks.length) return t.newDesign
   return visitor?t.event:''

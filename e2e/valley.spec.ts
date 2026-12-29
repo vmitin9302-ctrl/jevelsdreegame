@@ -158,3 +158,17 @@ test('G8 · награды книги и недели',async({page})=>{
   await expect(page.locator('[data-do=badge-0]')).toBeDisabled()
   expect((await data(page)).shop.owned).toContain(0)
 })
+
+test('G9 · первая просьба и новая глава',async({page})=>{
+  const p=initial()
+  p.level=31
+  await load(page,p)
+  await tap(page,'book')
+  await tap(page,'village')
+  await tap(page,'request-0')
+  expect((await data(page)).village.hedge).toBe(1)
+  await tap(page,'book')
+  await tap(page,'resume')
+  await tap(page,'prepare')
+  await expect(page.locator('.opening')).toContainText('Глава 2')
+})

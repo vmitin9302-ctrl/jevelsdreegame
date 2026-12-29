@@ -4,6 +4,8 @@ import { eventNumber,openEvent,closeEvent,rollover,type EventKey } from './core/
 import { calendarPanel,shareScore } from './ui/challenge'
 import { classes, practice } from './ui/school'
 import { awardGoal } from './core/collection'
+import { helpNeighbour,celebrate } from './core/village'
+import { village } from './ui/village'
 import { album } from './ui/album'
 import { market } from './ui/market'
 import { trade } from './core/market'
@@ -265,6 +267,14 @@ root.onclick=async event=>{
       }
       overlay(market(p,Date.now()))
       root.querySelector('.market .folio')?.scrollTo(0,y)
+      break
+    }
+    case 'village':case 'request':case 'festival':{
+      if(name==='request'?helpNeighbour(p,+value):name==='festival'&&celebrate(p,Date.now())){
+        save()
+        cue('reward')
+      }
+      overlay(village(p,Date.now()))
       break
     }
     case 'album':case 'badge':case 'weekgoal':{

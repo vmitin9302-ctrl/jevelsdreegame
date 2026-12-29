@@ -18,6 +18,7 @@ export function journal(p:Save){
     ${button('calendar','Вызовы дня и недели','plum')}
     ${button('market','Звёздный путь и лавка')}
     ${button('album','Книга долины','wood')}
+    ${button('village','Соседи и праздники','plum')}
     <h3>Мастерство · ${p.story.crowns.length}</h3><p>Заработай три звезды, затем пройди эту поляну снова без инструментов, облегчения, питомца и докупки ходов.</p>
     <p>${gem(11)} ${total} · До следующего рубежа ${starStep-total%starStep}</p>
     ${button('levels','Карта полян','wood')}${button('manual','Энциклопедия','wood')}

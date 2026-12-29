@@ -4,7 +4,7 @@ import { orders,recipes } from '../config/farmGoods'
 import { mergeFields } from './homestead'
 import type { Save } from './save'
 
-export const season=(now:number)=>seasonList[Math.floor(now/rules.day/c.days)%seasonList.length]
+export const season=(now:number)=>seasonList[Math.floor((now/rules.day+3)/c.days)%seasonList.length]
 export const gardenState=()=>({day:-1,visits:0,layout:Array<number>(zones.length*c.slots).fill(-1),spec:[0,0]})
 export function readGarden(v:ReturnType<typeof gardenState>|undefined){
   const s=mergeFields(gardenState(),v)

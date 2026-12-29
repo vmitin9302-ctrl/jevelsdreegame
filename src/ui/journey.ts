@@ -1,3 +1,4 @@
+import { chapterScene,levelVoice } from './village'
 import { finalScene } from './story'
 import { finale } from '../config/story'
 import { price, rewards, tools, toolsConfig, type Tool } from '../config/economy'
@@ -43,7 +44,7 @@ export function ready(p:Save,l:Level,kit:Tool[],easy:boolean,fresh:boolean) {
   const canHelp=p.lostAt===n&&p.failures>=journey.helpAt
   const list=selectable(p).map(k=>button('kit-'+k,`<span class="sr">${toolNames[k]} · ${kit.includes(k)?t.on:t.off}</span>`+gem(toolsConfig[k].image)+(p.inventory[k]+bonus[k]),
     kit.includes(k)?'green':'wood dim',p.inventory[k]+bonus[k]===0)).join('')
-  return `${friends()}${panel(`<h2>${t.zone} ${n}</h2><div class="goal">${goal(l)} × ${l.amount}</div>
+  return `${chapterScene(n)||friends()}${panel(`<h2>${t.zone} ${n}</h2><div class="goal">${goal(l)} × ${l.amount}</div>
     <h3>${label(l)}</h3><p>${t.left} · ${l.turns+bonus.turns+(easy?journey.helpTurns:0)}</p>
     <small>${bonusLine(bonus)}</small>
     <small>${t.threshold} · <b>${gem(11)}2 ≥ ${Math.ceil(l.turns*rewards.starsAt[0])} · ${gem(11)}3 ≥ ${Math.ceil(l.turns*rewards.starsAt[1])}</b></small>
@@ -56,7 +57,7 @@ export function outcome(p:Save,level:Level,prize:Prize,final=false) {
   if(final)return finalScene(false)
   const canBuy=p.round&&!p.round.revived
   const n=level.number
-  const bonus=n===5?t.nearFarm:n===8?t.helloPet:''
+  const bonus=n===5?t.nearFarm:n===8?t.helloPet:levelVoice(n)
   return `${friends()}${panel(prize?`<h2>${t.win}</h2>
     <div class="rating">${[1,2,3].map(i=>`<span class="${i>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
     <h3>${t.zone} ${n} ${t.finished}</h3><div class="goal">${gem(10)} +${prize.coins}</div>

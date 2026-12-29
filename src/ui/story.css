@@ -27,3 +27,8 @@
 @keyframes sit { 25%,55% { transform:scale(1.05,.76) } }
 @keyframes twirl { 0%,45% { rotate:0deg } 85%,100% { rotate:360deg } }
 @keyframes jumpPet { 18% { translate:0 -24% } 35% { translate:0 0 } }
+.opening { width:86cqw; height:17cqh; background:center/cover; display:flex; align-items:end; color:#fffbe4; text-shadow:0 .3cqw .6cqw #241710; border-radius:6cqw; font:800 5cqw Alegreya,serif; padding:1.5cqw; margin-bottom:-3cqh; overflow:hidden }
+.opening b { background:url('/assets/art/buttons.webp') center 20% /100% 600%; padding:2cqw 4cqw; flex:1 }
+.opening .sprite { width:16cqw; height:16cqw }
+.building-scene { display:flex; flex-shrink:0; align-items:center; width:23cqw }
+.building-scene .building,.building-scene>.sprite { width:11cqw; height:11cqw }
