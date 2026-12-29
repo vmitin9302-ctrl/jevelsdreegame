@@ -1,93 +1,112 @@
 import { appleRows, cycle, lessons, solverChoices, steps, type Plan } from '../config/levels'
+import { lessonsAt, schedule } from '../config/levelTemplates'
 import { cells, size } from '../config/tuning'
-import { Apple, draw, fresh, moves, row, type Board, type Pair } from './board'
+import { Apple, draw, fresh, moves, row, special, type Board, type Pair } from './board'
 import { play, type Result } from './play'
 import { next } from './random'
+import { decorate, required, template, type Template } from './templates'
+import { masked } from './terrain'
+import { matches } from './matches'
 
-export type Level = Plan & { number:number; salt:number; target:number; board:Board; solution:Pair[] }
+export type Level=Plan&{number:number; salt:number; target:number; board:Board; solution:Pair[]; design:Template}
 
-export function plan(number: number): Plan {
-  if (!Number.isSafeInteger(number) || number < 1) throw new Error('Неверный номер поляны')
-  if (number <= lessons.length) return lessons[number-1]
-  const goal = cycle[(number-1) % cycle.length]
-  const step = steps.filter(s => s.start <= number).at(-1)!
-  const seed = next(Math.imul(number,0x9e3779b1) ^ Math.floor(number / 2**32))
-  return { seed, goal, amount:step[goal], turns:step.turns, palette:step.palette, double:step.double }
+export function plan(number:number):Plan {
+  if(!Number.isSafeInteger(number)||number<1)throw new Error('Неверный номер поляны')
+  if(number<=lessons.length)return lessons[number-1]
+  const goal=cycle[(number-1)%cycle.length]
+  const step=steps.filter(s=>s.start<=number).at(-1)!
+  const seed=next(Math.imul(number,0x9e3779b1)^Math.floor(number/2**32))
+  const intro=lessonsAt[number]!==undefined
+  return {seed,goal,amount:step[goal],turns:step.turns+(intro?schedule.bonus:0),palette:step.palette,double:step.double}
 }
-
-function layout(p: Plan, salt: number) {
-  const b = fresh(next(p.seed ^ Math.imul(salt,0x85ebca6b)),p.palette)
-  const target = draw(b)
-  if (p.goal === 'ice') {
-    for (let n = 0; n < p.amount-p.double; n++) {
-      let i = draw(b,cells)
-      while (b.ice[i]) i = (i+1) % cells
-      b.ice[i] = n < p.double ? 2 : 1
+export function layout(number:number,salt:number,trial=false):Level {
+  const p=plan(number),seed=trial?next(p.seed^0x5da1):p.seed
+  const design=template(number,seed,p.turns,trial)
+  const b=fresh(next(seed^Math.imul(salt,0x85ebca6b)),p.palette)
+  const target=draw(b)
+  const goal=design.quest==='dual'?'gem':design.covers.includes('nest')?'apple':p.goal
+  const baseAmount=goal!==p.goal?1:p.amount
+  const amount=required(design.quest,baseAmount)
+  if(design.quest==='normal'&&goal==='ice') {
+    for(let n=0;n<amount-p.double;n++) {
+      let i=draw(b,cells)
+      while(b.ice[i])i=(i+1)%cells
+      b.ice[i]=n<p.double?2:1
     }
   }
-  if (p.goal === 'apple') {
-    const start = draw(b,size-p.amount+1)
-    for (let n = 0; n < p.amount; n++) {
-      const x = start + n
-      const y = appleRows.start[p.amount] + draw(b,appleRows.spread)
-      b.tiles[x + size*y] = Apple
+  if(design.quest==='normal'&&goal==='apple') {
+    const start=draw(b,size-amount+1)
+    for(let n=0;n<amount;n++){
+      const y=appleRows.start[amount]+draw(b,appleRows.spread)
+      b.tiles[start+n+size*y]=Apple
     }
   }
-  return { board:b, target }
+  decorate(b,design,number,seed)
+  return {...p,goal,amount,seed,design,board:b,target,number,salt,solution:[]}
 }
-
-export function gain(level: Pick<Level,'goal'|'target'>, result: Result) {
-  switch (level.goal) {
-    case 'gem': return result.gems[level.target]
-    case 'ice': return result.frost
-    case 'apple': return result.apples
-    case 'score': return result.points
+export function gain(level:Pick<Level,'goal'|'target'|'design'>,result:Result){
+  if(level.design.quest!=='normal'&&level.design.quest!=='dual')return result.quest
+  switch(level.goal) {
+    case 'gem':return result.gems[level.target]
+    case 'ice':return result.frost
+    case 'apple':return result.apples
+    case 'score':return result.points
   }
 }
-
-function appleDepth(b: Board) {
-  let y = 0
-  b.tiles.forEach((v,i) => { if (v === Apple) y += row(i) })
-  return y
+export function cleared(level:Level,board:Board,progress:number) {
+  const weed=level.design.quest==='dual'||level.number===11
+  return progress>=level.amount && (!weed||!board.field?.blocks.some(b=>b?.kind==='grass'))
 }
-
-// A witness is a sequence of ordinary swaps, checked by the actual game reducer.
-export function solve(level: Level): Pair[] | null {
-  let board = level.board
-  let left = level.amount
-  const route: Pair[] = []
-  for (let turn = 0; turn < level.turns; turn++) {
-    const options = moves(board.tiles)
-    if (!options.length) break
-    let best = -Infinity
-    let chosen = options[0]
-    let result: Result | undefined
-    for (let index = 0; index < Math.min(solverChoices,options.length); index++) {
-      const pair = options[(board.seed + index) % options.length]
-      const r = play(board,pair)!
-      const progress = gain(level,r)
-      const depth = level.goal === 'apple' ? appleDepth(r.board) : 0
-      const value = progress*10000 + depth*100 + r.points
-      if (value > best) {
-        best = value
-        chosen = pair
-        result = r
-      }
-      if (progress >= left) break
+function rank(level:Level,r:Result) {
+  let value=gain(level,r)*10000+r.points
+  const f=r.board.field
+  if(level.goal==='apple'||f?.quest==='rescue'){
+    let depth=0
+    for(let i=0;i<cells;i++)if(r.board.tiles[i]===Apple)depth+=row(i)
+    value+=depth*115
+  }
+  if(f?.quest==='keeper')value+=f.phase*1000
+  if(f)for(const s of r.steps)value+=s.damaged.length*(f.quest==='dual'||f.quest==='rescue'?2400:85)
+  return value
+}
+export function choice(level:Level,b:Board,remaining:number,deep=false,hint=false) {
+  const options=moves(b)
+  let best:{pair:Pair;result:Result;value:number}|undefined
+  const count=hint?options.length:Math.min(options.length,solverChoices+(deep?2:0))
+  const offset=hint?0:b.seed%options.length
+  for(let i=0;i<count;i++) {
+    const pair=options[(i+offset)%options.length]
+    const result=play(b,pair)!
+    const enough=cleared(level,result.board,level.amount-remaining+gain(level,result))
+    let value=rank(level,result)
+    if(hint&&pair.some(k=>special(b.tiles[k])))value+=200
+    if(deep && !enough && i<2){
+      const follow=moves(result.board,true)[0]
+      if(follow)value+=rank(level,play(result.board,follow)!)*0.45
     }
-    route.push(chosen)
-    board = result!.board
-    left -= gain(level,result!)
-    if (left <= 0) return route
+    if(!best||value>best.value)best={pair,result,value}
+    if(enough)return {pair,result,value}
+  }
+  return best
+}
+export function solve(level:Level,deep=false):Pair[]|null {
+  let board=level.board,progress=0
+  const route:Pair[]=[]
+  for(let turn=0;turn<level.turns;turn++){
+    const action=choice(level,board,level.amount-progress,deep)
+    if(!action)return null
+    route.push(action.pair)
+    board=action.result.board
+    progress+=gain(level,action.result)
+    if(cleared(level,board,progress))return route
   }
   return null
 }
-
-export function generate(number: number): Level {
-  const p = plan(number)
-  for (let salt = 0; ; salt++) {
-    const level: Level = { ...p, ...layout(p,salt), number, salt, solution:[] }
-    const solution = solve(level)
-    if (solution) return { ...level, solution }
+export function generate(number:number,trial=false):Level {
+  for(let salt=0;;salt++){
+    const level=layout(number,salt,trial)
+    if(matches(masked(level.board.tiles,level.board.field)).clear.size)continue
+    const solution=solve(level)??solve(level,true)
+    if(solution)return {...level,solution}
   }
 }

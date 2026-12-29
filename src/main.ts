@@ -1,11 +1,12 @@
 import { price, tools, toolsConfig, type Tool } from './config/economy'
-import { goalNames, title, toolDescription, toolNames } from './content/story'
-import { tips } from './content/tips'
+import { title, toolDescription, toolNames } from './content/story'
 import { generate, type Level } from './core/levels'
 import { initial, restore, upgrade } from './core/save'
 import { power } from './core/round'
 import { button, friends, gem, icon, panel, roundButton, wallet } from './ui/components'
-import { match, targetImage, type Prize } from './ui/match'
+import { guide } from './content/ru'
+import { goal, label, lesson, reference } from './ui/guide'
+import { match, type Prize } from './ui/match'
 import './ui/style.css'
 
 import { animateActors } from './ui/actors'
@@ -60,14 +61,16 @@ function home() {
   ${button('farm',icon(1)+'Ферма','wood')}</div></nav>`,'home','hello')
 }
 
-function prepare(n=p.level) {
+function prepare(n=p.level,trial=false) {
   if(progress(p,Date.now())) save()
-  level=generate(n)
+  level=generate(n,trial)
+  const fresh=!p.land.visited.includes(n)
+  if(fresh&&level.design.lesson){p.land.visited.push(n);save()}
   const bonus=bonuses(p,n)
-  screen(`${friends()}${panel(`<h2>Поляна ${n}</h2><div class="goal">${gem(targetImage(level))} × ${level.amount}</div>
-    <h3>${goalNames[level.goal]}</h3><p>Ходов в запасе · ${level.turns+bonus.turns}</p>
+  screen(`${friends()}${panel(`<h2>Поляна ${n}</h2><div class="goal">${goal(level)} × ${level.amount}</div>
+    <h3>${label(level)}</h3><p>Ходов в запасе · ${level.turns+bonus.turns}</p>
     <small>${bonusLine(bonus)}</small>
-    <p>${tips[n-1] ?? 'Каждая новая поляна возвращает долине немного волшебства.'}</p>
+    ${lesson(level,fresh)}
     ${button('start','Начать')}${button('home','В меню','wood')}`)}`,'dialog')
 }
 
@@ -101,7 +104,7 @@ function settings(paused:boolean) {
     ${button('sound',icon(10)+'Звуки · '+(p.sound?'вкл':'выкл'),'wood')}
     ${button('music',icon(9)+'Музыка · '+(p.music?'вкл':'выкл'),'wood')}
     ${import.meta.env.PROD && !paused?`<small id="offline">${offline}</small>`:''}
-    ${debug}${button('resume',paused?'Продолжить':'Готово')}
+    ${button('manual',guide.rules,'plum')}${debug}${button('resume',paused?'Продолжить':'Готово')}
     ${paused?button('home','Выйти в меню','plum'):''}`)
   root.querySelector('.overlay')?.remove()
   root.insertAdjacentHTML('beforeend',`<div class="overlay">${body}</div>`)
@@ -110,7 +113,7 @@ function settings(paused:boolean) {
 function levels(last=p.level) {
   const start=Math.max(1,last-8)
   const list=Array.from({length:last-start+1},(_,i)=>button('level-'+(start+i),String(start+i),'wood')).join('')
-  screen(panel(`<h2>Поляны</h2><div class="levels">${list}</div>
+  screen(panel(`<h2>Поляны</h2><div class="levels">${list}</div>${last>=30?button('trial-'+(Math.floor(last/30)*30),guide.try):''}
     <div class="shortcuts">${button('page-'+(start-1),'Раньше','plum',start===1)}
     ${button('page-'+Math.min(last+9,p.level),'Дальше','plum',last===p.level)}</div>${button('home','В меню')}`))
 }
@@ -127,7 +130,7 @@ root.onclick=async event=>{
   switch (name) {
     case 'home': home(); break
     case 'prepare': prepare(); break
-    case 'retry': prepare(level.number); break
+    case 'retry': prepare(level.number,level.design.quest==='trial'); break
     case 'levels': levels(); break
     case 'page': levels(+value); break
     case 'level': prepare(+value); break
@@ -140,6 +143,11 @@ root.onclick=async event=>{
       break
     case 'start': setAudio(p,'level'); dispose=await match(root,p,level,save,finish); break
     case 'settings': settings(false); break
+    case 'manual':
+      root.querySelector('.overlay')?.remove()
+      root.insertAdjacentHTML('beforeend',reference(!!dispose))
+      break
+    case 'trial': prepare(+value,true);break
     case 'leave':
     case 'pause': settings(true); break
     case 'resume': root.querySelector('.overlay')?.remove(); break

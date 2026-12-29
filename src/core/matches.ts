@@ -1,4 +1,4 @@
-import { cells, size } from '../config/tuning'
+import { size } from '../config/tuning'
 import { Bomb, Column, Rainbow, Row, color } from './board'
 
 type Run = { indices: number[]; direction: number }
@@ -32,17 +32,22 @@ export function matches(t: number[], preferred: number[] = []): Hits {
   const groups = runs(t)
   const clear = new Set<number>()
   const spawn = new Map<number, number>()
-  const direction = new Uint8Array(cells)
-  for (const g of groups) for (const i of g.indices) {
-    clear.add(i)
-    direction[i] |= g.direction
-  }
-  for (const { indices, direction: line } of groups) {
-    const cross = indices.find(i => direction[i] === (Row | Column))
-    if (indices.length < 4 && cross === undefined) continue
-    const at = cross ?? preferred.find(i => indices.includes(i)) ?? indices[Math.floor(indices.length/2)]
-    const type = indices.length >= 5 ? Rainbow : cross !== undefined ? Bomb : line
-    if (type > Math.floor((spawn.get(at) ?? 0)/10)) spawn.set(at, type*10 + color(t[at]))
+  for(const group of groups)for(const i of group.indices)clear.add(i)
+  while(groups.length) {
+    const first=groups.pop()!
+    const cluster=new Set(first.indices)
+    let longest=first,cross:number|undefined
+    for(const i of cluster)for(let k=groups.length-1;k>=0;k--) {
+      if(!groups[k].indices.includes(i))continue
+      cross??=i
+      const [run]=groups.splice(k,1)
+      if(run.indices.length>longest.indices.length)longest=run
+      for(const j of run.indices)cluster.add(j)
+    }
+    if(longest.indices.length<4 && cross===undefined)continue
+    const at=preferred.find(i=>cluster.has(i))??cross??longest.indices[Math.floor(longest.indices.length/2)]
+    const type=longest.indices.length>=5?Rainbow:cross!==undefined?Bomb:longest.direction
+    spawn.set(at,type*10+color(t[at]))
   }
   return { clear, spawn }
 }

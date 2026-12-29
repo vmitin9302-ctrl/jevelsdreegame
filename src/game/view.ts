@@ -1,4 +1,5 @@
 import Phaser from 'phaser'
+import { decorateBoard,puppet } from './decals'
 import { combos, size } from '../config/tuning'
 import { Apple, Bomb, Column, Rainbow, Row, col, color, kind, row, type Board, type Pair } from '../core/board'
 import type { Result, Step } from '../core/play'
@@ -14,13 +15,13 @@ export class Field extends Phaser.Scene {
   private suggest?: Phaser.Time.TimerEvent
   private rings: Phaser.GameObjects.Image[] = []
   private ready: () => void
-  constructor(ready: () => void) {
+  constructor(ready: () => void,readonly reduced=false) {
     super('field')
     this.ready = ready
   }
   preload() {
-    for (const key of ['gems','icons'])
-      this.load.spritesheet(key,`./assets/art/${key}.webp`,{frameWidth:224,frameHeight:224})
+    for (const [key,frame] of Object.entries({gems:224,icons:224,blocks:256,riddles:256}))
+      this.load.spritesheet(key,`./assets/art/${key}.webp`,{frameWidth:frame,frameHeight:frame})
   }
   create() { this.ready() }
 
@@ -51,13 +52,14 @@ export class Field extends Phaser.Scene {
         p.setScale(0.74)
         if (board.ice[i]===2) p.add(this.picture('gems',8,cell*1.18).setAlpha(0.52))
       }
-      if (enter) {
+      if (enter&&!this.reduced) {
         const scale = p.scale
         p.setScale(0)
         this.tweens.add({ targets:p, scale, duration:250, delay:row(i)*25, ease:'Back.out' })
       }
       return p
     })
+    decorateBoard(this,board,cell,this.reduced)
   }
 
   clearHint() {
@@ -75,7 +77,7 @@ export class Field extends Phaser.Scene {
       for (const i of cells) {
         const light = this.picture('icons',15,cell*1.16).setPosition(x(i),y(i)).setDepth(-1)
         this.rings.push(light)
-        this.tweens.add({ targets:light, alpha:0.3, duration:480, yoyo:true, repeat:-1 })
+        if(!this.reduced)this.tweens.add({ targets:light, alpha:0.3, duration:480, yoyo:true, repeat:-1 })
       }
     })
   }
@@ -117,7 +119,22 @@ export class Field extends Phaser.Scene {
     }
   }
 
+  fast() {
+    this.time.timeScale=15
+    this.tweens.timeScale=15
+  }
   async animate(pair:Pair|null, result:Result|null) {
+    const speed=this.reduced?30:Math.max(1,((pair?120:0)+(result?.steps.length??0)*425)/275)
+    this.tweens.timeScale=this.time.timeScale=speed
+    try {
+      await this.playSteps(pair,result)
+    } finally { this.time.timeScale=this.tweens.timeScale=1 }
+  }
+  private async playSteps(pair:Pair|null,result:Result|null) {
+    if(this.reduced) {
+      if(result){cue(result.steps[0]?.combo??'pop');this.draw(result.board)}
+      return
+    }
     this.clearHint()
     if (pair) {
       for (const [i,j] of [pair,[pair[1],pair[0]]]) {
@@ -127,7 +144,13 @@ export class Field extends Phaser.Scene {
     }
     if (!result) return
     for (const step of result.steps) {
-      this.draw({...result.board,tiles:step.tiles,ice:step.ice})
+      this.draw({...result.board,tiles:step.tiles,ice:step.ice,field:step.field})
+      if(step.damaged.length) {
+        cue('layer')
+        for(const i of step.damaged)this.tweens.add({targets:this.pieces[i],x:x(i)+7,duration:40,repeat:1,yoyo:true})
+      }
+      const h=step.field?.hazard
+      if(h?.kind==='frog'&&!result.board.field?.hazard)puppet(this,'blocks',11,14,x(h.at),y(h.at),cell,'banish',false)
       this.effect(step)
       for (const i of step.removed) {
         const spark = this.picture('gems',15,cell).setPosition(x(i),y(i))
@@ -147,12 +170,18 @@ export class Field extends Phaser.Scene {
       await this.wait(218)
     }
     this.draw(result.board,result.shuffled)
+    if(result.changed.length) {
+      cue('trap')
+      const h=result.board.field?.hazard
+      if(h?.kind==='frog')puppet(this,'blocks',11,14,x(h.at),y(h.at),cell,'eat',false)
+      for(const i of result.changed)this.tweens.add({targets:this.pieces[i],scale:.6,yoyo:true,duration:90})
+    }
   }
 }
 
-export function mount(parent:HTMLElement) {
+export function mount(parent:HTMLElement,reduced=false) {
   return new Promise<Field>(ready => {
-    const field = new Field(()=>ready(field))
+    const field = new Field(()=>ready(field),reduced)
     new Phaser.Game({ type:Phaser.CANVAS, parent, width,height:width,transparent:true,banner:false,
       audio:{ noAudio:true }, input:{ keyboard:false,mouse:false,touch:false }, scene:field,
       render:{ antialias:true }, fps:{ target:60 } })

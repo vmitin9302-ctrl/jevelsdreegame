@@ -1,7 +1,8 @@
 import { cells, colors, size } from '../config/tuning'
+import { cloneField, fixed, masked, type Terrain } from './terrain'
 import { next } from './random'
 
-export type Board = { tiles: number[]; ice: number[]; seed: number; palette: number }
+export type Board = { field?:Terrain; tiles: number[]; ice: number[]; seed: number; palette: number }
 export type Pair = [number, number]
 export const Row = 1, Column = 2, Bomb = 3, Rainbow = 4, Apple = 50
 export const kind = (t: number) => Math.floor(t / 10)
@@ -17,7 +18,7 @@ export function draw(b: Board, n = b.palette) {
 }
 
 export function copyBoard(b: Board): Board {
-  return { ...b, tiles: b.tiles.slice(), ice: b.ice.slice() }
+  return { ...b, field:b.field?cloneField(b.field):undefined, tiles: b.tiles.slice(), ice: b.ice.slice() }
 }
 
 export function swap(t: number[], a: number, b: number) {
@@ -38,7 +39,11 @@ function completes(t: number[], i: number, c: number) {
   return false
 }
 
-export function legal(t: number[], a: number, b: number) {
+export function legal(input:Board|number[],a:number,b:number) {
+  return Array.isArray(input)?check(input,a,b):check(masked(input.tiles,input.field),a,b,input.field)
+}
+function check(t:number[],a:number,b:number,f?:Terrain) {
+  if(f && (fixed(f,a)||fixed(f,b))) return false
   if (!inside(a) || !inside(b) || Math.abs(row(a)-row(b)) + Math.abs(col(a)-col(b)) !== 1) return false
   const x = t[a], y = t[b]
   if (special(x) && special(y)) return true
@@ -50,11 +55,13 @@ export function legal(t: number[], a: number, b: number) {
   return valid
 }
 
-export function moves(t: number[], first = false) {
+export function moves(input:Board|number[],first=false) {
+  const f=Array.isArray(input)?undefined:input.field
+  const t=Array.isArray(input)?input:masked(input.tiles,f)
   const result: Pair[] = []
   for (let i = 0; i < cells; i++) {
-    if (col(i) < size - 1 && legal(t, i, i+1)) result.push([i, i+1])
-    if (row(i) < size - 1 && legal(t, i, i+size)) result.push([i, i+size])
+    if (col(i) < size - 1 && check(t,i,i+1,f)) result.push([i, i+1])
+    if (row(i) < size - 1 && check(t,i,i+size,f)) result.push([i, i+size])
     if (first && result.length) break
   }
   return result
@@ -75,15 +82,18 @@ export function fresh(seed: number, palette = colors): Board {
 
 export function shuffle(input: Board): Board {
   const b = copyBoard(input)
-  const pool = b.tiles.filter(t => t !== Apple)
+  const movable=(v:number,i:number)=>v!==Apple&&!fixed(b.field,i)
+  const pool = b.tiles.filter(movable)
   for (let attempt = 0; attempt < 1000; attempt++) {
     for (let i = pool.length-1; i > 0; i--) swap(pool, i, draw(b, i+1))
     let j = 0
-    for (let i = 0; i < cells; i++) if (b.tiles[i] !== Apple) b.tiles[i] = pool[j++]
-    if (!b.tiles.some((v,i) => completes(b.tiles, i, color(v))) && moves(b.tiles, true).length) return b
+    for (let i = 0; i < cells; i++) if (movable(b.tiles[i],i)) b.tiles[i] = pool[j++]
+    const visible=masked(b.tiles,b.field)
+    if (!visible.some((v,i) => completes(visible,i,color(v))) && moves(b,true).length) return b
   }
   const replacement = fresh(b.seed, b.palette)
   b.seed = replacement.seed
-  b.tiles = input.tiles.map((v,i) => v === Apple ? Apple : kind(v)*10 + replacement.tiles[i])
-  return moves(b.tiles, true).length ? b : shuffle(b)
+  b.tiles=input.tiles.map((v,i)=>!movable(v,i)||special(v)?v:replacement.tiles[i])
+  const visible=masked(b.tiles,b.field)
+  return moves(b,true).length&&!visible.some((v,i)=>completes(visible,i,color(v)))?b:shuffle(b)
 }

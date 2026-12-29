@@ -1,8 +1,10 @@
 import { size } from '../config/tuning'
 import { tools, toolsConfig, type Tool } from '../config/economy'
-import { goalNames, toolNames } from '../content/story'
-import { tips } from '../content/tips'
-import { moves, type Pair } from '../core/board'
+import { toolNames } from '../content/story'
+import { guide as g } from '../content/ru'
+import { briefing, goal, label, warning } from './guide'
+import { choice } from '../core/levels'
+import type { Pair } from '../core/board'
 import { available, begin, collect, exchange, status, useTool, type Round } from '../core/round'
 import type { Save } from '../core/save'
 import type { Level } from '../core/levels'
@@ -10,12 +12,12 @@ import { cue } from './audio'
 import { gem, roundButton } from './components'
 
 export type Prize = ReturnType<typeof collect>
-export const targetImage = (l:Level) => ({gem:l.target,apple:9,ice:8,score:11})[l.goal]
+
 
 function hud(r:Round) {
   const l = r.level
-  return `<div class="hud"><div>${gem(targetImage(l))}<span>${goalNames[l.goal]}<strong>${Math.min(l.amount,r.progress)} / ${l.amount}</strong></span></div>
-  <div><span>Ходы<strong>${r.turns}</strong></span></div></div>`
+  return `<div class="hud"><div>${goal(l)}<span>${label(l)}<strong>${Math.min(l.amount,r.progress)} / ${l.amount}</strong></span></div>
+  <div><span>Ходы<strong>${r.turns}</strong></span></div></div>${warning(r)}`
 }
 
 function toolbar(r:Round,p:Save,armed:boolean) {
@@ -29,11 +31,11 @@ function toolbar(r:Round,p:Save,armed:boolean) {
 export async function match(root:HTMLElement, p:Save, level:Level, save:()=>void, finish:(prize:Prize)=>void) {
   const r=begin(level,p)
   if(p.land.turn){p.land.turn=0;save()}
-  const tip=tips[level.number-1] ?? 'Обменяй две спецфигуры, чтобы вызвать двойное заклинание.'
+  const tip=briefing(level)
   root.innerHTML=`<div class="screen match">
     <header>${roundButton('leave',3,'Выйти')}<h2>Поляна ${level.number}</h2>${roundButton('pause',0,'Пауза')}</header>
     <div id="stats"></div><div class="board"><div id="field" role="application" aria-label="Игровое поле"></div></div>
-    <div class="tools"></div><aside class="tip"></aside></div>`
+    <div class="tools"></div><button class="tip" type="button" aria-label="${g.tip}"></button></div>`
   const get=(sel:string)=>root.querySelector<HTMLElement>(sel)!
   const host=get('#field')
   const bar=get('.tools')
@@ -47,13 +49,15 @@ export async function match(root:HTMLElement, p:Save, level:Level, save:()=>void
   }
   paint()
   const {mount}=await import('../game/view')
-  const view=await mount(host)
+  const view=await mount(host,window.matchMedia("(prefers-reduced-motion: reduce)").matches)
   view.draw(r.board,true)
-  const hint=()=> {
-    const pair = level.solution[turn] ?? moves(r.board.tiles,true)[0]
-    view.highlight(pair,turn===0 && level.number===1 ? 900 : 5300)
+  const hint=(manual=false)=> {
+    const pair=level.solution[turn]??choice(level,r.board,level.amount-r.progress,false,true)!.pair
+    view.highlight(pair,manual?0:turn===0 && level.number===1 ? 900 : 5000)
     if (import.meta.env.DEV) host.dataset.hint=pair.join(',')
   }
+  get('.tip').onclick=()=>{if(!busy)hint(true)}
+  root.onpointerdown=()=>{if(busy)view.fast()}
   function resume(message?:string) {
     busy=false
     paint(message)
@@ -78,10 +82,13 @@ export async function match(root:HTMLElement, p:Save, level:Level, save:()=>void
       save()
       view.game.destroy(true)
       root.classList.remove('busy')
+      root.onpointerdown=null
       finish(prize)
       return
     }
-    resume(outcome===true ? (k==='extra'?'Запас ходов пополнен!':'Новая раскладка!') :
+    resume(outcome!==true && outcome.phase?g.voices[r.board.field!.done]:
+      outcome!==true && outcome.steps[0]?.combo?g.combo[['cross','sweep','blast','stripes','mines','prism'].indexOf(outcome.steps[0].combo)]:
+      outcome===true ? (k==='extra'?'Запас ходов пополнен!':'Новая раскладка!') :
       outcome.shuffled ? 'Не осталось ходов. Камни перемешаны.' :
       outcome.steps.length>1 ? `Каскад ×${outcome.steps.length} · +${outcome.points} очков` : tip)
   }
@@ -127,5 +134,5 @@ export async function match(root:HTMLElement, p:Save, level:Level, save:()=>void
     }
   }
   resume()
-  return ()=>view.game.destroy(true)
+  return ()=>{root.onpointerdown=null;view.game.destroy(true)}
 }

@@ -14,7 +14,7 @@ export function companion() {
 export type Pet = ReturnType<typeof companion>
 export function homestead() {
   return {
-    zone:0, visited:[] as number[], styles:plots.map(()=>0), work:[] as Work[],
+    zone:0, visited:[] as number[], trials:[] as number[], styles:plots.map(()=>0), work:[] as Work[],
     supply:items.map((_,i)=>a.starter.includes(i)?rules.initialFeed:0),
     beds:Array.from<Bed|null>({length:rules.plotCount}).fill(null),
     pets:species.map(companion), guests:[] as number[], visit:-1, guestDay:-1,
@@ -45,7 +45,7 @@ export function reviveLand(input:Partial<Land>|undefined) {
   if (!valid(s.zone,6)) s.zone=0
   s.styles=s.styles.map((_,i)=>valid(input.styles?.[i],2)?input.styles![i]:0)
   s.supply=s.supply.map((v,i)=>valid(input.supply?.[i],9999)?input.supply![i]:v)
-  for(const key of ['visited','guests','done','opened'] as const) s[key]=nums(input[key],1000)
+  for(const key of ['visited','guests','done','opened','trials'] as const) s[key]=nums(input[key],1000)
   if(Array.isArray(input.designs)) s.designs=input.designs.filter(x=>typeof x==='string' && /^\d+-\d$/.test(x))
   const tickets=nums(input.orders,18)
   if(tickets.length===rules.seats) s.orders=tickets

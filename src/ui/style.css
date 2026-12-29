@@ -114,3 +114,14 @@ article h3 .icon { width:9.4cqw; height:9.4cqw }
 
 .loading p { width:81cqw; margin-top:42cqh; animation:bob 1.5s ease-in-out infinite }
 [data-motion="sad"] .head { background-image:url('/assets/art/sad.webp'); background-size:contain; background-position:center!important }
+
+.advice { margin-top:1cqw; background:url('/assets/art/buttons.webp') center 20%/100% 600%; color:#fff5c5; font-size:3.65cqw; padding:1cqw; min-height:7cqw }
+.goal .sprite,.hud .sprite { width:10cqw; height:10cqw }
+.manual article { gap:1.5cqw; margin-block:2cqw }
+.lesson .sprite { width:2em; height:2em }
+.tip::after { content:'?'; position:absolute; right:4cqw; font-size:3.8cqw }
+.tip { position:relative; padding-inline:7cqw }
+@media (min-aspect-ratio:1/2) {
+ .match:has(.advice) .board { width:94cqw; padding:4.2cqw }
+ .match:has(.advice) .tip { font-size:3.05cqw }
+}
