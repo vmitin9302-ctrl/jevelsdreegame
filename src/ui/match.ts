@@ -177,7 +177,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
   }
   resume()
   return {
-    close(){clear();root.onpointerdown=null;view.game.destroy(true)},
+    close(){clear();root.onpointerdown=null;view.rest()},
     update(){view.reduced=reduced();view.draw(r.board);selected=-1;armed=false;resume()}
   }
 }

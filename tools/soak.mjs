@@ -1,7 +1,8 @@
 import {chromium} from '@playwright/test'
 import {preview} from 'vite'
+const port=Number(process.env.SOAK_PORT??4189)
 const server=await preview({configFile:false,build:{outDir:process.env.SOAK_DIST??'dist'},
-  preview:{host:'127.0.0.1',port:4189,strictPort:true}})
+  preview:{host:'127.0.0.1',port,strictPort:true}})
 const errors=[]
 let browser
 try{
@@ -13,7 +14,7 @@ try{
   const cdp=await page.context().newCDPSession(page)
   await cdp.send('Performance.enable')
   const click=id=>page.locator('[data-do="'+id+'"]').click()
-  await page.goto('http://127.0.0.1:4189/')
+  await page.goto('http://127.0.0.1:'+port+'/')
   await click('skip')
   const start=performance.now()
   let games=0,minute=0

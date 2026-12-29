@@ -1,12 +1,22 @@
 import { candidate, firstSalt, type Level } from '../core/levels'
 
-// A level request owns its worker until it finishes or the player leaves the screen.
+let idle:Worker|undefined
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){idle?.terminate();idle=undefined}
+})
+// A successful request can lend its worker to the next level. Cancellation never does.
 export function requestLevel(n:number,trial:boolean,done:(l:Level)=>void,fail:()=>void){
   let worker:Worker|undefined,cancelled=false
   let salt=firstSalt(n,trial)
   const finish=(level:Level)=>{
-    worker?.terminate()
-    if(!cancelled)done(level)
+    if(cancelled)return
+    if(worker){
+      worker.onmessage=worker.onerror=null
+      if(document.hidden)worker.terminate()
+      else idle=worker
+      worker=undefined
+    }
+    done(level)
   }
   const fallback=()=>{
     if(cancelled)return
@@ -17,13 +27,14 @@ export function requestLevel(n:number,trial:boolean,done:(l:Level)=>void,fail:()
     }catch{fail()}
   }
   try {
-    worker=new Worker(new URL('../game/level.worker.ts',import.meta.url),{type:'module'})
+    worker=idle??new Worker(new URL('../game/level.worker.ts',import.meta.url),{type:'module'})
+    idle=undefined
     worker.onmessage=({data})=>{
       if(data.error){worker?.terminate();if(!cancelled)fail()}
       else finish(data.level)
     }
-    worker.onerror=event=>{event.preventDefault();worker?.terminate();setTimeout(fallback,0)}
+    worker.onerror=event=>{event.preventDefault();worker?.terminate();worker=undefined;setTimeout(fallback,0)}
     worker.postMessage({n,trial})
-  }catch {setTimeout(fallback,0)}
+  }catch {worker?.terminate();worker=undefined;setTimeout(fallback,0)}
   return ()=>{cancelled=true;worker?.terminate()}
 }

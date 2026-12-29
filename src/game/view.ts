@@ -120,6 +120,17 @@ export class Field extends Phaser.Scene {
     }
   }
 
+  rest() {
+    this.game.loop.sleep()
+    this.clearHint()
+    this.time.removeAllEvents()
+    this.tweens.killAll()
+    this.children.removeAll(true)
+    this.pieces=[]
+    this.cameras.main.resetFX()
+    this.time.timeScale=this.tweens.timeScale=1
+  }
+
   fast() {
     this.time.timeScale=15
     this.tweens.timeScale=15
@@ -183,11 +194,23 @@ export class Field extends Phaser.Scene {
   }
 }
 
-export function mount(parent:HTMLElement,reduced=false) {
-  return new Promise<Field>(ready => {
+// Phaser attaches document-level visibility listeners for each Game instance.
+const surface=document.createElement('div')
+surface.style.width=surface.style.height='100%'
+let shared:Field|undefined
+
+export async function mount(parent:HTMLElement,reduced=false) {
+  parent.append(surface)
+  if(shared){
+    shared.reduced=reduced
+    shared.game.loop.wake()
+    return shared
+  }
+  shared=await new Promise<Field>(ready => {
     const field = new Field(()=>ready(field),reduced)
-    new Phaser.Game({ type:Phaser.CANVAS, parent, width,height:width,transparent:true,banner:false,
+    new Phaser.Game({ type:Phaser.CANVAS, parent:surface, width,height:width,transparent:true,banner:false,
       audio:{ noAudio:true }, input:{ keyboard:false,mouse:false,touch:false }, scene:field,
       render:{ antialias:true }, fps:{ target:60 } })
   })
+  return shared
 }

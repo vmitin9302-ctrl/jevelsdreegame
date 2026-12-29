@@ -512,8 +512,16 @@ test('запрет вибрации не теряет ход с комбинац
 })
 
 
-test('полная глава без подмены прогресса, хранитель и испытание',async({page})=>{
+test('полная глава без подмены прогресса, хранитель и испытание',async({page,browserName})=>{
   test.setTimeout(360_000)
+  const cdp=browserName==='chromium'?await page.context().newCDPSession(page):null
+  async function subscriptions(){
+    if(!cdp)return 0
+    const {result}=await cdp.send('Runtime.evaluate',{expression:'document'})
+    const {listeners}=await cdp.send('DOMDebugger.getEventListeners',{objectId:result.objectId!,depth:0})
+    return listeners.filter(e=>e.type==='visibilitychange').length
+  }
+  let afterFirst=0
   await page.emulateMedia({reducedMotion:'reduce'})
   await open(page)
   async function finishBoard(n:number,trial=false){
@@ -529,10 +537,12 @@ test('полная глава без подмены прогресса, хран
   for(let n=1;n<=30;n++){
     await click(page,'prepare')
     await finishBoard(n)
+    if(n===1)afterFirst=await subscriptions()
     const p=await stored(page)
     expect(p.level).toBe(n+1)
     expect(p.stars[n]).toBeGreaterThanOrEqual(1)
   }
+  expect(await subscriptions()).toBe(afterFirst)
   await page.reload()
   await click(page,'levels')
   await click(page,'page-0')

@@ -8,14 +8,14 @@
 <script type="module">
 const button=document.querySelector('button'),status=document.querySelector('pre')
 const url='WORKER_PATH'
+let worker
 function generate(n,trial){
   return new Promise((resolve,reject)=>{
     const start=performance.now()
-    const worker=new Worker(url,{type:'module'})
+    worker??=new Worker(url,{type:'module'})
     const timer=setTimeout(()=>finish(false),15000)
     function finish(ok){
       clearTimeout(timer)
-      worker.terminate()
       if(ok)resolve(performance.now()-start)
       else reject(new Error('Ошибка подготовки поляны '+n))
     }
@@ -54,6 +54,6 @@ button.onclick=async()=>{
       'Запросов дольше 100 мс · '+times.filter(n=>n>100).length
     ].join('\n')
   }catch(e){status.textContent=e.message}
-  finally{cancelAnimationFrame(handle);document.removeEventListener('visibilitychange',visibility);button.disabled=false}
+  finally{worker?.terminate();worker=undefined;cancelAnimationFrame(handle);document.removeEventListener('visibilitychange',visibility);button.disabled=false}
 }
 </script></html>
