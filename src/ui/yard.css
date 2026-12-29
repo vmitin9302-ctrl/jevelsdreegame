@@ -27,7 +27,8 @@
 .zoneTitle .btn { width:max(12cqw,44px); min-height:max(11cqw,44px) }
 .zoneTitle .btn:nth-child(2) { width:63cqw; font-size:5.2cqw }
 .farm footer { flex-direction:column; margin-top:auto; gap:1cqw }
-.farm footer>.btn { position:absolute; bottom:110%; animation:bob 3s infinite }
+.farm footer>.btn { position:absolute; top:44%; left:32%; width:36cqw; min-height:12cqw; font-size:4cqw; z-index:3 }
+.farm footer>.btn .sprite { width:8cqw; height:8cqw; animation:bob 3s infinite }
 .dock,.tilelist { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2cqw }
 .dock .btn { width:100%; font-size:3.75cqw; gap:.65cqw; min-height:max(44px,12cqw) }
 .dock .sprite,.dock .icon { width:6.4cqw; height:6.4cqw }
@@ -58,7 +59,8 @@
 .sheet input,.sheet textarea { font:inherit; max-width:100%; background:#fff6db; padding:.5em; border:2px solid #b78b45; color:#4d2e1c; border-radius:12px }
 .critter { position:absolute; right:-9%; bottom:7%; width:43%; aspect-ratio:1; filter:drop-shadow(0 1px 1px #34282055) }
 .critter>.sprite,.critter>.icon { position:absolute; right:-5%; top:-15%; animation:bob 2s infinite }
-.roam { animation:roam 6s infinite alternate }
+.roam .torso { animation:stroll 5s infinite alternate }
+@keyframes stroll { from { translate:-9% 0 } to { translate:9% 0 } }
 .torso { width:89%; top:17%; left:14%; transform-origin:50% 84% }
 .face { position:absolute; width:87%; top:-25%; left:-22%; transform-origin:50% 75% }
 .wear { position:absolute; translate:-50% 0 }

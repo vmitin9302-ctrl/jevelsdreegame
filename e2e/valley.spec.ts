@@ -172,3 +172,18 @@ test('G9 · первая просьба и новая глава',async({page})=
   await tap(page,'prepare')
   await expect(page.locator('.opening')).toContainText('Глава 2')
 })
+
+test('Гость и питомец доступны при движении',async({page})=>{
+  await page.setViewportSize({width:360,height:640})
+  const p=initial()
+  p.level=100;p.intro=true;p.farm.fill(3);p.land.visit=0
+  await page.addInitScript(raw=>localStorage.setItem('jevels.dree',raw),pack(p))
+  await page.goto('./')
+  await tap(page,'farm')
+  await expect(page.locator('[data-do=yard-visit]')).toBeInViewport({ratio:.99})
+  await tap(page,'yard-visit')
+  await tap(page,'yard-greet')
+  await tap(page,'yard-pet-8')
+  await expect(page.locator('[data-do=yard-family-8]')).toBeAttached()
+  expect((await data(page)).land.guests).toContain(0)
+})
