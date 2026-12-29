@@ -1,3 +1,4 @@
+import { rareAlbum } from './nursery'
 import { season } from '../core/seasons'
 import { seasons } from '../config/seasons'
 import { forgeCards } from './market'
@@ -72,6 +73,7 @@ export function friend(p:Save,i:number,now:number,motion:string) {
     ${food}${pad(go('petting-'+i,t.petting)+go('clean-'+i,frame('life',5)+t.brush))}
     ${pad(go('fun-'+i,frame('life',6+s.toy)+t.fun)+go('closet-'+i,t.hat))}
     ${pet.request!==day(now)+1?go('want-'+i,t.request+product(s.food)+gem(10)+'+'+bonding.requestCoins):''}
+    ${go('family-'+i,'Питомник и трюки')}
     ${go('breed-'+i,t.choice+' · '+t.name)}
     <small>${t.affection} ${t.product[s.food]} · ${t.toy[s.toy]} · ${t.trait[trait(p,i)]}</small>
     <small>${s.product>=0?t.product[s.product]+' · '+t.pair+' '+stats.double+'% · '+t.gold+' '+stats.gold+'%':i===animalRules.horse?t.stable:t.friend+' +1'} · ${time(stats.delay)}</small>`
@@ -95,7 +97,7 @@ export function book(p:Save) {
   const breeds=species.flatMap((s,i)=>Array.from({length:breedCount(p,i)},(_,n)=>s.first+n))
   const outfits=accessories.filter(a=>p.shop.owned.includes(6+a.id)||(a.hearts?p.land.pets.some(pet=>hearts(pet)>=a.hearts):p.land.prize))
   const part=(name:string,n:number,all:number,body:string)=>`<h3>${name} · ${n}/${all}</h3><div class="album">${body}</div>`
-  return part(t.choice,breeds.length,t.breed.length,breeds.map(i=>portrait(i)+t.breed[i]).join(' '))+
+  return part('Редкие окраски',p.kennel.families.filter(f=>f.found).length,3,rareAlbum(p))+part(t.choice,breeds.length,t.breed.length,breeds.map(i=>portrait(i)+t.breed[i]).join(' '))+
     part(t.hat,outfits.length,accessories.length,outfits.map(a=>frame('pantry',a.frame)+t.accessory[a.id]).join(' '))+
     part(t.event,p.land.guests.length,t.guest.length,p.land.guests.map(v=>frame('life',v)+t.guest[v]).join(' '))+
     part(t.design,p.land.designs.length,54,p.land.designs.map(key=>{

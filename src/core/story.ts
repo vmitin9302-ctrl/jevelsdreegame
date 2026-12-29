@@ -11,7 +11,7 @@ export function readStory(input:ReturnType<typeof story>|undefined,level:number,
 export function markVictory(p:Save,r:Round){
   const n=r.level.number
   if(n===finale&&n===p.level)p.story.restored=true
-  if(p.stars[n]!==3||p.story.crowns.includes(n)||r.easy||r.revived||Object.values(r.uses).some(Boolean))return false
+  if(p.stars[n]!==3||p.story.crowns.includes(n)||r.easy||r.revived||r.assisted||Object.values(r.uses).some(Boolean))return false
   p.story.crowns.push(n)
   return true
 }

@@ -20,3 +20,10 @@
 .pos0 { left:2% } .pos1 { left:42%; top:43% } .pos2 { right:2% }
 .courier .sprite { animation:deliver 1.4s ease-in-out }
 @keyframes deliver { 0% { transform:translate(-12cqw,9cqw) scale(.5) } 50% { transform:translate(5cqw,-8cqw) scale(2) } }
+.tool>.sprite { width:11cqw; height:11cqw }
+.trick1 { transform-origin:bottom; animation:sit 3s ease-in-out infinite }
+.trick2 { animation:twirl 3s ease-in-out infinite }
+.trick3 { animation:jumpPet 2.5s ease-in-out infinite }
+@keyframes sit { 25%,55% { transform:scale(1.05,.76) } }
+@keyframes twirl { 0%,45% { rotate:0deg } 85%,100% { rotate:360deg } }
+@keyframes jumpPet { 18% { translate:0 -24% } 35% { translate:0 0 } }

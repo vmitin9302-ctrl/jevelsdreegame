@@ -122,3 +122,27 @@ test('G6 · перенос фонаря и смена специализации
   await tap(page,'yard-spec-16-2')
   expect((await data(page)).garden.spec[0]).toBe(2)
 })
+
+test('G7 · питомник, трюк и один ход от пса',async({page})=>{
+  const p=initial()
+  p.level=33;p.farm.fill(3);p.coins=800;p.land.pets[8].love=10
+  p.kennel.families[8].lessons=4
+  await load(page,p)
+  await tap(page,'farm')
+  await tap(page,'yard-pet-8')
+  await tap(page,'yard-family-8')
+  await tap(page,'yard-invite-8')
+  for(let i=0;i<4;i++)await tap(page,'yard-bond-8')
+  await tap(page,'yard-pair-8')
+  expect((await data(page)).kennel.families[8].arrival).toBeGreaterThan(0)
+  await tap(page,'yard-learntrick-8-2')
+  await tap(page,'yard-guide-8')
+  await tap(page,'yard-map')
+  await tap(page,'prepare')
+  await tap(page,'start')
+  await page.locator('#field[data-busy="false"]').waitFor()
+  const t=(await data(page)).round!.turns
+  await page.locator('[data-summon]').click()
+  await expect(page.locator('[data-summon]')).toBeDisabled()
+  expect((await data(page)).round!.turns).toBe(t+1)
+})

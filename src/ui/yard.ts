@@ -1,3 +1,6 @@
+import { nursery as careConfig } from '../config/nursery'
+import { register,tend } from '../core/nursery'
+import { nursery } from './nursery'
 import { arrange,season,specialize,syncOrders } from '../core/seasons'
 import { landscaper } from './seasons'
 import { forge } from '../core/market'
@@ -42,12 +45,13 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     const previous=parse(current)
     current=key
     const message=progress(p,now)
-    if(syncOrders(p))save()
+    if(register(p,now)||syncOrders(p))save()
     next=Math.min(...[...s.beds,...s.pets].map(b=>b&&b.end>now?b.end:Infinity))
     if(message) { save();cue('reward') }
     if(!hasFarm(p)&&!(i===0&&name==='plot'&&p.level>rules.lessonWin)) current='locked'
     const views:Record<string,()=>[string,string]>={
       decorate:()=>['Украшения',landscaper(p,now,i)],
+      family:()=>['Питомник',nursery(p,i,now)],
       regions:()=>[t.plots,regions(p)],plot:()=>[t.building[i],detail(p,i,now)],
       summary:()=>[t.cozy,summary(p)],design:()=>[t.design,designs(p,i,j)],
       beds:()=>[t.garden,panes.garden(p,now)],sow:()=>[t.plant,panes.sow(i,now)],
@@ -110,6 +114,11 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     }
     const pet='pet-'+i
     switch(name) {
+      case 'invite':case 'bond':case 'pair':case 'grow':case 'learntrick':case 'walk':case 'guide':{
+        const ok=tend(p,i,name,j,now)
+        const prize=name==='walk'&&!p.kennel.families[i].walk?(p.coins>cash?'Подарок · +'+(p.coins-cash):'В долине гость!'):careConfig.voices[(j+i)%3]
+        return result(ok,'family-'+i,'Нужны дружба, корм и свободное место','joy',prize)
+      }
       case 'place':case 'remove':return result(arrange(p,i,name==='remove'?-1:j,now),'map')
       case 'spec':return result(specialize(p,i,j),'plot-'+i)
       case 'season':return result(plant(p,i,season(now).crop,now,true),'beds')

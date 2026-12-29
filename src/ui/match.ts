@@ -1,3 +1,4 @@
+import { summon } from '../core/nursery'
 import { size } from '../config/tuning'
 import { toolsConfig, type Tool } from '../config/economy'
 import { toolNames,guide as g,words as t } from '../content/ru'
@@ -25,7 +26,9 @@ function hud(r:Round) {
 
 function toolbar(r:Round,p:Save,armed:boolean) {
   if(!r.kit.length)return `<small>${r.level.number<3?t.noKit:t.tapHint}</small>`
-  return r.kit.map(k=>{
+  const i=r.helper??-1
+  const helper=i<0||r.event?'':`<button data-summon class="tool" ${r.assisted||p.kennel.families[i].ready>Date.now()?'disabled':''}>${frame('wonders',i===7?13:12)}${i===7?'Кот':'Пёс'}</button>`
+  return helper+r.kit.map(k=>{
     const count = p.inventory[k] + r.bonus[k] + (k==='mix' ? r.freeMix : 0)
     return `<button type="button" class="tool ${armed && k==='hammer'?'armed':''}" data-tool="${k}"
       ${available(r,p,k)?'':'disabled'}>${gem(toolsConfig[k].image)}<b>${count}</b>${toolNames[k]}</button>`
@@ -132,6 +135,14 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
   }
   bar.onclick=event=>{
     if (busy) return
+    if((event.target as Element).closest('[data-summon]')){
+      if(summon(p,r,Date.now())){
+        clear();selected=-1;armed=false;save();cue('tool')
+        view.draw(r.board)
+        resume(r.helper===7?'Кот принёс бомбу!':'Пёс нашёл ещё один ход!')
+      }
+      return
+    }
     const key=(event.target as Element).closest('button')?.dataset.tool as Tool|undefined
     if (!key) return
     if (key==='hammer') {

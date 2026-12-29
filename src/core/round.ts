@@ -19,11 +19,11 @@ import { initial } from './save'
 export function begin(level:Level,p:Save=initial(),kit:readonly Tool[]=tools,easy=false):Round {
   const bonus=bonuses(p,level.number)
   return {level,board:copyBoard(level.board),turns:level.turns+bonus.turns+(easy?journey.helpTurns:0),bonus,progress:0,points:0,
-    kit:kit.slice(),easy,revived:false,turn:0,
+    helper:p.kennel.helper,assisted:false,kit:kit.slice(),easy,revived:false,turn:0,
     uses:{ hammer:0,mix:0,extra:0 }, freeMix:0, settled:false }
 }
 export type Round={
-  event?:'daily'|'weekly'; level:Level; board:Board; turns:number; progress:number;points:number;
+  helper?:number; assisted?:boolean; event?:'daily'|'weekly'; level:Level; board:Board; turns:number; progress:number;points:number;
   bonus:Record<Tool|'percent'|'flat'|'first'|'turns',number>; kit:Tool[]; easy:boolean;
   revived:boolean;turn:number;uses:Record<Tool,number>; freeMix:number; settled:boolean
 }
@@ -122,6 +122,7 @@ export function restoreRound(r:Round|undefined,p:Save,expected?:number):Round|nu
       !indices(f.hazard.aim)||!safe(f.hazard.left)||!safe(f.hazard.count)||!indices([f.hazard.at]))))return null
   if(!Array.isArray(r.kit)||!r.kit.every(k=>tools.includes(k))||!Number.isSafeInteger(r.turn)||
     ![r.turns,r.points,r.progress,r.freeMix,r.bonus.percent,r.bonus.flat,r.bonus.first,r.bonus.turns,...tools.flatMap(k=>[r.uses[k],r.bonus[k]])].every(safe))return null
+  if(r.helper!==undefined&&![-1,7,8].includes(r.helper))return null
   return {...r,level}
 }
 export function lose(p:Save,r:Round) {

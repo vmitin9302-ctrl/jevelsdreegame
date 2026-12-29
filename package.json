@@ -11,7 +11,7 @@
     "preview": "vite preview --host 127.0.0.1",
     "benchmark": "node tools/benchmark.mjs",
     "validate": "vitest run --mode validation tests/levels.test.ts",
-    "balance": "vitest run --mode balance tests/balance.test.ts --disableConsoleIntercept",
+    "balance": "vitest run --mode balance tests/balance.test.ts tests/nursery.test.ts --disableConsoleIntercept",
     "smoke": "playwright test",
     "soak": "node tools/soak.mjs",
     "startup": "node tools/startup.mjs",

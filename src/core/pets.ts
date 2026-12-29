@@ -1,3 +1,4 @@
+import { tricks } from './nursery'
 import { season } from './seasons'
 import { accessories } from '../config/accessories'
 import { species, animalRules as a, traits } from '../config/breeds'
@@ -39,6 +40,7 @@ export function care(p:Save,i:number,kind:'pet'|'brush'|'play'|'request',now:num
     pet.request=today+1
   }
   if(kind==='brush') pet.cleaned=now
+  if(kind==='play'||kind==='brush')p.kennel.families[i].lessons++
   pet.attention=now
   pet.mood=Math.min(f.max,pet.mood+f.care)
   pet.love+=f[kind]*(trait(p,i)==='care' && kind==='brush'?a.care:1)
@@ -61,6 +63,7 @@ export function feed(p:Save,i:number,now:number) {
   if(pet.end) return false
   const food=p.land.supply[s.food]?s.food:a.feed
   if(!exchangeGoods(p,[[food,1]],[])) return false
+  p.kennel.families[i].ready=0
   countTask(p,'feed')
   pet.love+=f.care
   pet.attention=now
@@ -109,7 +112,7 @@ export const fairReady=(p:Save,now:number)=>p.level>f.fairUnlock &&
 export function show(p:Save,i:number,now:number) {
   if(!fairReady(p,now)||!hasPet(p,i)) return 0
   const pet=p.land.pets[i]
-  const score=hearts(pet)+pet.outfit.filter(v=>v>=0).length+Number(now-pet.cleaned<rules.day*f.cleanDays)
+  const score=tricks(p,i)+hearts(pet)+pet.outfit.filter(v=>v>=0).length+Number(now-pet.cleaned<rules.day*f.cleanDays)
   p.land.fairDay=day(now)
   p.land.prize=true
   const coins=f.fairCoin+score*f.fairUnit

@@ -1,5 +1,6 @@
 import { price, rewards, tools, type Tool } from '../config/economy'
 
+import { kennel,readKennel } from './nursery'
 import { gardenState,readGarden } from './seasons'
 import { calendar,readCalendar } from './challenge'
 import { shopState,readShop } from './market'
@@ -11,7 +12,7 @@ import { plots, stages } from '../config/farm'
 
 export function initial() {
   return {
-    version:5 as const, story:story(), school:[] as number[], events:calendar(), garden:gardenState(), shop:shopState(), intro:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
+    version:5 as const, story:story(), school:[] as number[], events:calendar(), kennel:kennel(), garden:gardenState(), shop:shopState(), intro:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
     round:null as Round|null, lostAt:0, failures:0, land:homestead(), farm:plots.map(()=>0), coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
     inventory:{ hammer:rewards.stock, mix:rewards.stock, extra:rewards.stock },
     ranks:{ hammer:1, mix:1, extra:1 }, sound:true, music:true
@@ -40,6 +41,7 @@ export function restore(raw:string|null): Save {
       if (count(+key) && +key < p.level && count(n)) p.stars[+key] = Math.min(3,count(n))
     if(Array.isArray(data.school))p.school=[...new Set<number>(data.school.filter((n:number)=>Number.isSafeInteger(n)&&n>=0))]
     p.garden=readGarden(data.garden)
+    p.kennel=readKennel(data.kennel)
     p.shop=readShop(data.shop)
     p.story=readStory(data.story,p.level,p.stars)
     for (const k of tools) {
