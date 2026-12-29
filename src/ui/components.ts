@@ -10,5 +10,6 @@ export const roundButton = (id:string, i:number, name:string) =>
   `<button type="button" class="round" data-do="${id}" aria-label="${name}">${icon(i)}</button>`
 export const wallet = (p:Save) => `<div class="wallet">
   <span aria-label="Монеты">${gem(10)}${p.coins}</span><span aria-label="Звёзды">${gem(11)}${stars(p)}</span></div>`
-export const friends = () => '<div class="friends"><i class="mira"></i><i class="fox"></i></div>'
+export const spirit = '<div class="fox" data-actor="fox"></div>'
+export const friends = () => `<div class="friends"><div class="mira" data-actor="mira"></div>${spirit}</div>`
 export const panel = (body:string) => `<section class="panel">${body}</section>`

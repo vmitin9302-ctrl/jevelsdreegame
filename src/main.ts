@@ -8,6 +8,8 @@ import { button, friends, gem, icon, panel, roundButton, wallet } from './ui/com
 import { match, targetImage, type Prize } from './ui/match'
 import './ui/style.css'
 
+import { animateActors } from './ui/actors'
+import { cue, prepareAudio, setAudio } from './ui/audio'
 import { construct } from './core/farm'
 import { plots } from './config/farm'
 import { farm, detail, bonusLine } from './ui/farm'
@@ -25,11 +27,12 @@ function save() {
   try { localStorage.setItem(key,JSON.stringify(p)) } catch { storageError=true }
 }
 
-function screen(body:string, type='') {
+function screen(body:string, type='', motion:Parameters<typeof animateActors>[1]='idle') {
   dispose?.()
   dispose=undefined
   root.className=''
   root.innerHTML=`<div class="screen ${type}">${body}</div>`
+  animateActors(root,motion)
   if (storageError) root.insertAdjacentHTML('beforeend','<small class="warning">Сохранение недоступно</small>')
 }
 
@@ -39,7 +42,7 @@ function home() {
   ${friends()}
   <nav>${button('prepare',`Играть · ${p.level}`)}
   <div class="shortcuts">${button('shop',icon(2)+'Мастерская','wood')}
-  ${button('farm',icon(1)+'Ферма','wood')}</div></nav>`,'home')
+  ${button('farm',icon(1)+'Ферма','wood')}</div></nav>`,'home','hello')
 }
 
 function prepare(n=p.level) {
@@ -53,13 +56,14 @@ function prepare(n=p.level) {
 
 function finish(prize:Prize) {
   dispose=undefined
+  cue(prize?'won':'lost')
   screen(`${friends()}${panel(prize ? `<h2>Победа!</h2>
     <div class="rating">${[1,2,3].map(n=>`<span class="${n>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
     <h3>Поляна ${level.number} пройдена</h3><div class="goal">${gem(10)} +${prize.coins}</div>
     ${prize.gift?`<p>Подарок · ${toolNames[prize.gift]}</p>`:''}
     ${button('prepare','Дальше')}` : `<h2>Ходы закончились</h2>
     <p>Искра верит в тебя. Попробуй начать с другого ряда.</p>${button('retry','Ещё раз')}`)}
-    <div class="return shortcuts">${button('farm',icon(1)+'Ферма','wood')}${button('home','В меню','wood')}</div>`,'dialog')
+    <div class="return shortcuts">${button('farm',icon(1)+'Ферма','wood')}${button('home','В меню','wood')}</div>`,'dialog',prize?'joy':'sad')
 }
 
 function shop() {
@@ -92,9 +96,13 @@ function levels(last=p.level) {
     ${button('page-'+Math.min(last+9,p.level),'Дальше','plum',last===p.level)}</div>${button('home','В меню')}`))
 }
 
+root.addEventListener('pointerdown',()=>prepareAudio(p),{once:true})
+root.addEventListener('keydown',()=>prepareAudio(p),{once:true})
+document.addEventListener('visibilitychange',()=>setAudio(p))
 root.onclick=async event=>{
   const action=(event.target as Element).closest('button')?.dataset.do
   if (!action || root.classList.contains('busy')) return
+  cue('tap')
   const [name,value]=action.split('-')
   switch (name) {
     case 'home': home(); break
@@ -112,7 +120,8 @@ root.onclick=async event=>{
       save()
       const message=gift.tool ? `Подарок! +${gift.coins} монет и ${toolNames[gift.tool]}` :
         `${plots[+value].name} · Уровень ${p.farm[+value]}!`
-      screen(farm(p,message),'farm')
+      cue('build')
+      screen(farm(p,message),'farm',gift.tool?'harvest':'build')
       break
     }
     case 'up':
@@ -127,6 +136,7 @@ root.onclick=async event=>{
     case 'sound':
     case 'music':
       p[name]=!p[name]
+      setAudio(p)
       save()
       settings(!!dispose)
       break
@@ -137,4 +147,10 @@ root.onclick=async event=>{
       }
   }
 }
-home()
+
+const preload=['valley','friends','logo','buttons','icons','gems'].map(name=>{
+  const image=new Image()
+  image.src=`./assets/art/${name}.webp`
+  return image.decode()
+})
+void Promise.allSettled(preload).then(home)

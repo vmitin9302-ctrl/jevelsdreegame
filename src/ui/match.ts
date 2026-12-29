@@ -6,6 +6,7 @@ import { moves, type Pair } from '../core/board'
 import { available, begin, collect, exchange, status, useTool, type Round } from '../core/round'
 import type { Save } from '../core/save'
 import type { Level } from '../core/levels'
+import { cue } from './audio'
 import { gem, roundButton } from './components'
 
 export type Prize = ReturnType<typeof collect>
@@ -64,6 +65,7 @@ export async function match(root:HTMLElement, p:Save, level:Level, save:()=>void
     armed=false
     const outcome = k ? useTool(r,p,k,at) : exchange(r,pair!)
     if (k && outcome) save()
+    cue(!outcome?'bad':k?'tool':'swap')
     paint()
     if (outcome===true) view.draw(r.board,k==='mix')
     else await view.animate(pair,outcome)

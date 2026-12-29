@@ -37,20 +37,27 @@ header h2 { color:#fff7d2; text-shadow:0 2px 1px #46281a,0 0 5px #553015; font-s
 .wallet .icon { width:7.4cqw; height:7.4cqw }
 .home,.shop { justify-content:space-between }
 .logo { position:absolute; top:9cqh; width:87cqw; aspect-ratio:1.5; background:url('/assets/art/logo.webp') center/contain no-repeat; filter:drop-shadow(0 1cqw .7cqw #37502d77); animation:bob 7s ease-in-out infinite }
-.friends { width:100%; position:absolute; height:36cqh; bottom:20cqh; pointer-events:none; display:flex; align-items:flex-end; justify-content:center }
-.friends i { width:min(77cqw,36cqh); aspect-ratio:1; background:url('/assets/art/friends.webp') 0 0/300% 200% no-repeat; filter:drop-shadow(0 .7cqw .5cqw #632b2190) }
-.friends .fox { position:absolute; width:32cqw; bottom:7%; right:0; background-position:50% 0; animation:bob 3s infinite ease-in-out }
-.friends .mira { margin-right:12% }
+.friends { width:100%; position:absolute; height:36cqh; bottom:calc(27cqw + 3.2cqh + max(env(safe-area-inset-bottom),2.6cqh)); pointer-events:none; display:flex; align-items:flex-end; justify-content:center }
+.bone { position:absolute; display:block; aspect-ratio:1; background:url('/assets/art/friends.webp') 0 0/300% 200% no-repeat }
+.bone.body,.bone.spirit { background-image:none }
+.bone.body::before,.bone.spirit::before { content:''; position:absolute; inset:0; background-image:url('/assets/art/friends.webp'); background-size:inherit; background-position:inherit }
+.mira,.fox { position:relative; aspect-ratio:1; filter:drop-shadow(0 .8cqw .55cqw #58291163) }
+.mira { width:min(58cqw,27cqh); margin-right:18%; bottom:-3cqw }
+.fox { position:absolute; width:31cqw; bottom:7%; right:0 }
+.pollen { position:absolute; left:48%; top:36%; pointer-events:none; z-index:4 }
+.toast .fox { bottom:93%; width:26cqw; right:35% }
+.built .plot-art { transform-origin:50% 95% }
 nav { width:100%; flex-direction:column; z-index:1; gap:1.7cqh; margin-bottom:1.5cqh }
 nav>.btn { font-size:8cqw; width:83cqw; height:18.5cqw }
 .shortcuts { gap:2cqw }
 .shortcuts .btn { flex:1; width:auto; font-size:4.45cqw; min-height:12.5cqw; gap:1cqw }
 .shortcuts .icon { width:8cqw; height:8cqw }
 .panel { width:94cqw; padding:9cqw 7.5cqw; background:url('/assets/art/panel.webp') center/100% 100% no-repeat; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:2.7cqw; position:relative; filter:drop-shadow(0 1cqw 1.5cqw #3520196e) }
-.dialog { padding-top:19cqh }
-.dialog .friends { bottom:auto; top:2.5cqh; height:29cqh }
-.dialog .friends i.mira { width:55cqw }
-.dialog .friends .fox { bottom:23%; right:5% }
+.dialog { gap:0; padding-top:0; padding-bottom:9cqh }
+.dialog .friends { position:relative; bottom:0; height:26cqh; margin-bottom:-4cqh }
+.dialog .mira { width:min(40cqw,18cqh) }
+.dialog .friends .fox { bottom:18%; right:10%; width:25cqw }
+.panel small:empty { display:none }
 .goal { font-size:7.5cqw; gap:2cqw; line-height:1; font-weight:1000 }
 .rating { font-size:9cqw; gap:2cqw }
 .rating>span:nth-child(2) { font-size:12cqw; margin-top:-3cqw }
@@ -114,3 +121,6 @@ article h3 .icon { width:9.4cqw; height:9.4cqw }
   16%,80% { opacity:1; transform:translateY(0) }
   100% { opacity:0; transform:translateY(-8cqw) }
 }
+
+.loading p { width:81cqw; margin-top:42cqh; animation:bob 1.5s ease-in-out infinite }
+[data-motion="sad"] .head { background-image:url('/assets/art/sad.webp'); background-size:contain; background-position:center!important }

@@ -1,7 +1,8 @@
 import Phaser from 'phaser'
 import { size } from '../config/tuning'
 import { Apple, Bomb, Column, Rainbow, Row, col, color, kind, row, type Board, type Pair } from '../core/board'
-import type { Result } from '../core/play'
+import type { Result, Step } from '../core/play'
+import { cue } from '../ui/audio'
 
 const width=768, cell=width/size
 const x = (i:number) => (col(i)+0.5)*cell
@@ -83,6 +84,39 @@ export class Field extends Phaser.Scene {
     return new Promise<void>(done => this.time.delayedCall(ms,done))
   }
 
+  private effect(step:Step) {
+    const combo=step.combo
+    const at=step.activated[1] ?? step.activated[0]
+    const type=kind(step.tiles[step.activated[0]])
+    const pitch=1+0.07*Math.min(5,step.chain-1)
+    cue(combo ?? (type===Bomb?'bomb':type===Rainbow?'prism':type>0?'line':'pop'),pitch)
+    const flash=(i:number,w:number,h:number,spin=0,frame=15)=>{
+      const light=this.picture('icons',frame,cell).setPosition(x(i),y(i)).setBlendMode(Phaser.BlendModes.ADD)
+      this.tweens.add({ targets:light,displayWidth:w,displayHeight:h,alpha:0,angle:spin,duration:combo?325:160 })
+    }
+    const beam=(i:number,horizontal:boolean)=>{
+      flash(i,horizontal?width*2:cell*0.7,horizontal?cell*0.7:width*2,0,14)
+    }
+    if (combo==='cross' || combo==='sweep') {
+      const radius=combo==='sweep'?1:0
+      for (let offset=-radius;offset<=radius;offset++) {
+        beam(at+offset*size,true)
+        beam(at+offset,false)
+      }
+    } else if (combo==='blast') flash(at,cell*7,cell*7,130)
+    else if (combo==='prism') {
+      flash(at,width*2,width*2,280)
+      for (const i of step.removed) if (i%2) flash(i,cell*2,cell*2,140,11)
+    } else {
+      for (const i of step.activated) {
+        const k=kind(step.tiles[i])
+        if (k===Row || k===Column) beam(i,k===Row)
+        if (k===Bomb) flash(i,cell*3.6,cell*3.6,125)
+        if (k===Rainbow) flash(i,width,width,175)
+      }
+    }
+  }
+
   async animate(pair:Pair|null, result:Result|null) {
     this.clearHint()
     if (pair) {
@@ -94,12 +128,13 @@ export class Field extends Phaser.Scene {
     if (!result) return
     for (const step of result.steps) {
       this.draw({...result.board,tiles:step.tiles,ice:step.ice})
+      this.effect(step)
       for (const i of step.removed) {
         const spark = this.picture('gems',15,cell).setPosition(x(i),y(i))
         this.tweens.add({targets:spark, angle:48,alpha:0,displayWidth:cell*1.5,displayHeight:cell*1.5,duration:180})
         this.tweens.add({targets:this.pieces[i],scale:0,ease:'Back.in',duration:155})
       }
-      await this.wait(175)
+      await this.wait(step.combo?335:175)
       this.draw({...result.board,tiles:step.after})
       step.origins.forEach((from,i) => {
         const p=this.pieces[i]

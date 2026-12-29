@@ -3,10 +3,10 @@ import { tools } from '../config/economy'
 import { bonuses, buildingCount, plotInfo } from '../core/farm'
 import { stars, type Save } from '../core/save'
 import { toolNames } from '../content/story'
-import { button, gem, icon, panel, roundButton, wallet } from './components'
+import { button, gem, icon, panel, roundButton, wallet, spirit } from './components'
 
 function picture(i:number,rank:number) {
-  return `<i class="plot-art farm${Math.floor(i/4)}" style="--x:${i%4*100/3}%;--y:${50*Math.max(0,rank-1)}%"></i>`
+  return `<i data-actor="prop" class="plot-art farm${Math.floor(i/4)}" style="--x:${i%4*100/3}%;--y:${50*Math.max(0,rank-1)}%"></i>`
 }
 export function bonusLine(p:Save,n:number) {
   const b=bonuses(p,n)
@@ -34,7 +34,7 @@ export function farm(p:Save, message='') {
         <span>${locked?icon(7):stage?gem(11)+stage:canBuild?'+':gem(10)}</span></button>`
     }).join('')}</div>
     <footer>${button('prepare','Играть · '+p.level)}<strong>${caption}</strong></footer>
-    ${message?`<div class="toast">${message}</div>`:''}`
+    ${message?`<div class="toast">${spirit}${message}</div>`:''}`
 }
 export function detail(p:Save,i:number) {
   const {stage,plot,zone,cost,locked,canBuild}=plotInfo(p,i)
