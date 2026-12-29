@@ -1,3 +1,4 @@
+import { forgeCards } from './market'
 import { accessories } from '../config/accessories'
 import { animalRules, species } from '../config/breeds'
 import { rules } from '../config/farm'
@@ -30,7 +31,7 @@ export function storage(p:Save) {
     grid(p.land.supply.map((n,i)=>n?go('sell-'+i,product(i)+t.product[i]+' ×'+n):'').join(''))
 }
 export function kitchen(p:Save) {
-  return used(p)+recipes.map(({station,rank,materials:list,output,amount},i)=>{
+  return used(p)+forgeCards(p)+recipes.map(({station,rank,materials:list,output,amount},i)=>{
     const locked=p.farm[station]<rank
     return `<article><h3>${product(output)}${t.product[output]} ×${amount}</h3>
       <small>${materials(p,list)}</small>${go('make-'+i,locked?t.building[station]+' · '+rank:t.make,
@@ -82,14 +83,14 @@ export function family(p:Save,i:number) {
 export function closet(p:Save,i:number) {
   const pet=p.land.pets[i]
   return petArt(p,i)+grid(accessories.map(acc=>{
-    const locked=acc.hearts?acc.hearts>hearts(pet):!p.land.prize
+    const locked=!p.shop.owned.includes(6+acc.id)&&(acc.hearts?acc.hearts>hearts(pet):!p.land.prize)
     return go('wear-'+i+'-'+acc.id,frame('pantry',acc.frame)+t.accessory[acc.id]+(locked?acc.hearts?' ♥'+acc.hearts:' ★':
       pet.outfit.includes(acc.id)?' ✓':''),locked)
   }).join(''))+go('pet-'+i,t.back)
 }
 export function book(p:Save) {
   const breeds=species.flatMap((s,i)=>Array.from({length:breedCount(p,i)},(_,n)=>s.first+n))
-  const outfits=accessories.filter(a=>a.hearts?p.land.pets.some(pet=>hearts(pet)>=a.hearts):p.land.prize)
+  const outfits=accessories.filter(a=>p.shop.owned.includes(6+a.id)||(a.hearts?p.land.pets.some(pet=>hearts(pet)>=a.hearts):p.land.prize))
   const part=(name:string,n:number,all:number,body:string)=>`<h3>${name} · ${n}/${all}</h3><div class="album">${body}</div>`
   return part(t.choice,breeds.length,t.breed.length,breeds.map(i=>portrait(i)+t.breed[i]).join(' '))+
     part(t.hat,outfits.length,accessories.length,outfits.map(a=>frame('pantry',a.frame)+t.accessory[a.id]).join(' '))+

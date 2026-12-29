@@ -1,3 +1,4 @@
+import { forge } from '../core/market'
 import { journalEntry } from './statistics'
 import { plots, rules, zones } from '../config/farm'
 import { species } from '../config/breeds'
@@ -116,6 +117,7 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       case 'plant':return result(plant(p,i,j,now),'beds')
       case 'pick':return result(pick(p,i,now),'beds',t.full,'harvest')
       case 'pickall':return result(s.beds.map((_,k)=>pick(p,k,now)).some(Boolean),'beds',t.already,'harvest')
+      case 'forge':return result(forge(p,i),'recipes')
       case 'make':return result(craft(p,i),'recipes')
       case 'sell':return result(sell(p,i,now),'storage')
       case 'give':case 'replace':return result(deliver(p,i,name==='replace'),'orders',t.enough,'joy',name==='give'?t.boost:t.fresh)

@@ -25,7 +25,7 @@ export function mood(p:Save,i:number,now:number) {
 }
 export function dress(p:Save,i:number,index:number) {
   const pet=p.land.pets[i], acc=accessories[index]
-  if(!acc||!hasPet(p,i)||!(acc.hearts?hearts(pet)>=acc.hearts:p.land.prize)) return false
+  if(!acc||!hasPet(p,i)||!p.shop.owned.includes(6+index)&&!(acc.hearts?hearts(pet)>=acc.hearts:p.land.prize)) return false
   pet.outfit[acc.slot]=pet.outfit[acc.slot]===index?-1:index
   return true
 }

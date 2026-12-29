@@ -4,7 +4,7 @@ import { pack } from '../src/core/archive'
 import { finale } from '../src/config/story'
 import type { Pair } from '../src/core/board'
 
-const tap=(page:Page,id:string)=>page.locator(`[data-do="${id}"]`).click()
+const tap=(page:Page,id:string)=>page.locator(`[data-do="${id}"]:not([inert] *)`).click()
 const data=(page:Page):Promise<Save>=>page.evaluate(()=>JSON.parse(localStorage.getItem('jevels.dree')!))
 async function load(page:Page,p=initial()){
   p.intro=p.reduced=true
@@ -44,4 +44,21 @@ test('G1 · ручей и повтор финала',async({page})=>{
   await tap(page,'scene')
   await expect(page.locator('.spring')).toBeVisible()
   expect((await data(page)).level).toBe(finale+1)
+})
+
+test('G3 · звёзды и заряд из урожая',async({page})=>{
+  const p=initial()
+  p.level=26
+  for(let i=1;i<26;i++)p.stars[i]=1
+  p.farm[16]=1
+  await load(page,p)
+  await tap(page,'book')
+  await tap(page,'market')
+  await tap(page,'claimstar-0')
+  await tap(page,'book')
+  await tap(page,'resume')
+  await tap(page,'farm')
+  await tap(page,'yard-recipes')
+  await tap(page,'yard-forge-0')
+  expect((await data(page)).inventory.hammer).toBe(4)
 })

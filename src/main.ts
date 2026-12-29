@@ -1,5 +1,7 @@
 import type { Tool } from './config/economy'
 import { journey } from './config/progress'
+import { market } from './ui/market'
+import { trade } from './core/market'
 import { unveil } from './core/story'
 import { finalScene, journal } from './ui/story'
 import './ui/story.css'
@@ -209,6 +211,18 @@ root.onclick=async event=>{
     case 'replace':start();break
     case 'settings':case 'leave':case 'pause':settings();break
     case 'manual':overlay(reference(!!game,p));break
+    case 'market':case 'buy':case 'donate':case 'claimstar':case 'claimcrown':{
+      const y=root.querySelector('.market .folio')?.scrollTop??0
+      const cash=p.coins
+      if(trade(p,name,+value,Date.now())){
+        if(cash>p.coins)journalEntry('farm.purchase',p.level,cash-p.coins)
+        save()
+        cue('reward')
+      }
+      overlay(market(p,Date.now()))
+      root.querySelector('.market .folio')?.scrollTo(0,y)
+      break
+    }
     case 'book':overlay(journal(p));break
     case 'scene':overlay(finalScene(true));break
     case 'resume':overlay();break

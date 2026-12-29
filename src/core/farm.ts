@@ -17,7 +17,7 @@ export function comfort(p:Save) {
   return effectValue(p,'cozy')+p.land.styles.reduce((v,d)=>v+appearance.adornment[d],0)+furry
 }
 export function unlockedDesigns(p:Save,i:number) {
-  const second=p.farm[i]>=appearance.newRank && stars(p)>=appearance.stars
+  const second=p.shop.owned.includes(13+i)||p.farm[i]>=appearance.newRank && stars(p)>=appearance.stars
   return !p.farm[i]?0:!second?1:keySites.includes(i) && p.land.delivered>=appearance.deliveries?3:2
 }
 export function redesign(p:Save,i:number,d:number) {
