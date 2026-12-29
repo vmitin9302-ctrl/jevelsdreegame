@@ -1,6 +1,6 @@
 {
   "name": "jevelsdreegame",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -10,6 +10,7 @@
     "build": "tsc --noEmit && vite build && node tools/precache.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "validate": "vitest run --mode validation tests/levels.test.ts",
+    "balance": "vitest run --mode balance tests/balance.test.ts --disableConsoleIntercept",
     "smoke": "playwright test"
   },
   "dependencies": {

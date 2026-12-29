@@ -36,7 +36,7 @@ export function menu(p:Save,report:string) {
 export function ready(p:Save,l:Level,kit:Tool[],easy:boolean,fresh:boolean) {
   const n=l.number,bonus=bonuses(p,n)
   const canHelp=p.lostAt===n&&p.failures>=journey.helpAt
-  const list=selectable(p).map(k=>button('kit-'+k,gem(toolsConfig[k].image)+(p.inventory[k]+bonus[k]),
+  const list=selectable(p).map(k=>button('kit-'+k,`<span class="sr">${toolNames[k]} · ${kit.includes(k)?t.on:t.off}</span>`+gem(toolsConfig[k].image)+(p.inventory[k]+bonus[k]),
     kit.includes(k)?'green':'wood dim',p.inventory[k]+bonus[k]===0)).join('')
   return `${friends()}${panel(`<h2>${t.zone} ${n}</h2><div class="goal">${goal(l)} × ${l.amount}</div>
     <h3>${label(l)}</h3><p>${t.left} · ${l.turns+bonus.turns+(easy?journey.helpTurns:0)}</p>

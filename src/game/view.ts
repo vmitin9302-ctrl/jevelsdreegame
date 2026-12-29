@@ -3,6 +3,7 @@ import { decorateBoard,puppet } from './decals'
 import { combos, size } from '../config/tuning'
 import { Apple, Bomb, Column, Rainbow, Row, col, color, kind, row, type Board, type Pair } from '../core/board'
 import type { Result, Step } from '../core/play'
+import { journey } from '../config/progress'
 import { cue } from '../ui/audio'
 
 const width=768, cell=width/size
@@ -124,7 +125,7 @@ export class Field extends Phaser.Scene {
     this.tweens.timeScale=15
   }
   async animate(pair:Pair|null, result:Result|null) {
-    const speed=this.reduced?30:Math.max(1,((pair?120:0)+(result?.steps.length??0)*425)/275)
+    const speed=this.reduced?30:Math.max(1,((pair?120:0)+(result?.steps.length??0)*425)/journey.animationMs)
     this.tweens.timeScale=this.time.timeScale=speed
     try {
       await this.playSteps(pair,result)
@@ -136,6 +137,7 @@ export class Field extends Phaser.Scene {
       return
     }
     this.clearHint()
+    const end=performance.now()+journey.animationMs
     if (pair) {
       for (const [i,j] of [pair,[pair[1],pair[0]]]) {
         this.tweens.add({targets:this.pieces[i],x:x(j),y:y(j),duration:115,yoyo:!result})
@@ -144,6 +146,7 @@ export class Field extends Phaser.Scene {
     }
     if (!result) return
     for (const step of result.steps) {
+      if(performance.now()>=end)break
       this.draw({...result.board,tiles:step.tiles,ice:step.ice,field:step.field})
       if(step.damaged.length) {
         cue('layer')
@@ -157,7 +160,8 @@ export class Field extends Phaser.Scene {
         this.tweens.add({targets:spark, angle:48,alpha:0,displayWidth:cell*1.5,displayHeight:cell*1.5,duration:180})
         this.tweens.add({targets:this.pieces[i],scale:0,ease:'Back.in',duration:155})
       }
-      await this.wait(step.combo?335:175)
+      await this.wait(Math.min(step.combo?335:175,Math.max(0,end-performance.now())*this.time.timeScale))
+      if(performance.now()>=end)break
       this.draw({...result.board,tiles:step.after})
       step.origins.forEach((from,i) => {
         const p=this.pieces[i]
@@ -167,7 +171,7 @@ export class Field extends Phaser.Scene {
         }
         if (step.created.includes(from)) this.tweens.add({targets:p,scale:1.25,yoyo:true,duration:90})
       })
-      await this.wait(218)
+      await this.wait(Math.min(218,Math.max(0,end-performance.now())*this.time.timeScale))
     }
     this.draw(result.board,result.shuffled)
     if(result.changed.length) {

@@ -70,9 +70,9 @@ export function settle(p:Save,now:number) {
   p.land.work=p.land.work.filter(w=>now<w.end)
   const gifts=finished.filter(w=>p.farm[w.site]<stages.length).map(w=>complete(p,w.site))
   if(!p.land.adopted && p.level>rules.animalWin) {
-    p.land.adopted=true
     const i=animalRules.adoptionSite
     if(!p.farm[i]&&!p.land.work.some(w=>w.site===i)) gifts.push(complete(p,i))
+    p.land.adopted=!!p.farm[i]
   }
   return gifts
 }

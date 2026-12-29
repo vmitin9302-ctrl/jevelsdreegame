@@ -342,7 +342,7 @@ test('две вкладки, подарок, экспорт, двойное по
   await expect(twin.locator('.home')).toBeVisible()
   expect((await stored(twin)).tasks.gift).toBe(true)
   await twin.close()
-  await click(page,'home')
+  await click(page,'resume')
   await click(page,'settings')
   await click(page,'export')
   const code=await page.locator('#code').inputValue()
@@ -379,4 +379,66 @@ test('главы и журнал на планшете',async({page},info)=>{
   const exported=page.waitForEvent('download')
   await click(page,'log')
   expect((await exported).suggestedFilename()).toBe('jevels-dree.json')
+})
+
+test('помощь, выбор инструментов и режим без движения на коротком экране',async({page})=>{
+  const p=initial()
+  p.intro=true
+  p.level=61
+  p.farm.fill(3)
+  p.failures=2
+  p.lostAt=61
+  await page.addInitScript(value=>localStorage.setItem('jevels.dree',value),pack(p))
+  await page.setViewportSize({width:360,height:640})
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await open(page)
+  await expect(page.locator('html')).toHaveClass(/calm/)
+  await click(page,'prepare')
+  await click(page,'easy')
+  await click(page,'kit-mix')
+  const controls=await page.locator('.panel button').evaluateAll(nodes=>nodes.map(node=>{
+    const {width,height,left,top,right,bottom}=node.getBoundingClientRect()
+    return {width,height,left,top,right,bottom}
+  }))
+  for(const b of controls){
+    expect(Math.min(b.width,b.height)).toBeGreaterThanOrEqual(44)
+    expect(Math.min(b.left,b.top)).toBeGreaterThanOrEqual(0)
+    expect(b.right).toBeLessThanOrEqual(360)
+    expect(b.bottom).toBeLessThanOrEqual(640)
+  }
+  await click(page,'start')
+  await page.locator(field).waitFor()
+  await expect(page.locator('[data-tool=mix]')).toHaveCount(0)
+  await expect(page.locator('.hud strong').last()).toHaveText(String(generate(61).turns+5))
+  const rect=await page.locator('.tip').boundingBox()
+  expect(rect!.y+rect!.height).toBeLessThanOrEqual(640)
+  await move(page,generate(61).solution[0])
+  await click(page,'pause')
+  await click(page,'autoHint')
+  await click(page,'resume')
+  expect((await stored(page)).autoHint).toBe(false)
+})
+
+test('обновление ждёт меню и сохраняет партию',async({page,browserName})=>{
+  test.skip(!process.env.PLAY_URL||browserName!=='chromium','Нужна сборка с активным service worker')
+  test.setTimeout(120_000)
+  await start(page)
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
+  await move(page,generate(1).solution[0])
+  const before=await stored(page)
+  await page.evaluate(async()=>{
+    // Install a second worker in this disposable test profile with a different script URL.
+    const next=await navigator.serviceWorker.register('./sw.js?test-update')
+    if(next.waiting)return
+    await new Promise<void>(done=>next.installing?.addEventListener('statechange',()=>{
+      if(next.waiting)done()
+    }))
+  })
+  await expect(page.locator('.update')).toHaveCount(0)
+  await click(page,'pause')
+  await click(page,'home')
+  await expect(page.locator('.update')).toBeVisible()
+  await Promise.all([page.waitForEvent('load'),click(page,'update')])
+  await page.locator(field).waitFor()
+  expect((await stored(page)).round).toEqual(before.round)
 })

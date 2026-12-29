@@ -17,5 +17,5 @@ export function rewardsPanel(p:Save) {
   return `<div class="overlay sheet"><div class="folio"><h2>${frame('riddles',14)} ${t.awards}</h2>
     ${button('gift',p.tasks.gift?t.done:t.gift+gem(10)+journey.gift,'wood',p.tasks.gift)}
     <h3>${t.tasks}</h3>${list(true)}<h3>${t.badges}</h3>${list(false)}
-    </div>${button('home',t.exit)}</div>`
+    </div>${button('resume',t.leave)}</div>`
 }

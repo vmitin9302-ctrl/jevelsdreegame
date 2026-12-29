@@ -118,3 +118,13 @@ it('подарки и задания меняются раз в день без 
   expect(p.coins).toBe(cash)
   expect(claim(p,'gift',0)).toBe(true)
 })
+
+it('учитывает при знакомстве с десятью животными уникальных гостей',()=>{
+  const p=initial()
+  p.level=40
+  p.farm.fill(3)
+  expect(claim(p,'award',13)).toBe(false)
+  p.land.guests.push(2)
+  expect(claim(p,'award',13)).toBe(true)
+  expect(claim(p,'award',13)).toBe(false)
+})

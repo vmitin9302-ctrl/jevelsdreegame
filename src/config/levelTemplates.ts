@@ -26,4 +26,4 @@ export const limits=[
   {from:71,low:4,high:21},{from:81,low:5,high:23},{from:91,low:5,high:24},{from:101,low:6,high:25}
 ]
 export const schedule={puzzle:10,offset:5,boss:20,chapter:30,bonus:6,base:24,late:121,trialCoins:75,
-  life:3,helpMoves:2,trapEvery:3,second:101,shapeWeight:2,reroll:6}
+  trapEvery:3,second:101,shapeWeight:2}

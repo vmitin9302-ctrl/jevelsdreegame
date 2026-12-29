@@ -1,8 +1,8 @@
 export const keySites=[0,3,4,5,12,16]
 export const appearance={
-  newRank:2,stars:12, deliveries:5, maxLooks:3,
+  newRank:2,stars:12, deliveries:5,
   adornment:[0,1,2], overlay:[-1,14,15],
-  sizes:[0.82,0.94,1], frame:256
+  sizes:[0.82,0.94,1]
 }
 
 export function artwork(i:number, design:number, stage:number) {

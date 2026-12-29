@@ -3,7 +3,7 @@ import { species } from '../config/breeds'
 import { rules } from '../config/farm'
 import { mergeFields } from './homestead'
 import type { Save } from './save'
-import { buildingCount } from './farm'
+import { buildingCount,hasPet } from './farm'
 import { breedCount } from './pets'
 
 const counters=()=>({wins:0,feed:0,combo:0})
@@ -31,6 +31,7 @@ export function countTask(p:Save,k:keyof ReturnType<typeof counters>,n=1) {
 export function scores(p:Save) {
   const s=p.land
   return {...p.tasks.total,build:buildingCount(p),visits:s.guests.length,orders:s.delivered,
+    animals:species.filter((_,i)=>hasPet(p,i)).length+s.guests.length,
     harvest:s.harvests,stars:Object.values(p.stars).reduce((v,n)=>v+n,0),
     breeds:species.reduce((v,_,i)=>v+breedCount(p,i),0),designs:s.designs.length,trials:s.trials.length,
     fair:Number(s.prize),wins:p.level-1}

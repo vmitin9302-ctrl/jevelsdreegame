@@ -73,5 +73,5 @@ export function decorateBoard(scene:Phaser.Scene,b:Board,unit:number,reduced:boo
     else tile('blocks',hazardRules[h.kind].frame,h.at,.7)
     mark(h.at,h.left,-unit*.23)
   }
-  if(f.quest==='keeper')puppet(scene,'riddles',5,6,px(7),py(7),unit*.82,f.done===2?'angry':'idle',reduced)
+  if(f.quest==='keeper')puppet(scene,'riddles',5,6,px(7)+unit*.23,py(7)-unit*.2,unit*.57,f.done===2?'angry':'idle',reduced)
 }

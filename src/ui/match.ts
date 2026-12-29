@@ -1,7 +1,6 @@
 import { size } from '../config/tuning'
 import { toolsConfig, type Tool } from '../config/economy'
-import { toolNames } from '../content/story'
-import { guide as g, words as t } from '../content/ru'
+import { toolNames,guide as g,words as t } from '../content/ru'
 import { briefing, goal, label, warning } from './guide'
 import { choice } from '../core/levels'
 import type { Pair } from '../core/board'
@@ -76,7 +75,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     },delay)
     if(import.meta.env.DEV)host.dataset.hint=pair.join(',')
   }
-  get('.tip').onclick=()=>{if(!busy){armed=false;selected=-1;paint(t.tapHint);hint(true)}}
+  get('.tip').onclick=()=>{if(!busy){armed=false;selected=-1;paint(available(r,p,'extra')&&r.turns===1?t.lastMove:t.tapHint);hint(true)}}
   root.onpointerdown=()=>{if(busy)view.fast()}
   function resume(message?:string) {
     busy=false
@@ -96,7 +95,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     const result=status(r)
     if(outcome){
       const route=level.solution[r.turn]
-      if(k!=='extra') r.turn=pair&&route&&pair.includes(route[0])&&pair.includes(route[1])?r.turn+1:-1
+      if(k!=='extra') r.turn=pair&&route&&pair[0]===route[0]&&pair[1]===route[1]?r.turn+1:-1
       refresh(p,Date.now())
       if(k)journalEntry('booster.'+k,level.number)
       if(combo){
@@ -142,12 +141,13 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
   let down:{x:number;y:number;i:number}|null=null
   host.onpointerdown=e=>{
     if (busy || !e.isPrimary) return
+    clear()
     const box=host.getBoundingClientRect()
     const x=e.clientX-box.left, y=e.clientY-box.top
     down={x:e.clientX,y:e.clientY,i:Math.floor(x*size/box.width)+size*Math.floor(y*size/box.height)}
     host.setPointerCapture(e.pointerId)
   }
-  host.onpointercancel=()=>{ down=null }
+  host.onpointercancel=()=>{ down=null;selected=-1;if(!busy&&!armed)hint() }
   host.onpointerup=e=>{
     if (!down || busy || !e.isPrimary) return
     const {i,x,y}=down
@@ -168,6 +168,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       clear()
       selected=i
       view.highlight([i])
+      if(p.autoHint)timer=window.setTimeout(()=>{selected=-1;hint(true)},journey.timeHint)
     }
   }
   resume()

@@ -175,3 +175,15 @@ it('просьбы и гости не награждают дважды',()=>{
   expect(greet(p)).toBe(false)
   expect(p.land.guests).toHaveLength(1)
 })
+
+it('отмена раннего курятника после восьмой победы сохраняет подарок Плюши',()=>{
+  const p=advanced(7)
+  expect(construct(p,5,now)).toBe(true)
+  p.level=9
+  settle(p,now+1)
+  expect(p.land.adopted).toBe(false)
+  expect(changeWork(p,5,now+2,false)).toBe(true)
+  expect(settle(p,now+3)).toHaveLength(1)
+  expect(p.farm[5]).toBe(1)
+  expect(settle(p,now+4)).toEqual([])
+})

@@ -208,7 +208,7 @@ root.onclick=async event=>{
     case 'accept':
       if(imported){Object.assign(p,imported);imported=null;save();boot()}
       break
-    case 'log':exportLog();break
+    case 'log':if(!exportLog())showWarning();break
     case 'reset':overlay(confirmAction(t.verify,'confirm',t.next));break
     case 'confirm':overlay(confirmAction(t.last,'erase',t.erase));break
     case 'erase':store.reset();Object.assign(p,initial());save();boot();break

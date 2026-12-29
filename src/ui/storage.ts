@@ -15,10 +15,13 @@ export function journalEntry(name:string,level:number,value=0) {
 }
 export function exportLog() {
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([localStorage.getItem(journal)??'[]'],{type:'application/json'}))
+  let events='[]'
+  try { events=localStorage.getItem(journal)??events } catch { return false }
+  a.href=URL.createObjectURL(new Blob([events],{type:'application/json'}))
   a.download='jevels-dree.json'
   a.click()
   window.setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+  return true
 }
 export function vault(root:HTMLElement) {
   let last:string|null=null,backup:string|null=null,warning='',locked=false

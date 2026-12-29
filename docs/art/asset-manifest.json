@@ -2694,5 +2694,17 @@
     "purpose": "Значок устанавливаемой игры",
     "prompt": "A full bleed square app icon for an original fantasy cozy orchard puzzle game. No rounded corners. Single huge centrally placed heart-shaped faceted red ruby gemstone with luminous coral and white highlights, bright deep red gradient facets, outlined with exactly one thick antique golden bevel. Small fresh apple leaves and two little creamy flowers curled around its lower rim. One four-point magical spark on top left facet. Very clean clear simple silhouette readable at thumbnail size. Rich softly painted deep dark peacock teal background edge-to-edge, smooth vignette and diffused turquoise light behind the ruby, no edge margins or border. Premium whimsical illustrated fairytale game art, softly hand painted, high contrast. No text, no words, no characters, no logos.",
     "negative": "No letters, logo, brand mark, border or rounded corners."
+  },
+  {
+    "id": "maskable-512",
+    "file": "public/maskable-512.png",
+    "size": [
+      512,
+      512
+    ],
+    "transparent": false,
+    "purpose": "Значок Android с полями для системной маски",
+    "prompt": "Create a single original square 1:1 full-bleed Android maskable app icon derived from this image of the ruby heart. Keep this exact artwork of the gold-mounted faceted red heart and two small apple blossoms, but zoom far out. Shrink the heart together with the leaves and flowers to about 55 percent of the whole canvas width, perfectly centered so every edge of every important shape is WELL INSIDE an imaginary centered circle of diameter 75 percent. Surround all sides with uninterrupted painted dark peacock teal background matching the source, subtle softly glowing turquoise halo around the heart. Ample teal padding. No new objects. No frame, no inset square, no rounded corners, no letters, no text, no watermark. Preserve the gouache jewel, softly dimensional style, warm light at top left, deep emerald shadows. Square output, no transparency.",
+    "negative": "No lettering, transparent regions, border or clipped decorations."
   }
 ]
