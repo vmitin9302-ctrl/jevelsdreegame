@@ -70,7 +70,7 @@ nav .new-run { height:12.5cqw; min-height:44px; font-size:5.2cqw; width:60cqw }
 .calm .toast { animation:expire 2.3s step-end both!important }
 @media (prefers-reduced-motion:reduce) { * { transition:none!important } }
 
-.intro-stats,.contact { font:800 max(14px,3.6cqw)/1.25 Nunito,sans-serif; min-height:44px; display:grid; place-items:center }
+.intro-stats,.contact { font:800 max(14px,3.6cqw)/1.25 'Nunito Variable',sans-serif; min-height:44px; display:grid; place-items:center }
 .intro-stats { position:absolute; top:max(1.8cqh,env(safe-area-inset-top)); right:4cqw; color:#fffae1; border:1px solid #fff6ce85; border-radius:24px; padding-inline:4cqw; background:#17382ec9 }
 .contact { color:#543318; font-size:max(16px,4.2cqw); text-underline-offset:.2em }
 #app .folio [data-do=support],#app .folio [data-do=supportcode],#app .folio [data-do=agree],#app .folio [data-do=withdraw] {font-size:4.35cqw}

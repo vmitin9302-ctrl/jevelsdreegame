@@ -42,10 +42,16 @@ export class Field extends Phaser.Scene {
     return p
   }
 
-  draw(board:Board, enter=false) {
+  private discard(){
     this.clearHint()
     this.tweens.killAll()
-    this.children.removeAll(true)
+    // Text objects own canvas textures until destroy() runs.
+    for(const child of this.children.getAll())child.destroy()
+    this.pieces=[]
+  }
+
+  draw(board:Board, enter=false) {
+    this.discard()
     this.pieces = board.tiles.map((v,i) => {
       if (board.ice[i]) this.picture('gems',8,cell).setPosition(x(i),y(i)).setAlpha(0.95)
       const p = this.piece(v,i)
@@ -122,11 +128,9 @@ export class Field extends Phaser.Scene {
 
   rest() {
     this.game.loop.sleep()
-    this.clearHint()
+    this.discard()
     this.time.removeAllEvents()
-    this.tweens.killAll()
-    this.children.removeAll(true)
-    this.pieces=[]
+    surface.remove()
     this.cameras.main.resetFX()
     this.time.timeScale=this.tweens.timeScale=1
   }

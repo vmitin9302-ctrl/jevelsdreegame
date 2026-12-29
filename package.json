@@ -17,7 +17,8 @@
     "startup": "node tools/startup.mjs",
     "upgrade": "node tools/upgrade.mjs",
     "device": "node tools/device.mjs",
-    "playtest": "node tools/playtest.mjs"
+    "playtest": "node tools/playtest.mjs",
+    "packaging": "node tools/packaging.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "6.0.1",

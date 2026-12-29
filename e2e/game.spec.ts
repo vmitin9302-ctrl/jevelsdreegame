@@ -631,3 +631,61 @@ test('публичное обращение не получает имя пит�
   expect(JSON.parse(Buffer.from(code.slice(4),'base64').toString()).land.pets[0].name).toBe('')
   expect((await stored(page)).land.pets[0].name).toBe('Ласточка')
 })
+
+
+test('перезапуски сложного поля освобождают холсты надписей',async({page,browserName})=>{
+  test.skip(browserName!=='chromium','Счётчик холстов требует CDP')
+  await fixture(page,61)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await start(page)
+  const cdp=await page.context().newCDPSession(page)
+  async function canvases(){
+    await cdp.send('HeapProfiler.collectGarbage')
+    const {result}=await cdp.send('Runtime.evaluate',{expression:'HTMLCanvasElement.prototype',objectGroup:'probe'})
+    const {objects}=await cdp.send('Runtime.queryObjects',{prototypeObjectId:result.objectId!,objectGroup:'probe'})
+    const count=await cdp.send('Runtime.callFunctionOn',{objectId:objects.objectId!,functionDeclaration:'function(){return this.length}'})
+    await cdp.send('Runtime.releaseObjectGroup',{objectGroup:'probe'})
+    return count.result.value as number
+  }
+  const solution=generate(61).solution
+  async function repeat(){
+    for(const pair of solution.slice(0,3))await move(page,pair)
+    await click(page,'pause')
+    await click(page,'restart')
+    await page.locator(field).waitFor()
+  }
+  await repeat()
+  const first=await canvases()
+  for(let i=0;i<8;i++)await repeat()
+  expect(await canvases()).toBeLessThanOrEqual(first+2)
+})
+
+
+test('страница игры, восемь снимков, вопросы и переход к игре',async({page,browserName},info)=>{
+  await page.goto('./about/')
+  await expect(page.locator('h1')).toHaveText('Яблоневый ручей')
+  await page.evaluate(()=>document.fonts.ready)
+  for(const [width,height] of [[360,640],[768,1024],[1440,900]]){
+    await page.setViewportSize({width,height})
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
+    await page.locator('.cover').evaluate(el=>(el as HTMLImageElement).decode())
+    await page.screenshot({path:info.outputPath('about'+width+'.png')})
+  }
+  await expect(page.locator('.strip img')).toHaveCount(8)
+  for(const b of await page.locator('.strip button').all()){
+    await b.click()
+    await page.locator('dialog img').evaluate(el=>(el as HTMLImageElement).decode())
+    await page.keyboard.press('Escape')
+  }
+  await expect(page.locator('details')).toHaveCount(7)
+  await page.locator('summary').nth(1).click()
+  await expect(page.locator('details[open]')).toContainText('30 секунд')
+  const video=page.locator('video')
+  if(browserName==='chromium'&&await video.evaluate(el=>!!(el as HTMLVideoElement).canPlayType('video/mp4; codecs="avc1.64001f"'))){
+    await video.evaluate(async node=>{const el=node as HTMLVideoElement;el.muted=true;await el.play()})
+    await expect.poll(()=>video.evaluate(el=>(el as HTMLVideoElement).currentTime)).toBeGreaterThan(.15)
+    expect(await video.evaluate(node=>{const el=node as HTMLVideoElement;return [el.videoWidth,el.videoHeight,Math.round(el.duration)]})).toEqual([720,1280,19])
+  }
+  await page.locator('.lead .play').click()
+  await page.locator('.intro').waitFor()
+})

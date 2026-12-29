@@ -5,6 +5,15 @@ import { join } from 'node:path'
 const notices = ['LICENSE','docs/art/Alegreya-OFL.txt','docs/art/Nunito-OFL.txt']
 writeFileSync('dist/LICENSES.txt',notices.map(path=>readFileSync(path,'utf8')).join('\n\n'))
 
+// The separate promotional page shares the game's self-hosted font files.
+const fonts=readdirSync('dist/assets').filter(f=>/^(alegreya|nunito)-(cyrillic|latin)-.*woff2$/.test(f))
+const faces=fonts.map(name=>{
+  const title=name.startsWith('alegreya')
+  const script=name.includes('-cyrillic-')?'U+0400-052F,U+2116':'U+0000-00FF,U+2000-206F'
+  return `@font-face{font-family:${title?'Alegreya':'Nunito'};src:url("../assets/${name}") format("woff2");font-display:swap;font-weight:${title?'800':'200 1000'};unicode-range:${script}}`
+})
+const pageCSS='dist/about/page.css'
+writeFileSync(pageCSS,readFileSync(pageCSS,'utf8').replace('/* Local fonts */',faces.join('\n')))
 const worker = readFileSync('tools/sw.js','utf8')
 const files = readdirSync('dist',{ recursive:true })
   .filter(name=>!/^about[\\/]/.test(name)&&name!=='sw.js' && statSync(join('dist',name)).isFile())

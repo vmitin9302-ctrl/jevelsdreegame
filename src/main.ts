@@ -132,7 +132,11 @@ function boot() {
   else home()
 }
 const openYard=yard(root,p,save,screen)
-root.addEventListener('pointerdown',()=>prepareAudio(p))
+let boardPress=false
+root.addEventListener('pointerdown',event=>{
+  boardPress=!!(event.target as Element).closest('#field')
+  prepareAudio(p)
+},{capture:true})
 root.addEventListener('keydown',()=>prepareAudio(p))
 window.addEventListener('pageshow',()=>setAudio(p))
 document.addEventListener('visibilitychange',()=>{
@@ -143,6 +147,8 @@ document.addEventListener('visibilitychange',()=>{
   setAudio(p)
 })
 root.onclick=async event=>{
+  // A compatibility click can land on a new screen after the original field has been detached.
+  if(boardPress&&event.detail>0)return
   const action=(event.target as Element).closest('button')?.dataset.do
   if(!action||root.classList.contains('busy'))return
   cue('tap')
