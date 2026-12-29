@@ -21,7 +21,7 @@ export class Field extends Phaser.Scene {
     this.ready = ready
   }
   preload() {
-    for (const [key,frame] of Object.entries({gems:224,icons:224,blocks:256,riddles:256}))
+    for (const [key,frame] of Object.entries({gems:224,icons:224,blocks:256,riddles:256,wonders:156}))
       this.load.spritesheet(key,`./assets/art/${key}.webp`,{frameWidth:frame,frameHeight:frame})
   }
   create() { this.ready() }
@@ -59,6 +59,7 @@ export class Field extends Phaser.Scene {
         p.setScale(0.74)
         if (board.ice[i]===2) p.add(this.picture('gems',8,cell*1.18).setAlpha(0.52))
       }
+      if(board.field?.theme===0&&!board.field.turn&&(i+board.seed)%4===0)p.setAlpha(.33)
       if (enter&&!this.reduced) {
         const scale = p.scale
         p.setScale(0)

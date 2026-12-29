@@ -2,7 +2,7 @@ export const obstacles=['grass','ice','chain','web','rock','mud','fog','seal','n
 export type Obstacle=typeof obstacles[number]
 export const sources=['hit','near','line','bomb','rainbow','hammer','mix','special','delivery'] as const
 export type Source=typeof sources[number]
-export type Barrier={kind:Obstacle; hp:number}
+export type Barrier={kind:Obstacle; hp:number; elite?:boolean}
 type Rule={layers:number;fixed:boolean;hidden:boolean;damage:Record<Source,number>;weight:number}
 function rule(layers:number,weight:number,fixed:boolean,hidden:boolean,keys:Source[]):Rule {
   const damage=Object.fromEntries(sources.map(k=>[k,Number(keys.includes(k))])) as Record<Source,number>

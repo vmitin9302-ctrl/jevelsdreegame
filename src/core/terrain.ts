@@ -1,12 +1,13 @@
+import { sentinels } from '../config/chapters'
 import { cells, size } from '../config/tuning'
-import { goals, phaseCover, phaseTargets, type Quest } from '../config/levelTemplates'
+import { goals, phaseCover, type Quest } from '../config/levelTemplates'
 import { interactions, matrix, type Barrier, type Obstacle, type Source } from '../config/obstacles'
 import { type Mechanic } from '../config/mechanics'
 import type { Trap } from '../config/traps'
 
 export type Hazard={kind:Trap; at:number; left:number; count:number; aim:number[]}
 export type Terrain={
-  blocks:(Barrier|null)[]; hazard?:Hazard; motion:Mechanic[]
+  boss?:number; theme?:number; alternate?:boolean; blocks:(Barrier|null)[]; hazard?:Hazard; motion:Mechanic[]
   quest:Quest; targets:number[]; done:number; phase:number; seed:number; turn:number; coins:number
 }
 export function terrain(quest:Quest,seed:number):Terrain {
@@ -41,7 +42,8 @@ export function damage(f:Terrain,i:number,hit:Set<Source>) {
   for(const k of hit) {
     const n=matrix[b.kind].damage[k]
     if(!n) continue
-    f.blocks[i]=b.hp>n?{kind:b.kind,hp:b.hp-n}:null
+    const amount=b.elite&&['bomb','line','rainbow'].includes(k)?2:n
+    f.blocks[i]=b.hp>amount?{...b,hp:b.hp-amount}:null
     if(!f.blocks[i]&&b.kind==='seal') f.coins+=interactions.treasure
     return true
   }
@@ -85,11 +87,12 @@ export function impact(f:Terrain,w:Wave) {
   return hit
 }
 export function nextPhase(f:Terrain,cleared:number,activated:number,gems:number) {
-  if(f.quest!=='keeper'||f.done>=phaseTargets.length) return false
-  f.phase+=[cleared,activated,gems][f.done]
-  if(f.phase<phaseTargets[f.done])return false
+  const {order,targets}=sentinels[f.boss??0]
+  if(f.quest!=='keeper'||f.done>=targets.length) return false
+  f.phase+=[cleared,activated,gems][order[f.done]]
+  if(f.phase<targets[f.done])return false
   f.done++
   f.phase=0
-  if(f.done<phaseTargets.length)block(f,goals.keeper[f.done],phaseCover[f.done])
+  if(f.done<targets.length)block(f,goals.keeper[f.done],phaseCover[order[f.done]])
   return true
 }

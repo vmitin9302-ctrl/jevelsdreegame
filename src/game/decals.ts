@@ -2,7 +2,7 @@ import type Phaser from 'phaser'
 import { obstacles } from '../config/obstacles'
 import { hazardRules } from '../config/traps'
 import { paths } from '../config/mechanics'
-import { goals } from '../config/levelTemplates'
+import { constellation, sentinels } from '../config/chapters'
 import { Apple, col, row, type Board } from '../core/board'
 import { size } from '../config/tuning'
 import { pose } from '../core/rig/pose'
@@ -47,13 +47,14 @@ export function decorateBoard(scene:Phaser.Scene,b:Board,unit:number,reduced:boo
     if(ob){
       const alpha=ob.kind==='chain'?0.78:ob.kind==='grass'||ob.kind==='ice'||ob.kind==='mud'?0.74:1
       tile('blocks',obstacles.indexOf(ob.kind),i).setAlpha(alpha)
+      if(ob.elite)tile('wonders',10,i,.48).setPosition(px(i)-unit*.25,py(i)-unit*.26)
       if(ob.hp>1)mark(i,ob.hp,unit*.21)
     }
     if(b.tiles[i]===Apple&&f.quest==='rescue')tile('riddles',1,i,.85)
   }
   if(f.quest==='lights'||f.quest==='trial'||f.quest==='water'||f.quest==='runes') {
     const mode=f.quest
-    goals[mode].forEach((cell,index)=>{
+    constellation(mode,!!f.alternate).forEach((cell,index)=>{
       const lit=!f.targets.includes(cell)
       const base=tile('riddles',mode==='runes'?4:mode==='water'?3:2,cell,.7)
       base.setPosition(px(cell)-unit*.16,py(cell)-unit*.15).setAlpha(lit?.88:.72)
@@ -73,5 +74,6 @@ export function decorateBoard(scene:Phaser.Scene,b:Board,unit:number,reduced:boo
     else tile('blocks',hazardRules[h.kind].frame,h.at,.7)
     mark(h.at,h.left,-unit*.23)
   }
-  if(f.quest==='keeper')puppet(scene,'riddles',5,6,px(7)+unit*.23,py(7)-unit*.2,unit*.57,f.done===2?'angry':'idle',reduced)
+  if(f.quest==='keeper'&&f.boss)tile('wonders',sentinels[f.boss].portrait,7,.82)
+  else if(f.quest==='keeper')puppet(scene,'riddles',5,6,px(7)+unit*.23,py(7)-unit*.2,unit*.57,f.done===2?'angry':'idle',reduced)
 }

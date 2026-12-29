@@ -5,7 +5,7 @@ import type { Mechanic } from './mechanics'
 export type Feature=Obstacle|Trap|Mechanic
 export const lessonsAt:Record<number,Feature>={
   3:'ice',11:'grass',16:'chain',21:'web',26:'rock',31:'mud',36:'fog',41:'seal',46:'nest',
-  51:'hedge',56:'spread',61:'frog',66:'fuse',71:'wind',76:'portal',81:'spring',86:'belt',91:'lift',96:'dual'
+  51:'hedge',56:'spread',62:'frog',66:'fuse',71:'wind',76:'portal',81:'spring',86:'belt',92:'lift',96:'dual'
 }
 export const progression=Object.entries(lessonsAt).map(([n,item])=>({n:+n,item}))
 export const puzzles=['water','lights','keys','runes','rescue'] as const

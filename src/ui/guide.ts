@@ -1,5 +1,6 @@
 import type { Save } from '../core/save'
-import { progression, phaseTargets, type Feature } from '../config/levelTemplates'
+import { sentinels,themes,eliteAt } from '../config/chapters'
+import { progression, type Feature } from '../config/levelTemplates'
 import { matrix, obstacles, sources, type Obstacle } from '../config/obstacles'
 import { hazardRules, traps, type Trap } from '../config/traps'
 import { mechanics, type Mechanic } from '../config/mechanics'
@@ -15,15 +16,20 @@ export function symbol(item:Feature) {
   return frame('riddles',7+mechanics.indexOf(item as Mechanic))
 }
 export function goal(l:Level) {
+  if(l.design.boss)return frame('wonders',sentinels[l.design.boss].portrait)
   const k=l.design.quest
   if(k==='normal'||k==='dual') return gem(({gem:l.target,apple:9,ice:8,score:11})[l.goal])
   return frame('riddles',({keys:0,rescue:1,lights:2,water:3,runes:4,keeper:5,trial:11})[k])
 }
-export const label=(l:Level)=>g.quests[l.design.quest]||goalNames[l.goal]
+export const label=(l:Level)=>l.design.boss?sentinels[l.design.boss].name:g.quests[l.design.quest]||goalNames[l.goal]
 export const briefing=(l:Level)=>tips[l.number-1]??g.explain[l.design.quest]
 export function lesson(l:Level,fresh:boolean) {
+  const theme=themes[l.design.theme]
+  const header=theme?`<small>${theme[0]} · ${theme[1]}</small>`:''
   const k=l.design.lesson
-  return fresh&&k?`<p class="lesson">${symbol(k)} <b>${g.entries[k][0]}</b> · ${g.entries[k][1]}</p>`:`<p>${briefing(l)}</p>`
+  if(l.design.boss)return header+'<p>'+sentinels[l.design.boss].tip+'</p>'
+  if(eliteAt(l.number))return header+'<p>Элита · лишний слой. Лучи и бомбы снимают по два.</p>'
+  return header+(fresh&&k?`<p class="lesson">${symbol(k)} <b>${g.entries[k][0]}</b> · ${g.entries[k][1]}</p>`:`<p>${briefing(l)}</p>`)
 }
 export function reference(paused:boolean,p:Save) {
   return `<div class="overlay sheet manual"><div class="folio"><h2>${g.rules}</h2>
@@ -42,8 +48,10 @@ export function warning(r:Round) {
   const h=f.hazard
   const text:string[]=[]
   if(h)text.push(symbol(h.kind)+g.entries[h.kind][0]+' · '+h.left+(h.left===1?' !':''))
-  if(f.quest==='keeper'&&f.done<3)text.push(g.phase+' '+(f.done+1)+' · '+g.steps[f.done]+
-    (f.done===2?gem(f.seed%r.board.palette):'')+' '+f.phase+'/'+phaseTargets[f.done])
+  const pattern=sentinels[f.boss??0],step=pattern.order[f.done]
+  if(f.theme!==undefined&&f.theme>=0&&!f.turn)text.push(themes[f.theme][0])
+  if(f.quest==='keeper'&&f.done<3)text.push(g.phase+' '+(f.done+1)+' · '+g.steps[step]+
+    (step===2?gem(f.seed%r.board.palette):'')+' '+f.phase+'/'+pattern.targets[f.done])
   if(f.quest==='water'||f.quest==='runes')text.push(g.rune+' '+f.targets.map((_,i)=>i+1+f.done).join(' → '))
   if(f.quest==='dual'||r.level.number===11)text.push(symbol('grass')+f.blocks.filter(b=>b?.kind==='grass').length)
   return text.length?`<div class="advice">${text.join(' · ')}</div>`:''

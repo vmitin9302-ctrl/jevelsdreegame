@@ -107,14 +107,14 @@ export function collect(p:Save,r:Round) {
 export function restoreRound(r:Round|undefined,p:Save):Round|null {
   if(!r?.level||r.settled||!Number.isSafeInteger(r.level.number)||r.level.number<1||r.level.number>p.level)return null
   if(!Number.isSafeInteger(r.level.salt)||r.level.salt<0)return null
-  const level=candidate(r.level.number,r.level.design.quest==='trial',r.level.salt)
+  const level=candidate(r.level.number,r.level.design.quest==='trial',r.level.salt,(r.level.design.revision??12)===12)
   if(!level||r.level.seed!==level.seed)return null
   const b=r.board, f=b?.field
   const safe=(n:number)=>Number.isSafeInteger(n)&&n>=0
   const indices=(v:number[])=>Array.isArray(v)&&v.every(i=>safe(i)&&i<cells)
   if(!b||b.tiles?.length!==cells||b.ice?.length!==cells||!b.tiles.every(v=>safe(v)&&v<=Apple)||
     !b.ice.every(safe)||!safe(b.seed)||b.palette!==level.palette||!!f!==!!level.board.field)return null
-  if(f&&(f.quest!==level.design.quest||!indices(f.targets)||![f.done,f.phase,f.turn,f.coins,f.seed].every(safe)||
+  if(f&&((f.boss??0)!==level.design.boss||(f.theme??-1)!==level.design.theme||f.quest!==level.design.quest||!indices(f.targets)||![f.done,f.phase,f.turn,f.coins,f.seed].every(safe)||
     f.blocks.length!==cells||!f.blocks.every(v=>!v||obstacles.includes(v.kind)&&safe(v.hp))||
     !f.motion.every(k=>mechanics.includes(k))||f.hazard&&(!traps.includes(f.hazard.kind)||
       !indices(f.hazard.aim)||!safe(f.hazard.left)||!safe(f.hazard.count)||!indices([f.hazard.at]))))return null

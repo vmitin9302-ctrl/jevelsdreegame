@@ -1,3 +1,4 @@
+import { storm } from '../config/chapters'
 import { liftEvery, paths } from '../config/mechanics'
 import { cells, size } from '../config/tuning'
 import { hazardRules, spreadLimit, type Trap } from '../config/traps'
@@ -54,6 +55,13 @@ export function tickHazards(b:Board,changed:Set<number>) {
   f.turn++
   const h=f.hazard
   const affected:number[]=[]
+  if(f.theme===1&&storm.includes(f.turn)){
+    const cell=(f.seed+f.turn)%cells
+    for(let j=0;j<cells;j++){
+      const i=(cell+j)%cells
+      if(plain(b,i)){block(f,i,'mud');affected.push(i);break}
+    }
+  }
   if(h && --h.left===0) {
     affected.push(...trigger(b))
     h.left=hazardRules[h.kind].period

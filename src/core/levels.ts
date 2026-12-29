@@ -12,18 +12,18 @@ import { matches } from './matches'
 
 export type Level=Plan&{number:number; salt:number; target:number; board:Board; solution:Pair[]; design:Template}
 
-export function plan(number:number):Plan {
+export function plan(number:number,legacy=false):Plan {
   if(!Number.isSafeInteger(number)||number<1)throw new Error(words.badLevel)
   if(number<=lessons.length)return lessons[number-1]
   const goal=cycle[(number-1)%cycle.length]
   const step=steps.filter(s=>s.start<=number).at(-1)!
   const seed=next(Math.imul(number,0x9e3779b1)^Math.floor(number/2**32))
-  const intro=lessonsAt[number]!==undefined
+  const intro=legacy&&[61,62,91,92].includes(number)?number%10===1:lessonsAt[number]!==undefined
   return {seed,goal,amount:step[goal],turns:step.turns+(intro?schedule.bonus:0),palette:step.palette,double:step.double}
 }
-export function layout(number:number,salt:number,trial=false):Level {
-  const p=plan(number),seed=trial?next(p.seed^0x5da1):p.seed
-  const design=template(number,seed,p.turns,trial)
+export function layout(number:number,salt:number,trial=false,legacy=false):Level {
+  const p=plan(number,legacy),seed=trial?next(p.seed^0x5da1):p.seed
+  const design=template(number,seed,p.turns,trial,legacy)
   const b=fresh(next(seed^Math.imul(salt,0x85ebca6b)),p.palette)
   const target=draw(b)
   const goal=design.quest==='dual'?'gem':design.covers.includes('nest')?'apple':p.goal
@@ -110,8 +110,8 @@ export function firstSalt(n:number,trial=false){
   const i=n-1,code=codes[Math.floor(i/100)]?.[i%100]
   return !trial&&code?Math.max(0,alphabet.indexOf(code)):0
 }
-export function candidate(number:number,trial:boolean,salt:number):Level|undefined{
-  const level=layout(number,salt,trial)
+export function candidate(number:number,trial:boolean,salt:number,legacy=false):Level|undefined{
+  const level=layout(number,salt,trial,legacy)
   if(matches(masked(level.board.tiles,level.board.field)).clear.size)return
   const solution=solve(level)??solve(level,true)
   if(solution)return {...level,solution}
