@@ -1,8 +1,10 @@
 import { price, rewards, tools, type Tool } from '../config/economy'
 
+import { plots, stages } from '../config/farm'
+
 export function initial() {
   return {
-    version:2 as const, coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
+    version:3 as const, farm:plots.map(()=>0), coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
     inventory:{ hammer:rewards.stock, mix:rewards.stock, extra:rewards.stock },
     ranks:{ hammer:1, mix:1, extra:1 }, sound:true, music:true
   }
@@ -20,7 +22,8 @@ export function restore(raw:string|null): Save {
     if (data.version === 1) {
       data.level = count(data.completed)+1
       data.inventory = data.boosters
-    } else if (data.version !== 2) return p
+    } else if (data.version !== 2 && data.version !== 3) return p
+    p.farm = plots.map((_,i)=>Math.min(stages.length,count(data.farm?.[i])))
     p.level = Math.max(1,count(data.level,1))
     p.coins = count(data.coins,p.coins)
     for (const [key,n] of Object.entries(data.stars ?? {}))

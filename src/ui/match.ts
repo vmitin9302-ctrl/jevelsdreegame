@@ -19,14 +19,14 @@ function hud(r:Round) {
 
 function toolbar(r:Round,p:Save,armed:boolean) {
   return tools.map(k=>{
-    const count = p.inventory[k] + (k==='mix' ? r.freeMix : 0)
+    const count = p.inventory[k] + r.bonus[k] + (k==='mix' ? r.freeMix : 0)
     return `<button type="button" class="tool ${armed && k==='hammer'?'armed':''}" data-tool="${k}"
       ${available(r,p,k)?'':'disabled'}>${gem(toolsConfig[k].image)}<b>${count}</b>${toolNames[k]}</button>`
   }).join('')
 }
 
 export async function match(root:HTMLElement, p:Save, level:Level, save:()=>void, finish:(prize:Prize)=>void) {
-  const r=begin(level)
+  const r=begin(level,p)
   const tip=tips[level.number-1] ?? 'Обменяй две спецфигуры, чтобы вызвать двойное заклинание.'
   root.innerHTML=`<div class="screen match">
     <header>${roundButton('leave',3,'Выйти')}<h2>Поляна ${level.number}</h2>${roundButton('pause',0,'Пауза')}</header>

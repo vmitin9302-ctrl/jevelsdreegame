@@ -18,9 +18,9 @@ h1,h2,h3,p { margin:0 }
 h2,h3,.btn,.return { font:800 8cqw/1.08 Alegreya,serif }
 h3 { font-size:5.6cqw }
 small { font-size:3.5cqw }
-.btn,.wallet span,.return,.hud div { color:#fff4d3; text-shadow:0 .45cqw .3cqw #452109; background:url('/assets/art/buttons.webp') center 0/100% 600% no-repeat }
+.btn,.wallet span,.hud div { color:#fff4d3; text-shadow:0 .45cqw .3cqw #452109; background:url('/assets/art/buttons.webp') center 0/100% 600% no-repeat }
 .btn { width:67cqw; min-height:14.5cqw; gap:1.6cqw; font-size:6.4cqw; white-space:nowrap; filter:drop-shadow(0 .7cqw .4cqw #3e1e1255) }
-.wood,.wallet span,.return { background-position-y:20% }
+.wood,.wallet span { background-position-y:20% }
 .plum { background-position-y:40% }
 .round,.icon { display:inline-block; width:1.5em; height:1.5em; flex-shrink:0; vertical-align:middle }
 .icon { background:center/400% 400% no-repeat; background-position:var(--x) var(--y); pointer-events:none }
@@ -54,7 +54,7 @@ nav>.btn { font-size:8cqw; width:83cqw; height:18.5cqw }
 .goal { font-size:7.5cqw; gap:2cqw; line-height:1; font-weight:1000 }
 .rating { font-size:9cqw; gap:2cqw }
 .rating>span:nth-child(2) { font-size:12cqw; margin-top:-3cqw }
-.return { z-index:3; width:47cqw; min-height:11cqw; font-size:5cqw; position:absolute; bottom:4.5cqh }
+.return { z-index:3; width:91cqw; min-height:11cqw; font-size:5cqw; position:absolute; bottom:4.5cqh }
 .shop .panel { margin:auto }
 article { flex-direction:column; width:100%; gap:1cqw }
 article .btn { font-size:4.7cqw; min-height:10cqw; width:53cqw }
@@ -88,4 +88,29 @@ article h3 .icon { width:9.4cqw; height:9.4cqw }
  .match { gap:.6cqh; padding-block:1cqh }
  .match .tip { min-height:13cqw; font-size:3.2cqw; padding-block:1.8cqw }
  .return { bottom:2cqh }
+}
+
+.farm { background:url('/assets/art/meadow.webp') center/cover; justify-content:space-between }
+.farm footer { display:flex; align-items:center; gap:2cqw; width:100%; z-index:1 }
+.farm footer .btn { width:49cqw; min-height:13cqw; font-size:5cqw }
+.farm footer strong,.toast,.plot span {
+  display:flex; align-items:center; justify-content:center; color:#fff0be;
+  background:url('/assets/art/buttons.webp') center 20%/100% 600% no-repeat
+}
+.farm footer strong { font-size:3.4cqw; height:11cqw; flex:1 }
+.land { position:absolute; inset:0 }
+.plot { position:absolute; width:25cqw; aspect-ratio:1; translate:-50% -50%; filter:drop-shadow(0 .6cqw 1cqw #25330f66) }
+.plot-art { width:100%; aspect-ratio:1; display:block; background-position:var(--x) var(--y); background-size:400% 300%; background-repeat:no-repeat }
+.farm0 { background-image:url('/assets/art/farm0.webp') }
+.farm1 { background-image:url('/assets/art/farm1.webp') }
+.farm2 { background-image:url('/assets/art/farm2.webp') }
+.plot span { position:absolute; bottom:-1cqw; font-weight:1000; width:13cqw; height:6.5cqw; font-size:4cqw; gap:.8cqw }
+.locked .plot-art { filter:saturate(.2) brightness(.8); opacity:.75; scale:.83 }
+.site .plot-art { opacity:.9; scale:.87 }
+.panel .plot-art { width:min(46cqw,22cqh) }
+.toast { position:absolute; top:38%; z-index:2; pointer-events:none; width:86%; height:15cqw; background-position-y:100%; animation:toast 2.2s both }
+@keyframes toast {
+  0% { opacity:0; transform:translateY(4cqw) }
+  16%,80% { opacity:1; transform:translateY(0) }
+  100% { opacity:0; transform:translateY(-8cqw) }
 }

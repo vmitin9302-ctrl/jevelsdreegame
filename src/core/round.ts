@@ -4,8 +4,12 @@ import { gain, type Level } from './levels'
 import { hammer, play, type Result } from './play'
 import type { Save } from './save'
 
-export function begin(level:Level) {
-  return { level, board:copyBoard(level.board), turns:level.turns, progress:0, points:0,
+import { bonuses } from './farm'
+import { initial } from './save'
+
+export function begin(level:Level,p:Save=initial()) {
+  const bonus=bonuses(p,level.number)
+  return { level, board:copyBoard(level.board), turns:level.turns+bonus.turns, bonus, progress:0, points:0,
     uses:{ hammer:0,mix:0,extra:0 }, freeMix:0, settled:false }
 }
 export type Round = ReturnType<typeof begin>
@@ -30,7 +34,7 @@ export function exchange(r:Round,pair:Pair) {
 
 export const power = (p:Save,k:Tool) => toolsConfig[k].power[p.ranks[k]-1]
 export const available = (r:Round,p:Save,k:Tool) => status(r) === 'active' &&
-  (k === 'mix' && r.freeMix > 0 || r.uses[k] < toolsConfig[k].limit && p.inventory[k] > 0)
+  (k === 'mix' && r.freeMix > 0 || r.uses[k] < toolsConfig[k].limit && p.inventory[k]+r.bonus[k] > 0)
 
 export function useTool(r:Round,p:Save,k:Tool,at=-1): Result | true | null {
   if (!available(r,p,k)) return null
@@ -53,7 +57,8 @@ export function useTool(r:Round,p:Save,k:Tool,at=-1): Result | true | null {
     }
     r.freeMix = strength-1
   }
-  p.inventory[k]--
+  if (r.bonus[k]) r.bonus[k]--
+  else p.inventory[k]--
   r.uses[k]++
   return outcome
 }
@@ -64,7 +69,8 @@ export function collect(p:Save,r:Round) {
   const n = r.level.number
   const first = n === p.level
   const rating = 1 + rewards.starsAt.filter(x => r.turns >= r.level.turns*x).length
-  const coins = (first ? rewards.first : rewards.repeat) + rating*rewards.perStar
+  const base = (first ? rewards.first : rewards.repeat) + rating*rewards.perStar
+  const coins = Math.round(base * (100+r.bonus.percent)/100) + r.bonus.flat
   const gift = first && n % rewards.toolEvery === 0 ? tools[(n/rewards.toolEvery-1) % tools.length] : null
   if (gift) p.inventory[gift]++
   p.coins += coins

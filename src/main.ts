@@ -8,6 +8,10 @@ import { button, friends, gem, icon, panel, roundButton, wallet } from './ui/com
 import { match, targetImage, type Prize } from './ui/match'
 import './ui/style.css'
 
+import { construct } from './core/farm'
+import { plots } from './config/farm'
+import { farm, detail, bonusLine } from './ui/farm'
+
 document.title=title
 const root=document.querySelector<HTMLElement>('#app')!
 const key='jevels.dree'
@@ -30,18 +34,19 @@ function screen(body:string, type='') {
 }
 
 function home() {
-  screen(`<header>${wallet(p)}${roundButton('settings',0,'Настройки')}</header>
+  screen(`<header>${wallet(p)}<div>${roundButton('levels',6,'Поляны')}${roundButton('settings',0,'Настройки')}</div></header>
   <h1 class="logo" aria-label="Jevels Dree"></h1>
   ${friends()}
   <nav>${button('prepare',`Играть · ${p.level}`)}
   <div class="shortcuts">${button('shop',icon(2)+'Мастерская','wood')}
-  ${button('levels',icon(6)+'Поляны','wood')}</div></nav>`,'home')
+  ${button('farm',icon(1)+'Ферма','wood')}</div></nav>`,'home')
 }
 
 function prepare(n=p.level) {
   level=generate(n)
   screen(`${friends()}${panel(`<h2>Поляна ${n}</h2><div class="goal">${gem(targetImage(level))} × ${level.amount}</div>
     <h3>${goalNames[level.goal]}</h3><p>Ходов в запасе · ${level.turns}</p>
+    <small>${bonusLine(p,n)}</small>
     <p>${tips[n-1] ?? 'Каждая новая поляна возвращает долине немного волшебства.'}</p>
     ${button('start','Начать')}${button('home','В меню','wood')}`)}`,'dialog')
 }
@@ -54,7 +59,7 @@ function finish(prize:Prize) {
     ${prize.gift?`<p>Подарок · ${toolNames[prize.gift]}</p>`:''}
     ${button('prepare','Дальше')}` : `<h2>Ходы закончились</h2>
     <p>Искра верит в тебя. Попробуй начать с другого ряда.</p>${button('retry','Ещё раз')}`)}
-    <button class="return" data-do="home">В меню</button>`,'dialog')
+    <div class="return shortcuts">${button('farm',icon(1)+'Ферма','wood')}${button('home','В меню','wood')}</div>`,'dialog')
 }
 
 function shop() {
@@ -99,6 +104,17 @@ root.onclick=async event=>{
     case 'page': levels(+value); break
     case 'level': prepare(+value); break
     case 'shop': shop(); break
+    case 'farm': screen(farm(p),'farm'); break
+    case 'plot': root.insertAdjacentHTML('beforeend',detail(p,+value)); break
+    case 'build': {
+      const gift=construct(p,+value)
+      if (!gift) break
+      save()
+      const message=gift.tool ? `Подарок! +${gift.coins} монет и ${toolNames[gift.tool]}` :
+        `${plots[+value].name} · Уровень ${p.farm[+value]}!`
+      screen(farm(p,message),'farm')
+      break
+    }
     case 'up':
       if (upgrade(p,value as Tool)) save()
       shop()
