@@ -249,3 +249,43 @@ test('JD-07 · два яблока в одном столбце учитываю
   await expect(page.locator('.result')).toBeVisible()
   expect((await state(page)).level).toBe(10)
 })
+
+for(const n of [1,5,10]){
+  test('JD-09 · первая победа и запись у ручья · '+n,async({page},info)=>{
+    await page.setViewportSize({width:360,height:640})
+    await open(page,n,true,p=>{p.reduced=true})
+    for(const pair of generate(n).solution){
+      await page.locator('#field[data-busy=false]').waitFor()
+      await tap(page,...pair)
+    }
+    const memory=page.locator(`.brook[data-page="${n}"]`)
+    await expect(memory).toBeVisible()
+    const line=await memory.innerText()
+    if(n===5)expect(line).toContain('посади первое зерно')
+    const next=page.locator('.panel [data-do=prepare]')
+    await expect(next).toBeEnabled()
+    for(const [width,height] of [[360,640],[390,844],[430,932]]){
+      await page.setViewportSize({width,height})
+      await page.evaluate(()=>document.fonts.ready)
+      const box=await page.locator('.panel').boundingBox()
+      const back=await page.locator('.return').boundingBox()
+      expect(box!.y+box!.height).toBeLessThan(back!.y)
+      if(width===360)await page.screenshot({path:info.outputPath('brook-'+n+'.png')})
+    }
+    await act(page,'home');await act(page,'book')
+    await expect(page.locator('.diary')).toContainText(`Верни воду в ручей · ${n} из 150`)
+    await expect(memory).toHaveText(line)
+  })
+}
+test('JD-09 · повтор поляны не возвращает сюжетную сцену и награду',async({page})=>{
+  await open(page,2,true,p=>{p.reduced=true;p.round=begin(generate(1),p)})
+  await page.locator('#field canvas').waitFor()
+  const coins=(await state(page)).coins
+  for(const pair of generate(1).solution){
+    await page.locator('#field[data-busy=false]').waitFor()
+    await tap(page,...pair)
+  }
+  await expect(page.locator('.result')).toBeVisible()
+  await expect(page.locator('.brook')).toHaveCount(0)
+  expect((await state(page)).coins).toBe(coins)
+})

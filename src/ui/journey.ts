@@ -1,6 +1,6 @@
 import { air } from './air'
 import { chapterScene,levelVoice } from './village'
-import { finalScene } from './story'
+import { brook,finalScene } from './story'
 import { finale } from '../config/story'
 import { price, tools, toolsConfig, type Tool } from '../config/economy'
 import { effects } from '../config/farm'
@@ -61,7 +61,8 @@ export function outcome(p:Save,level:Level,prize:Prize,final=false) {
   const canBuy=p.round&&!p.round.revived
   const n=level.number
   const meet=prize?.first&&n===8
-  const bonus=prize?.first&&n===5?t.nearFarm:meet?t.helloPet:levelVoice(n)
+  const memory=prize?.first?brook(p,n,true):''
+  const bonus=meet?t.helloPet:levelVoice(n)
   const detail=prize?.detail
   const income=detail&&(detail.farm||detail.field)?[
     detail.base+' за поляну',detail.farm&&'+'+detail.farm+' от ' +(detail.farm===Math.round(detail.base*(effects.percent[p.farm[0]-1]??0)/100)?'дома Миры':'фермы'),
@@ -75,7 +76,7 @@ export function outcome(p:Save,level:Level,prize:Prize,final=false) {
     ${prize.helped?`<small class="courier">${frame('wonders',15)} Стройка быстрее на ${Math.ceil(prize.helped/1000)} с</small>`:''}
     ${prize.crown?'<h3>Корона мастерства!</h3>':''}
     ${prize.gift?`<p>${ru.gift} · ${toolNames[prize.gift]}</p>`:''}
-    ${bonus?`<small>${bonus}</small>`:''}
+    ${memory||(bonus?`<small>${bonus}</small>`:'')}
     ${button('prepare',t.next)}
     ${p.level>3 && p.land.free && !p.land.work.length ? button('yard-plot-0',t.starter,'plum'):''}`:
     `<h2>${t.lost}</h2>

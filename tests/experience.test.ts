@@ -1,3 +1,4 @@
+import { brook } from '../src/ui/story'
 import { test,expect } from 'vitest'
 import { generate,gain } from '../src/core/levels'
 import { Apple,legal } from '../src/core/board'
@@ -84,4 +85,19 @@ test('JD-07 · прогноз и начисление совпадают по о
     expect(prize.rating).toBe(stars)
     if(stars===3)expect(prize).toMatchObject({coins:124,detail:{base:120,farm:4,field:0}})
   }
+})
+
+test('JD-09 · дневник отражает посадку, урожай и восстановление источника',()=>{
+  const p=initial()
+  expect(brook(p,0)).toBe('')
+  expect(brook(p,4)).toContain('каплю')
+  expect(brook(p,4,true)).toBe('')
+  expect(brook(p,5)).toContain('посади')
+  p.land.beds[0]={crop:0,end:30000,delay:30000,roll:10}
+  expect(brook(p,5)).toContain('твоим грядкам')
+  p.land.beds[0]=null;p.land.harvests=1
+  expect(brook(p,9)).toContain('твоим грядкам')
+  expect(brook(p,10)).toContain('стрекоза')
+  p.story.restored=true
+  expect(brook(p,150)).toBe('')
 })

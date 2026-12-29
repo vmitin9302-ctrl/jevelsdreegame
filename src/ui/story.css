@@ -32,3 +32,17 @@
 .opening .sprite { width:16cqw; height:16cqw }
 .building-scene { display:flex; flex-shrink:0; align-items:center; width:23cqw }
 .building-scene .building,.building-scene>.sprite { width:11cqw; height:11cqw }
+
+.brook { margin:0; width:100%; max-width:76cqw }
+.brook>div { width:100%; aspect-ratio:3.08; border-radius:2.5cqw; background:url('/assets/art/brook.webp') center / 100% 308% no-repeat }
+.brook figcaption { font-size:3.7cqw; line-height:1.18; margin-top:1.4cqw }
+.result:has(.brook) .panel { gap:1.4cqw; padding-block:7cqw }
+@media (min-aspect-ratio:1/2) {
+  .result:has(.brook) .panel { gap:1cqw; padding-block:6cqw }
+  .result:has(.brook) .friends { height:19cqh }
+  .result:has(.brook) .mira { width:15.5cqh }
+  .result:has(.brook) .brook { max-width:68cqw }
+  .result:has(.brook) .brook figcaption { font-size:3.55cqw }
+  .result:has(.brook) .rating { font-size:7.4cqw }
+  .result:has(.brook) .rating>span:nth-child(2) { font-size:9.7cqw }
+}
