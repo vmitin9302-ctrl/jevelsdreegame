@@ -1,4 +1,5 @@
-import { words as t,guide,ru } from '../content/ru'
+import {optedIn} from './statistics'
+import { words as t,guide,ru,privacy as text } from '../content/ru'
 import { button,icon } from './components'
 import { pad } from './farmArt'
 import type { Save } from '../core/save'
@@ -16,7 +17,10 @@ export function options(p:Save,paused:boolean,offline:string) {
     ${paused?pad(button('restart',t.restart,'plum')+button('home',ru.home,'wood'))+`<small>${t.spent}</small>`:''}
     ${!paused?`<div id="pack">${offline}</div>`:''}
     ${button('manual',guide.rules,'plum')}${toggles}<small>${t.lang}</small>
-    ${!paused?button('export',t.export)+button('import',t.import,'wood')+button('log',t.log,'wood')+button('reset',t.reset,'plum'):''}
+    ${button('support',text.help,'plum')}
+    ${button('statistics',text.title+' · '+(optedIn()?t.on:t.off),'wood')}
+    ${optedIn()?button('log',t.log,'wood'):''}
+    ${!paused?button('export',t.export)+button('import',t.import,'wood')+button('reset',t.reset,'plum'):''}
     ${debug}`,'resume',paused?t.resume:ru.ready)
 }
 export function transfer(p:Save,read:boolean) {

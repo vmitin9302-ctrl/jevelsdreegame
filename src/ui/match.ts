@@ -10,7 +10,7 @@ import { journey } from '../config/progress'
 import { refresh,countTask } from '../core/tasks'
 import { chapterImage } from './journey'
 import { frame } from './farmArt'
-import { journalEntry } from './storage'
+import { journalEntry } from './statistics'
 import { cue } from './audio'
 import { gem, roundButton } from './components'
 
@@ -94,10 +94,11 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     let prize:Prize=null
     const result=status(r)
     if(outcome){
+      if(!k&&level.number===1&&r.turn===0)journalEntry('tutorial.move',1)
       const route=level.solution[r.turn]
       if(k!=='extra') r.turn=pair&&route&&pair[0]===route[0]&&pair[1]===route[1]?r.turn+1:-1
       refresh(p,Date.now())
-      if(k)journalEntry('booster.'+k,level.number)
+      if(k)journalEntry(`booster.${k}`,level.number)
       if(combo){
         countTask(p,'combo')
         if(p.shake&&!reduced())view.cameras.main.shake(journey.tremor,.008)
@@ -108,10 +109,10 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       if(result==='won'){
         prize=collect(p,r)
         p.round=null
-        journalEntry('won',level.number,prize?.rating)
+        journalEntry(level.design.quest==='trial'?'trial.won':'won',level.number,prize?.rating)
       }else if(result==='lost'){
         lose(p,r)
-        journalEntry('lost.no-turns',level.number)
+        journalEntry(level.design.quest==='trial'?'trial.lost.no-turns':'lost.no-turns',level.number)
       }
       save()
     }

@@ -1,7 +1,7 @@
 import { price, rewards, tools, toolsConfig, type Tool } from '../config/economy'
 import { schedule } from '../config/levelTemplates'
 import { journey } from '../config/progress'
-import { guide, words as t, ru, toolDescription, toolNames } from '../content/ru'
+import { guide, privacy, words as t, ru, toolDescription, toolNames } from '../content/ru'
 import { bonuses } from '../core/farm'
 import type { Level } from '../core/levels'
 import { power, selectable } from '../core/round'
@@ -17,6 +17,7 @@ export const chapter=(n:number)=>Math.floor((n-1)/schedule.chapter)
 export const chapterImage=(n:number)=>backdrop(chapter(n)%t.chapters.length)
 export function intro(i:number) {
   return `<div class="vista" style="background-image:url(./assets/art/${i?'revival':'arrival'}.webp)"></div>
+    <button class="intro-stats" data-do="statistics">${privacy.title}</button>
     ${panel(`<h2>${t.intro[i][0]}</h2><p>${t.intro[i][1]}</p>
     ${button(i?'first':'intro-1',i?t.start:t.next)}
     ${button('skip',t.skip,'wood')}`)}`

@@ -1,6 +1,6 @@
 import type { Tool } from './config/economy'
 import { journey } from './config/progress'
-import { title, words as t } from './content/ru'
+import { title, privacy, words as t } from './content/ru'
 import { importCode } from './core/archive'
 import { requestLevel } from './ui/generator'
 import { button,panel } from './ui/components'
@@ -16,7 +16,9 @@ import { match, type Prize } from './ui/match'
 import { offline } from './ui/offline'
 import { confirmAction, fps, options, transfer } from './ui/options'
 import { rewardsPanel } from './ui/rewards'
-import { exportLog, journalEntry, vault } from './ui/storage'
+import {vault} from './ui/storage'
+import {consent,exportLog,journalEntry} from './ui/statistics'
+import {permission,support} from './ui/support'
 import { yard, progress } from './ui/yard'
 import './ui/style.css'
 import './ui/journey.css'
@@ -93,10 +95,11 @@ async function enter() {
 function start() {
   game?.close()
   game=undefined
+  if(p.round?.turns)journalEntry('restart',p.round.level.number)
   p.round=begin(level,p,kit,easy)
   p.land.turn=0
   save()
-  journalEntry('start',level.number,level.seed)
+  journalEntry(level.design.quest==='trial'?'trial.start':'start',level.number)
   void enter()
 }
 function settings() {
@@ -113,6 +116,7 @@ function awards() {
 }
 function welcome(i=0) {
   screen(intro(i),'intro')
+  journalEntry(i?'intro.second':'intro.first',p.level)
   const scene=root.querySelector<HTMLElement>('.intro')!
   let x=0
   scene.onpointerdown=e=>{x=e.clientX}
@@ -132,7 +136,10 @@ root.addEventListener('pointerdown',()=>prepareAudio(p))
 root.addEventListener('keydown',()=>prepareAudio(p))
 window.addEventListener('pageshow',()=>setAudio(p))
 document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden&&refresh(p,Date.now()))save()
+  if(!document.hidden){
+    journalEntry('back',p.level)
+    if(refresh(p,Date.now()))save()
+  }
   setAudio(p)
 })
 root.onclick=async event=>{
@@ -146,6 +153,7 @@ root.onclick=async event=>{
   switch(name) {
     case 'intro':welcome(+value);break
     case 'first':case 'skip':
+      journalEntry(name==='skip'?'intro.skip':'intro.play',p.level)
       p.intro=true
       save()
       if(name==='first')prepare()
@@ -170,7 +178,7 @@ root.onclick=async event=>{
     case 'up':{
       const cash=p.coins
       if(upgrade(p,tool)){
-        journalEntry('purchase.'+tool,p.level,cash-p.coins)
+        journalEntry(`purchase.${tool}`,p.level,cash-p.coins)
         cue('reward')
         save()
       }
@@ -203,10 +211,20 @@ root.onclick=async event=>{
       if(claim(p,name,+value)){cue('reward');save()}
       awards()
       break
+    case 'statistics':overlay(permission(!p.intro));break
+    case 'agree':case 'withdraw':
+      if(!consent(name==='agree',p.level)){notice().textContent=t.noStore;break}
+      if(p.intro)settings()
+      else{
+        overlay()
+        journalEntry(root.querySelector('[data-do="first"]')?'intro.second':'intro.first',p.level)
+      }
+      break
+    case 'support':case 'supportcode':overlay(support(p,name==='supportcode'));break
     case 'export':case 'import':overlay(transfer(p,name==='import'));break
     case 'copy':
       code().select()
-      try {await navigator.clipboard.writeText(code().value);notice().textContent=t.copied}
+      try {await navigator.clipboard.writeText(code().value);notice().textContent=privacy.done}
       catch {document.execCommand('copy')}
       break
     case 'decode':

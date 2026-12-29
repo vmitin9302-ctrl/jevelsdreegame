@@ -1,4 +1,4 @@
-import { journalEntry } from './storage'
+import { journalEntry } from './statistics'
 import { plots, rules, zones } from '../config/farm'
 import { species } from '../config/breeds'
 import { ru as t } from '../content/ru'
@@ -22,6 +22,7 @@ const parse=(key:string):Page=>{
 }
 export function progress(p:Save,now:number) {
   const gifts=settle(p,now)
+  for(const gift of gifts)journalEntry('complete',p.level,gift.site)
   const {areas,looks}=unlocks(p)
   const visitor=visit(p,now)
   if(gifts.length) return t.finished+' '+t.building[gifts[0].site]+(gifts[0].coins?' · +'+gifts[0].coins:'')
@@ -93,8 +94,9 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     const cash=p.coins
     const result=(ok:boolean,page:string,fail=t.enough,gesture='joy',success=t.got)=>{
       if(ok){
-        if(cash>p.coins||name==='build'||name==='cancel')
-          journalEntry('farm.'+name+'.'+i,p.level,cash-p.coins)
+        if(name==='build')journalEntry('build',p.level,i)
+        if(name==='give')journalEntry('order',p.level,i)
+        if(cash>p.coins)journalEntry('farm.purchase',p.level,cash-p.coins)
         save()
         cue(gesture==='harvest'?'reward':name==='give'?'order':'build')
       }

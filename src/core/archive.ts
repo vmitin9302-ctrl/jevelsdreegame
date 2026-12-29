@@ -42,3 +42,8 @@ export function importCode(value:string) {
     return unpack(new TextDecoder().decode(data),false)
   } catch{return null}
 }
+
+export function supportCode(p:Save){
+  const pets=p.land.pets.map(pet=>({...pet,name:''}))
+  return exportCode({...p,land:{...p.land,pets}})
+}
