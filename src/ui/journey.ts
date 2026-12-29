@@ -2,13 +2,14 @@ import { air } from './air'
 import { chapterScene,levelVoice } from './village'
 import { finalScene } from './story'
 import { finale } from '../config/story'
-import { price, rewards, tools, toolsConfig, type Tool } from '../config/economy'
+import { price, tools, toolsConfig, type Tool } from '../config/economy'
+import { effects } from '../config/farm'
 import { schedule } from '../config/levelTemplates'
 import { journey } from '../config/progress'
 import { guide, privacy, words as t, ru, toolDescription, toolNames } from '../content/ru'
 import { bonuses } from '../core/farm'
 import type { Level } from '../core/levels'
-import { power, selectable } from '../core/round'
+import { power, selectable, thresholds } from '../core/round'
 import type { Save } from '../core/save'
 import { format } from '../core/templates'
 import { button, friends, gem,toolIcon, icon, panel, roundButton, wallet } from './components'
@@ -42,13 +43,14 @@ export function menu(p:Save,report:string) {
 }
 export function ready(p:Save,l:Level,kit:Tool[],easy:boolean,fresh:boolean) {
   const n=l.number,bonus=bonuses(p,n)
+  const [two,three]=thresholds(l)
   const canHelp=p.lostAt===n&&p.failures>=journey.helpAt
   const list=selectable(p).map(k=>button('kit-'+k,`<span class="sr">${toolNames[k]} · ${kit.includes(k)?t.on:t.off}</span>`+toolIcon(p,k)+(p.inventory[k]+bonus[k]),
     kit.includes(k)?'green':'wood dim',p.inventory[k]+bonus[k]===0)).join('')
   return `${chapterScene(n)||friends()}${panel(`<h2>${t.zone} ${n}</h2><div class="goal">${goal(l)} × ${l.amount}</div>
     <h3>${label(l)}</h3><p>${t.left} · ${l.turns+bonus.turns+(easy?journey.helpTurns:0)}</p>
-    <small>${bonusLine(bonus)}</small>
-    <small>${t.threshold} · <b>${gem(11)}2 ≥ ${Math.ceil(l.turns*rewards.starsAt[0])} · ${gem(11)}3 ≥ ${Math.ceil(l.turns*rewards.starsAt[1])}</b></small>
+    <small>${bonusLine(bonus,p.land.turn)}</small>
+    ${l.design.quest==='trial'?'':`<small>3 звезды — оставь ${three} ходов · 2 звезды — ${two}</small>`}
     ${lesson(l,fresh)}
     ${list?`<div class="kit" aria-label="${t.kit}">${list}</div><small>${t.spent}</small>`:`<small>${t.noKit}</small>`}
     ${canHelp?button('easy',(easy?'✓ ':'')+t.assist,'plum'):''}
@@ -58,10 +60,17 @@ export function outcome(p:Save,level:Level,prize:Prize,final=false) {
   if(final)return finalScene(false)
   const canBuy=p.round&&!p.round.revived
   const n=level.number
-  const bonus=n===5?t.nearFarm:n===8?t.helloPet:levelVoice(n)
+  const meet=prize?.first&&n===8
+  const bonus=prize?.first&&n===5?t.nearFarm:meet?t.helloPet:levelVoice(n)
+  const detail=prize?.detail
+  const income=detail&&(detail.farm||detail.field)?[
+    detail.base+' за поляну',detail.farm&&'+'+detail.farm+' от ' +(detail.farm===Math.round(detail.base*(effects.percent[p.farm[0]-1]??0)/100)?'дома Миры':'фермы'),
+    detail.field&&'+'+detail.field+' на поле'
+  ].filter(Boolean).join(' · '):''
   return `${air(1,true)}${friends()}${panel(prize?`<h2>${t.win}</h2>
     <div class="rating">${[1,2,3].map(i=>`<span class="${i>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
     <h3>${t.zone} ${n} ${t.finished}</h3><div class="goal">${gem(10)} +${prize.coins}</div>
+    <small class="income">${income}</small>
     ${level.design.quest==='trial'?frame('riddles',14)+guide.medal:''}
     ${prize.helped?`<small class="courier">${frame('wonders',15)} Стройка быстрее на ${Math.ceil(prize.helped/1000)} с</small>`:''}
     ${prize.crown?'<h3>Корона мастерства!</h3>':''}
@@ -72,10 +81,10 @@ export function outcome(p:Save,level:Level,prize:Prize,final=false) {
     `<h2>${t.lost}</h2>
     <p>${t.retryLine}</p>${button('retry',t.retry)}
     ${canBuy?button('revive',t.revive+gem(10)+journey.revivePrice,'plum',p.coins<journey.revivePrice):''}`)}
-    <div class="return shortcuts">${button('farm',icon(1)+ru.farm,'wood')}${button('home',ru.home,'wood')}</div>`
+    <div class="return shortcuts">${meet?button('yard-zone-0','К Плюше','plum'):button('farm',icon(1)+ru.farm,'wood')}${button('home',ru.home,'wood')}</div>`
 }
-export function workshop(p:Save) {
-  return `<header>${roundButton('home',3,ru.back)}${wallet(p)}</header>
+export function workshop(p:Save,fromFarm=false) {
+  return `<header>${roundButton(fromFarm?'farm':'home',3,ru.back)}${wallet(p)}</header>
     ${panel(`<h2>${t.shop}</h2>${tools.map(k=>{
       const cost=price[p.ranks[k]-1]
       const next=toolsConfig[k].power[p.ranks[k]]

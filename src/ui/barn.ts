@@ -1,53 +1,65 @@
 import { rareAlbum } from './nursery'
 import { season } from '../core/seasons'
 import { seasons } from '../config/seasons'
-import { forgeCards } from './market'
+import { forgeCards,recipeGuide,materials } from './market'
 import { accessories } from '../config/accessories'
 import { animalRules, species } from '../config/breeds'
 import { rules } from '../config/farm'
-import { orders, recipes, seeds, type Stock } from '../config/farmGoods'
+import { delivery,orders, recipes, seeds } from '../config/farmGoods'
 import { bonding, guestNeeds } from '../config/friendship'
-import { ru as t } from '../content/ru'
+import { ru as t,toolNames } from '../content/ru'
 import { hasPet } from '../core/farm'
-import { breedCount, fairReady, hearts, mood, production, trait } from '../core/pets'
-import { bedCount, capacity, cycles, day, total, exchangeGoods } from '../core/products'
+import { feedItem,breedCount, fairReady, hearts, mood, production, trait } from '../core/pets'
+import { growthTime,yieldCount,salePrice,orderRewards,bedCount, capacity, cycles, day, total, exchangeGoods } from '../core/products'
 import type { Save } from '../core/save'
 import { gem, icon } from './components'
 import { frame, go, pad, petArt, portrait, product, time, timer } from './farmArt'
 
 const grid=(s:string)=>`<div class="tilelist">${s}</div>`
 const used=(p:Save)=>`<small>${t.barn} · ${total(p)} / ${capacity(p)}</small>`
-const materials=(p:Save,list:Stock)=>list.map(([i,n])=>
-  `<span class="${p.land.supply[i]<n?'missing':''}">${product(i)}${t.product[i]} ${p.land.supply[i]}/${n}</span>`).join(' ')
 
 export function garden(p:Save,now:number) {
   return used(p)+grid(p.land.beds.slice(0,bedCount(p)).map((b,i)=>{
     if(!b) return go('sow-'+i,frame('life',11)+t.plant)
-    return go('pick-'+i,product(b.crop)+(cycles(b.end,b.delay,now)?t.gather:timer(b.end,b.end-b.delay,now)),now<b.end)
+    const amount=yieldCount(p,i,now)
+    return go('pick-'+i,product(b.crop)+(amount?t.gather+' ×'+amount:timer(b.end,b.end-b.delay,now)),now<b.end)
   }).join(''))+go('pickall',t.all)+`<small>${t.rows}</small>`
 }
-export function sow(i:number,now:number) {
+export function sow(p:Save,i:number,now:number) {
   const s=season(now)
-  return go('season-'+i,product(s.crop)+s.name+' · '+s.label+' +1',false,'green')+grid(seeds.map((sec,j)=>go('plant-'+i+'-'+j,product(j)+`<span>${t.product[j]}<br>${time(sec*rules.ms)}</span>`)).join(''))
+  return '<small>Посадка бесплатна</small>'+go('season-'+i,product(s.crop)+s.label+' +'+seasons.bonus+' · '+time(growthTime(p,s.crop)),false,'green')+
+    grid(seeds.map((_,j)=>go('plant-'+i+'-'+j,product(j)+`<span>${t.product[j]}<br>${time(growthTime(p,j))}</span>`)).join(''))
 }
-export function storage(p:Save) {
-  return used(p)+`<small>${t.sell} · ${gem(10)}${rules.sale} / ${rules.premiumSale}</small>`+
-    grid(p.land.supply.map((n,i)=>n?go('sell-'+i,product(i)+t.product[i]+' ×'+n):'').join(''))
+export function storage(p:Save,now:number) {
+  const left=delivery.coinLimit-(p.land.soldDay===day(now)?p.land.sales:0)
+  return used(p)+`<small>Сегодня можно выручить ещё ${gem(10)} ${left}</small>`+
+    grid(p.land.supply.map((n,i)=>{
+      const price=salePrice(p,i)
+      return n?go('sell-'+i,`<span>${product(i)}${t.product[i]} ×${n}<br>Продать 1 за ${gem(10)}${price}</span>`,price>left):''
+    }).join(''))
 }
 export function kitchen(p:Save) {
   return used(p)+forgeCards(p)+recipes.map(({station,rank,materials:list,output,amount},i)=>{
     const locked=p.farm[station]<rank
+    const available=exchangeGoods(p,list,[[output,amount]],false)
+    const guide=recipeGuide(p,station,rank,list)||(!available?go('storage','Освободить место в амбаре',false,'wood alternative'):'')
     return `<article><h3>${product(output)}${t.product[output]} ×${amount}</h3>
-      <small>${materials(p,list)}</small>${go('make-'+i,locked?t.building[station]+' · '+rank:t.make,
-        locked||!exchangeGoods(p,list,[[output,amount]],false),'green')}</article>`
+      <small>${materials(p,list)}</small>${guide}${go('make-'+i,t.make,
+        locked||!available,'green')}</article>`
   }).join('')
 }
 export function ordersPanel(p:Save) {
   if(p.level<=rules.animalWin) return t.petLock
-  return `<small>${seasons.steps[p.land.delivered%3]} · ${1+p.land.delivered%3}/3. В конце цепочки — Перетасовка.</small><small>${t.bonusOrder}</small>`+p.land.orders.map((id,i)=>{
+  const {gifts,rare,charge}=orderRewards(p)
+  const extras=[...gifts.map(k=>toolNames[k]+' +1'),rare&&t.product[23]+' +1'].filter(Boolean)
+  const turn=p.land.turn?'Ход уже отложен · бонусы не складываются':'+'+rules.orderTurn+' ход в следующей партии'
+  return `<small>${seasons.steps[p.land.delivered%seasons.chain]} · ${1+p.land.delivered%seasons.chain}/${seasons.chain}. Замена бесплатна.</small>
+    <small>${[turn,...extras].join(' · ')}</small>`+p.land.orders.map((id,i)=>{
     const {needs,pay}=orders[id]
-    return `<article><h3>${t.customer[i]??['Сове','Ёжику'][i-3]}</h3><small>${materials(p,needs)}</small>
-      ${pad(go('give-'+i,t.fulfill+gem(10)+pay,!exchangeGoods(p,needs,[],false),'green')+go('replace-'+i,t.fresh))}${go('charge-'+i,'Взять заряд вместо монет',!exchangeGoods(p,needs,[],false))}</article>`
+    const disabled=!exchangeGoods(p,needs,rare?[[23,1]]:[],false)
+    return `<article><h3>${t.customer[i]??['Сове','Ёжику'][i-3]}</h3><small class="ingredients">${materials(p,needs)}</small>
+      ${pad(go('give-'+i,'Сдать · +'+pay+gem(10),disabled,'green')+go('replace-'+i,t.fresh))}
+      ${go('charge-'+i,'Или '+toolNames[charge]+' +1',disabled,'wood alternative')}</article>`
   }).join('')
 }
 export function stable(p:Save,now:number) {
@@ -63,8 +75,10 @@ export function friend(p:Save,i:number,now:number,motion:string) {
   const pet=p.land.pets[i],s=species[i],b=s.first+pet.breed
   const happy=mood(p,i,now),heart=hearts(pet),stats=production(p,i,now)
   const ready=cycles(pet.end,pet.delay,now)
+  const item=feedItem(p,i),stock=p.land.supply[item]
   const food=pet.end?ready?go('take-'+i,t.gather+(pet.reward>=0?product(pet.reward):gem(11))+' ×'+(ready+pet.bonus),false,'green'):
-    timer(pet.end,pet.end-pet.delay,now):go('feed-'+i,t.feed+product(s.food)+' '+p.land.supply[s.food],false,'green')
+    timer(pet.end,pet.end-pet.delay,now):go('feed-'+i,t.feed+product(item)+' −1',!stock,'green')+
+      `<small>${t.product[item]} · В наличии ${stock}${stock?'':' · Нужен урожай или корм'}</small>`
   const remaining=pet.end?Math.max(0,Math.ceil((pet.end-now)/pet.delay*5)):0
   const talk=motion==='harvest'?1:motion==='idle'&&!pet.end?0:2
   return `${petArt(p,i,happy<2&&motion==='idle'?'sleep':motion)}<h3>${pet.name||t.names[i]} · ${t.breed[b]}</h3>
@@ -72,7 +86,7 @@ export function friend(p:Save,i:number,now:number,motion:string) {
     <small>${t.friend} ${'♥'.repeat(heart)} · ${t.mood} ${happy}/5 · ${t.fed} ${remaining}/5</small>
     ${food}${pad(go('petting-'+i,t.petting)+go('clean-'+i,frame('life',5)+t.brush))}
     ${pad(go('fun-'+i,frame('life',6+s.toy)+t.fun)+go('closet-'+i,t.hat))}
-    ${pet.request!==day(now)+1?go('want-'+i,t.request+product(s.food)+gem(10)+'+'+bonding.requestCoins):''}
+    ${pet.request!==day(now)+1?go('want-'+i,t.request+product(s.food)+' −1 · '+gem(10)+'+'+bonding.requestCoins):''}
     ${go('family-'+i,'Питомник и трюки')}
     ${go('breed-'+i,t.choice+' · '+t.name)}
     <small>${t.affection} ${t.product[s.food]} · ${t.toy[s.toy]} · ${t.trait[trait(p,i)]}</small>

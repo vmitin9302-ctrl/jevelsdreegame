@@ -40,7 +40,7 @@ export class Particles {
     obj.dx=dx;obj.dy=dy;obj.angle=angle;obj.spin=spin;obj.gravity=gravity
   }
   burst(s:Step,w:Wave){
-    if(w.strength)this.add(1,x(w.origin),y(w.origin),0,f.flash,cell*3.8,cell*3.8,.65)
+    if(w.strength&&s.combo!=='prism')this.add(1,x(w.origin),y(w.origin),0,f.flash,cell*3.8,cell*3.8,.65)
     for(let n=0;n<s.removed.length;n++){
       const i=s.removed[n]
       this.add(3,x(i),y(i),w.delays[n],f.pop,cell*f.sparkle,cell*f.sparkle,.65,0,0,72)

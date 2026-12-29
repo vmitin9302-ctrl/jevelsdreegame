@@ -45,3 +45,12 @@ ROW 2: (5) two bold triangular solid bright white and gold arrowheads pointing O
 ROW 3: (9) chunk of sparkling icy diamond shard (10) cloud puff of soft white and pale yellow smoke (11) bright golden soft round blurry orb of light (12) one curved pink apple blossom petal.
 ROW 4: (13) empty dark teal green wavy satin horizontal award ribbon banner, elegant thin gold edges, no text (14) round silver laurel wreath open center (15) shiny ornate round gold laurel wreath open center (16) miniature radiant golden royal crown with emerald jewel.
 One separate sprite per square. Painted crisp AAA quality. No numbers, no writing or characters, no backdrop or drop shadows. Consistent light top left. Exactly FOUR in each row of FOUR rows. PNG with alpha.
+
+## worksite · Площадка, строительные леса, корзина для яблок и ведро колодца
+
+Original cozy fantasy orchard game asset atlas, exactly FOUR SEPARATE sprites in a strict 2 columns x 2 rows SQUARE contact sheet. Transparent background. One distinct object in each of FOUR equal square cells. Each centered at 25% or 75% of the image width and height, generous clear alpha margins around EACH object including at the center. The 2 by 2 grid has no visible lines or borders. Bright warm hand painted gouache, amber wood, moss green, tiny cream flowers, brass accents, soft light from top left, three-quarter farm game aerial perspective, rich simple silhouette and crisp highlights, enough contrast to read at 48 px, polished storybook miniatures.
+TOP LEFT: empty woodland building lot. A square patch of bare earthy ochre soil with grass around the edges, four short wooden survey stakes on the corners connected by white cord. No house or sign.
+TOP RIGHT: a small building visibly under construction, tall incomplete timber house frame, scaffolding, a ladder leaning against it, wooden planks stacked on the ground, no finished roof. Warm light.
+BOTTOM LEFT: an EMPTY open honey-colored wide wicker harvest basket without a handle, large dark open mouth, 3/4 front, large and chunky, no contents, tiny emerald bow. For catching apples from above.
+BOTTOM RIGHT: a little wooden well bucket with arched metal handle and visible sparkling blue water inside, three-quarter view. Separate prop with NO well, NO ground.
+No letters, words, numbers, people, grid, frame or scenery. Only four clean separated spot objects. PNG alpha.

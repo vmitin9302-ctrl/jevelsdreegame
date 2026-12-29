@@ -57,11 +57,15 @@ export function production(p:Save,i:number,now:number) {
   const double=Math.min(a.cap,(happy?a.twin:0)+(t==='twin'?a.twin:0)+hearts(pet))
   return {delay:Math.round(s.seconds*rules.ms*(100-rate)/100),double,gold:happy?a.gold:0}
 }
+export function feedItem(p:Save,i:number){
+  const {food}=species[i]
+  return p.land.supply[food]?food:a.feed
+}
 export function feed(p:Save,i:number,now:number) {
   if(!hasPet(p,i)) return false
   const s=species[i], pet=p.land.pets[i]
   if(pet.end) return false
-  const food=p.land.supply[s.food]?s.food:a.feed
+  const food=feedItem(p,i)
   if(!exchangeGoods(p,[[food,1]],[])) return false
   p.kennel.families[i].ready=0
   countTask(p,'feed')

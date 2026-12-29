@@ -34,6 +34,12 @@ export async function practice(root:HTMLElement,p:Save,i:number,save:()=>void){
     const out=act()
     if(out===true)view.draw(r.board,true)
     else await view.animate(tool?null:pair,out,'active',p)
+    const combo=out&&out!==true&&out.steps[0]?.combo
+    if(view.reduced&&combo)root.querySelector('.training>p')!.textContent=({
+      prism:'Двойная радуга · поле очищено',stripes:'Камни одного цвета превратились в стрелки и очистили линии.',
+      mines:'Камни одного цвета стали бомбами и взорвались.',cross:'Очищены ряд и столбец.',
+      sweep:'Очищены три ряда и три столбца.',blast:'Две бомбы расчистили квадрат 5 × 5.'
+    })[combo]
     const k=out&&graduation(p,i)
     if(k)save()
     cue('reward')

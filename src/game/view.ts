@@ -2,6 +2,7 @@ import Phaser from 'phaser'
 import { decorateBoard } from './decals'
 import { Apple, Bomb, Column, Rainbow, Row, color, kind, row, type Board, type Pair } from '../core/board'
 import type { Result,Step } from '../core/play'
+import { showBaskets } from './baskets'
 import { cells } from '../config/tuning'
 import { feel } from '../config/feel'
 import { cell,width,x,y } from './particles'
@@ -84,8 +85,9 @@ export class Field extends Phaser.Scene {
     this.pieces=[]
   }
 
-  draw(board:Board, enter=false) {
+  draw(board:Board, enter=false, caught:number[]=[]) {
     this.discard()
+    showBaskets(surface.closest('.board'),board,caught)
     this.pieces = board.tiles.map((v,i) => {
       if (board.ice[i]) this.picture('gems',8,cell).setPosition(x(i),y(i)).setAlpha(0.95).setDepth(-1)
       const simple=!board.ice[i]&&v>=0&&v<10

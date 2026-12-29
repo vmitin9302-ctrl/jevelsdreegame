@@ -77,6 +77,9 @@ export function useTool(r:Round,p:Save,k:Tool,at=-1): Result | true | null {
   return outcome
 }
 
+export const thresholds=(l:Level)=>rewards.starsAt.map(x=>Math.ceil(l.turns*x))
+export const ratingFor=(r:Round)=>1+thresholds(r.level).filter(n=>r.turns>=n).length
+
 export function collect(p:Save,r:Round,now=Date.now()) {
   if (status(r) !== 'won' || r.settled) return null
   r.settled = true
@@ -89,13 +92,15 @@ export function collect(p:Save,r:Round,now=Date.now()) {
     const coins=p.land.trials.includes(n)?0:schedule.trialCoins
     if(coins)p.land.trials.push(n)
     p.coins+=coins
-    return {rating:3,coins,gift:null,helped}
+    return {rating:3,coins,gift:null,helped,first:false}
   }
   const first = n === p.level
-  const rating = 1 + rewards.starsAt.filter(x => r.turns >= r.level.turns*x).length
+  const rating = ratingFor(r)
   const base = rewards.first + rating*rewards.perStar
   const gainStars=Math.max(0,rating-(p.stars[n]??0))
-  const coins=first?Math.round(base*(100+r.bonus.percent)/100)+r.bonus.flat+r.bonus.first+(r.board.field?.coins??0):
+  const farm=Math.round(base*(100+r.bonus.percent)/100)-base+r.bonus.flat+r.bonus.first
+  const field=r.board.field?.coins??0
+  const coins=first?base+farm+field:
     Math.min(Math.floor(base*journey.replayCap),gainStars*journey.repeatGain)
   const gift = first && n % rewards.toolEvery === 0 ? tools[(n/rewards.toolEvery-1) % tools.length] : null
   if (gift) p.inventory[gift]++
@@ -103,7 +108,7 @@ export function collect(p:Save,r:Round,now=Date.now()) {
   const crown=markVictory(p,r)
   if (first) p.level++
   p.stars[n] = Math.max(p.stars[n] ?? 0,rating)
-  return { rating, coins, gift, crown, helped }
+  return { rating, coins, gift, crown, helped, first, detail:first?{base,farm,field}:undefined }
 }
 
 export function restoreRound(r:Round|undefined,p:Save,expected?:number):Round|null {

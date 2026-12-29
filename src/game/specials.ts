@@ -26,7 +26,7 @@ export function specials(fx:Particles,s:Step,w:Wave){
     }
   }else if(combo==='blast')blast(at,0,combos.blast.radius)
   else if(combo==='prism'){
-    fx.add(1,width/2,width/2,0,f.flash*.54,width*2.8)
+    fx.add(1,width/2,width/2,0,f.flash*.54,width*.72)
     fx.add(7,x(at),y(at),f.echo,f.streak*.75,cell*2,cell*2,9,0,0,105)
   }
   for(let n=0;n<s.activated.length;n++){

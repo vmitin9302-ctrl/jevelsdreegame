@@ -100,6 +100,7 @@ export class Director {
           const i=s.removed[n],p=pieces[i],age=t-w.delays[n]
           if(age<0)continue
           const pop=unit((age-f.anticipate)/f.pop)
+          if(s.tiles[i]===Apple)p.y=y(i)+cell*.96*pop
           p.scale=scale[i]*(1+(f.scale-1)*unit(age/f.anticipate))*(1-eased(pop))
           p.alpha=alpha[i]*(1-pop*pop)
         }
@@ -114,7 +115,8 @@ export class Director {
         dropped=true
         if(!onImpact)onClear?.(s)
         const next=result.steps[s.chain]
-        view.draw({...result.board,tiles:s.after,ice:next?.ice??result.board.ice,field:next?.field??result.board.field})
+        view.draw({...result.board,tiles:s.after,ice:next?.ice??result.board.ice,field:next?.field??result.board.field},
+          false,s.removed.filter(i=>s.tiles[i]===Apple))
       }
       const u=unit((t-fallAt)/f.fall),p=fall(u)
       for(let i=0;i<s.origins.length;i++){

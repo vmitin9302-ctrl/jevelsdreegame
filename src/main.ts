@@ -222,7 +222,7 @@ root.onclick=async event=>{
       break
     case 'levels':case 'page':screen(chapters(p,name==='page'?+value:chapter(p.level)),'chapters');break
     case 'level':case 'trial':prepare(+value,name==='trial');break
-    case 'shop':screen(workshop(p),'shop');break
+    case 'shop':screen(workshop(p,!!root.querySelector('.farm')),'shop');break
     case 'farm':openYard('map');break
     case 'yard':openYard(action.slice(5));break
     case 'up':{
@@ -232,7 +232,7 @@ root.onclick=async event=>{
         cue('reward')
         save()
       }
-      screen(workshop(p),'shop')
+      screen(workshop(p,!!root.querySelector('.shop [data-do=farm]')),'shop')
       break
     }
     case 'kit':

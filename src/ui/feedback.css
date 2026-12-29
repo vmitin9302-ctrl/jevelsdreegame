@@ -29,3 +29,13 @@
 
 .tip[hidden] { display:none }
 .lesson-card { color:#165541; font-weight:1000; line-height:1.1 }
+
+.forecast { width:100%; height:100%; gap:1.2cqw; text-shadow:inherit }
+.forecast>span+span { display:grid; justify-items:center; font-size:3.8cqw; line-height:1 }
+.hud .forecast .icon { width:5.5cqw; height:5.5cqw }
+.match .board.orchard-delivery { width:96cqw; height:96cqw; margin-bottom:3cqw }
+.baskets { position:absolute; inset:4.55%; pointer-events:none; z-index:1 }
+.baskets .basket { position:absolute; left:var(--basket-x); bottom:-8.4%; width:9.7%; height:9.7%; translate:-50% 0; filter:drop-shadow(0 1px 1px #331800) }
+.baskets .caught { animation:catch-apple .22s ease-out }
+@keyframes catch-apple { 40% { scale:1.23 .82; translate:-50% 10% } }
+.calm .caught { animation:none }

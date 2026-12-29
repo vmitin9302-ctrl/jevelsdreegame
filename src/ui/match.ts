@@ -1,6 +1,7 @@
 import { waveGain } from '../game/progress'
 import { feel } from '../config/feel'
-import { kind,Rainbow } from '../core/board'
+import { lessonHint } from '../core/hints'
+import { Apple,kind,Rainbow } from '../core/board'
 import { fixed } from '../core/terrain'
 import { chapterRule } from '../config/chapters'
 import { air } from './air'
@@ -11,7 +12,7 @@ import { toolNames,guide as g,words as t } from '../content/ru'
 import { briefing, goal, label, warning } from './guide'
 import { choice } from '../core/levels'
 import type { Pair } from '../core/board'
-import { available, lose, collect, exchange, status, useTool, type Round } from '../core/round'
+import { ratingFor, thresholds, available, lose, collect, exchange, status, useTool, type Round } from '../core/round'
 import type { Save } from '../core/save'
 import { journey } from '../config/progress'
 import { refresh,countTask } from '../core/tasks'
@@ -19,15 +20,25 @@ import { chapterImage } from './journey'
 import { frame } from './farmArt'
 import { journalEntry } from './statistics'
 import { cue } from './audio'
-import { toolIcon, roundButton } from './components'
+import { gem, toolIcon, roundButton } from './components'
 
 export type Prize = ReturnType<typeof collect>
 
 
+function forecast(r:Round) {
+  const count=ratingFor(r)
+  const next=thresholds(r.level)[count-1]
+  return `Если закончить сейчас · ${count} ${count===1?'звезда':'звезды'}. `+
+    (next?`Для ${count+1} звёзд оставь ${next} ходов.`:`Оставь хотя бы ${thresholds(r.level)[1]} ходов.`)
+}
+
 function hud(r:Round) {
   const l = r.level
+  const left=`<span>${t.turns}<strong>${r.turns}</strong></span>`
+  const turns=r.event||l.design.quest==='trial'?left:
+    `<button class="forecast" aria-label="Ходы · ${r.turns}. ${forecast(r)}">${left}<span>${gem(11)}${ratingFor(r)}</span></button>`
   return `<div class="hud"><div>${goal(l)}<span>${label(l)}<strong>${Math.min(l.amount,r.progress)} / ${l.amount}</strong></span></div>
-  <div><span>${t.turns}<strong>${r.turns}</strong></span></div></div>${warning(r)}`
+  <div>${turns}</div></div>${warning(r)}`
 }
 
 function toolbar(r:Round,p:Save,armed:boolean) {
@@ -46,12 +57,13 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
   root.innerHTML=`<div class="screen match">
     <div class="vista" style="background-image:url(${chapterImage(level.number)})"></div>${air(chapterRule(level.number)+2)}
     <header>${roundButton('leave',3,t.leave)}<h2>${r.event?(r.event==='daily'?'Вызов дня':'Испытание'):t.zone+' '+level.number}</h2>${roundButton('pause',0,t.pause)}</header>
-    <div id="stats"></div><div class="board"><div id="field" role="application" aria-label="${t.field}"></div></div>
+    <div id="stats"></div><div class="board${level.goal==='apple'?' orchard-delivery':''}"><div id="field" role="application" aria-label="${t.field}"></div></div>
     <div class="tools"></div><button class="tip" type="button" aria-label="${g.tip}">${frame('life',14)}<span></span></button></div>`
   const get=(sel:string)=>root.querySelector<HTMLElement>(sel)!
   const host=get('#field'),bar=get('.tools')
   let armed=false,busy=true,selected=-1
-  function paint(message=tip) {
+  const advice=()=>level.number===1&&r.turn!==0?`Осталось собрать камней нужного цвета · ${level.amount-r.progress}`:tip
+  function paint(message=advice()) {
     get('#stats').innerHTML=hud(r)
     bar.innerHTML=toolbar(r,p,armed)
     get('.tip span').textContent=message===tip&&r.turns===1&&available(r,p,'extra')?t.lastMove:message
@@ -72,10 +84,12 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
   const hint=(manual=false)=> {
     clear()
     if(!manual&&!p.autoHint)return
-    const teach=level.number<=3&&r.turn===0
-    const pair=level.solution[r.turn]??choice(level,r.board,level.amount-r.progress,false,true)?.pair
+    const teach=(level.number<=3||level.number===5)&&r.turn===0
+    const pair=lessonHint(level,r.board)??level.solution[r.turn]??choice(level,r.board,level.amount-r.progress,false,true)?.pair
     if(!pair)return
-    const delay=manual?0:teach?850:journey.timeHint
+    if(manual&&level.number===5&&pair.some(i=>r.board.tiles[i]===Apple))
+      get('.tip span').textContent='Сдвинь яблоко. На его месте соберётся тройка.'
+    const delay=manual?0:teach?1800:journey.timeHint
     view.highlight(pair,delay)
     if(teach||manual)timer=window.setTimeout(()=>{
       const [a,b]=pair
@@ -85,6 +99,15 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     if(import.meta.env.DEV)host.dataset.hint=pair.join(',')
   }
   get('.tip').onclick=()=>{if(!busy){armed=false;selected=-1;paint(available(r,p,'extra')&&r.turns===1?t.lastMove:t.tapHint);hint(true)}}
+  get('#stats').onclick=e=>{
+    if(busy||!(e.target as Element).closest('.forecast'))return
+    clear()
+    selected=-1
+    armed=false
+    get('.tip').hidden=false
+    root.querySelector('.lesson-card')?.remove()
+    paint(forecast(r))
+  }
   root.onpointerdown=e=>{
     if(busy)view.fast()
     else if(!host.contains(e.target as Node)&&selected>=0){clear();selected=-1}
@@ -100,7 +123,6 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     busy=true
     selected=-1
     armed=false
-    const counter=get('.hud strong')
     let shown=r.progress
     const outcome=k?useTool(r,p,k,at):exchange(r,pair!)
     const combo=outcome&&outcome!==true&&outcome.steps[0]?.combo
@@ -131,13 +153,20 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     host.dataset.busy='true'
     root.classList.add('busy')
     get('.hud > :last-child strong').textContent=String(r.turns)
+    const stars=root.querySelector('.forecast span:last-child')
+    if(stars)stars.innerHTML=gem(11)+ratingFor(r)
+    const shownCount=get('.hud strong')
     if(outcome===true)view.draw(r.board,k==='mix')
     else await view.animate(pair,outcome,result,p,step=>{
       if(!outcome)return
       shown+=waveGain(level,outcome,step)
-      counter.textContent=`${Math.min(level.amount,shown)} / ${level.amount}`
+      shownCount.textContent=`${Math.min(level.amount,shown)} / ${level.amount}`
     })
-    if(!outcome){view.draw(r.board);return resume(k?t.badTool:t.invalid)}
+    if(!outcome){
+      view.draw(r.board)
+      const apple=pair?.some(i=>r.board.tiles[i]===Apple)
+      return resume(k?t.badTool:apple?'Сдвинь яблоко так, чтобы на его месте собралась тройка. Ход сохранён.':t.invalid)
+    }
     if(result!=='active'){
       root.classList.remove('busy')
       finish(prize)
@@ -149,10 +178,10 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       get('.tip').hidden=true
       get('.tip').insertAdjacentHTML('afterend',`<button class="tip lesson-card" data-do="learn-2">Радуга! Тап — самый частый цвет. Обмен — цвет соседа. Открыть урок</button>`)
     }
-    resume(outcome!==true&&outcome.phase?g.voices[r.board.field!.done]:
+    resume(level.number===1?advice():outcome!==true&&outcome.phase?g.voices[r.board.field!.done]:
       combo?g.combo[['cross','sweep','blast','stripes','mines','prism'].indexOf(combo)]:
       outcome===true?(k==='extra'?t.extra:t.mix):outcome.shuffled?t.shuffle:
-      outcome.steps.length>1?`${t.chain} ×${outcome.steps.length} · +${outcome.points} ${t.points}`:tip)
+      outcome.steps.length>1?`${t.chain} ×${outcome.steps.length} · +${outcome.points} ${t.points}`:advice())
   }
   bar.onclick=event=>{
     if (busy) return
@@ -170,7 +199,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       armed=!armed
       selected=-1
       clear()
-      paint(armed?t.aimed:tip)
+      paint(armed?t.aimed:advice())
     } else void action(null,key)
   }
   let down:{x:number;y:number;i:number}|null=null
