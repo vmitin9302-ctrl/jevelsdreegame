@@ -1,3 +1,4 @@
+import { air } from './air'
 import { chapterScene,levelVoice } from './village'
 import { finalScene } from './story'
 import { finale } from '../config/story'
@@ -32,7 +33,7 @@ export function menu(p:Save,report:string) {
       ${roundButton('levels',6,t.levels)}${roundButton('settings',0,t.settings)}</div></header>
     <button class="book-tab school-tab btn wood" data-do="school">Школа</button>
     <button class="book-tab btn plum" data-do="book">${frame('riddles',14)} Дневник</button>
-    <h1 class="logo">${t.brand.map(v=>`<span>${v}</span>`).join(' ')}</h1>
+    <h1 class="logo" aria-label="${t.brand.join(' ')}"></h1>${air(0,true)}
     ${friends()}${report?`<div class="toast">${report}</div>`:''}
     <nav>${button(resume?'continue':'prepare',(resume?t.resume:ru.play)+' · '+(resume?p.round!.level.number:p.level))}
       ${resume?button('prepare',t.next+' · '+p.level,'wood new-run'):''}
@@ -58,7 +59,7 @@ export function outcome(p:Save,level:Level,prize:Prize,final=false) {
   const canBuy=p.round&&!p.round.revived
   const n=level.number
   const bonus=n===5?t.nearFarm:n===8?t.helloPet:levelVoice(n)
-  return `${friends()}${panel(prize?`<h2>${t.win}</h2>
+  return `${air(1,true)}${friends()}${panel(prize?`<h2>${t.win}</h2>
     <div class="rating">${[1,2,3].map(i=>`<span class="${i>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
     <h3>${t.zone} ${n} ${t.finished}</h3><div class="goal">${gem(10)} +${prize.coins}</div>
     ${level.design.quest==='trial'?frame('riddles',14)+guide.medal:''}

@@ -31,16 +31,16 @@
       896
     ],
     "transparent": true,
-    "purpose": "Самоцветы, спецфигуры и предметы",
-    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Square 4 columns x 4 rows of chunky, bold, luminous candy gemstones and icons, legible at 40px. Each item fills 82% cell width, dark saturated beveled rim, faceted deep inner reflections, crisp specular glints. ROW 1 left to right: scarlet ruby heart, bright sapphire blue round gem, emerald green square gem, honey yellow diamond rhombus gem. ROW 2: purple amethyst hexagon gem, vivid tangerine orange teardrop gem, magical striped rainbow pearl, round charcoal bomb with a lit gold fuse. ROW 3: cracked frosty pale blue translucent ice cube, bright red delicious apple with green leaf, embossed golden coin, five-point golden star. ROW 4: ceremonial wooden mallet with brass, two swirling curved turquoise arrows, round golden pocket watch with hands, brilliant white and gold four-point magical sparkle with tiny particles.",
-    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+    "purpose": "Кристаллы, предметы, ресурсы и инструменты",
+    "prompt": "Original match-three gem art. Redraw ONLY the six colored gemstones from the reference at much higher resolution, for a landscape 3 columns by 2 rows transparent game atlas. EXACTLY six objects floating separately, centered in equally sized square tiles. Top three at y=25%: 1 ruby red heart, 2 round sapphire cobalt blue circle, 3 square emerald green. Bottom three at y=75%: 4 pointed golden-yellow diamond rhombus, 5 purple amethyst hexagon, 6 vivid tangerine-orange teardrop. Keep this precise order. Each is one chunky vivid faceted crystal, fills 85 percent of its tile. Crisp dark narrow outline with a colored rim, gorgeous vibrant internal luminescence and refracted light from bottom right through clear central facet. Dazzling white tiny four point sharp star glint upper left. Few, very decisive, broad, readable facets, balanced similar size and highlights between gems, perfect silhouette readable at 36px. Straight-on orthographic front view. Translucent glass color with candy polish, dramatic contrast between rich dark inner edges and highlights. Full real transparency outside each object. No writing, frames, other objects, symbols, gradients outside gems, no borders, cell lines or cast shadows. Premium polished mobile puzzle game. Remaining ten frames from the original atlas. Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. Transparent PNG sprite atlas on true empty alpha. Each sprite entirely separated with generous transparent gutters, no contact shadows beyond silhouette, no backplate or labels. Precisely aligned equal-sized grid cells, exactly one standalone item centered within each cell. No item crosses a cell boundary. Square 4 columns x 4 rows of chunky, bold, luminous candy gemstones and icons, legible at 40px. Each item fills 82% cell width, dark saturated beveled rim, faceted deep inner reflections, crisp specular glints. ROW 1 left to right: scarlet ruby heart, bright sapphire blue round gem, emerald green square gem, honey yellow diamond rhombus gem. ROW 2: purple amethyst hexagon gem, vivid tangerine orange teardrop gem, magical striped rainbow pearl, round charcoal bomb with a lit gold fuse. ROW 3: cracked frosty pale blue translucent ice cube, bright red delicious apple with green leaf, embossed golden coin, five-point golden star. ROW 4: ceremonial wooden mallet with brass, two swirling curved turquoise arrows, round golden pocket watch with hands, brilliant white and gold four-point magical sparkle with tiny particles.",
+    "negative": "No backgrounds, watermarks, lettering outside the logo, grid lines, clipped edges or cast shadows."
   },
   {
     "id": "buttons",
     "file": "public/assets/art/buttons.webp",
     "size": [
-      768,
-      1056
+      920,
+      1266
     ],
     "transparent": true,
     "purpose": "Кнопки и ресурсы интерфейса",
@@ -51,13 +51,13 @@
     "id": "panel",
     "file": "public/assets/art/panel.webp",
     "size": [
-      960,
-      949
+      1088,
+      1088
     ],
     "transparent": true,
-    "purpose": "Окна, панели и рамка",
-    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. A single nearly square tall empty warm pale ivory parchment UI panel for a premium mobile fantasy game. Covers 96 percent of the transparent canvas. All corners rounded, very narrow dimensional carved honey wood frame trimmed in warm brass and fine golden inlay, elegant tiny leaves and small pink wildflowers curling round outside corners only. Clean light center for text occupies 90% of total panel area, subtle parchment paper texture, no lines or information, front view perfectly straight.",
-    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+    "purpose": "Рамка карточки из девяти частей",
+    "prompt": "Original finely finished 2D mobile game UI element, one SQUARE nine-slice creamy parchment panel on a transparent background, front-on orthographic. Each side straight, very gently rounded corners. Fill 96% of square image leaving a thin clear margin. Premium cozy summer storybook game style. An elegant thin raised warm brown carved pearwood frame with double gold fillet outlines encloses a completely EMPTY softly luminous pale ivory centre, ever so slightly warmer on the very edges, minimal texture. Extremely restrained crisp detailing. At each of the four corners a delicate small gold scrollwork accent with two shiny dark green leaves and a single five-petal pink apple blossom, maximum 12 percent of image width. No decorations on straight edges. All four sides must be straight and symmetrical for nine-slice stretching. Gentle warm directional light from upper left and thin umber shadow outlines. Lots of clean empty warm cream space. No typography, no lines, no buttons, no dividing marks, no characters, no objects in middle, no perspective tilt or visible backdrop. Entire frame fully visible, alpha transparent outside, no extra objects.",
+    "negative": "No backgrounds, watermarks, lettering outside the logo, grid lines, clipped edges or cast shadows."
   },
   {
     "id": "board",
@@ -99,13 +99,13 @@
     "id": "logo",
     "file": "public/assets/art/logo.webp",
     "size": [
-      960,
-      640
+      810,
+      540
     ],
     "transparent": true,
-    "purpose": "Рамка названия игры",
-    "prompt": "Create a premium fantasy mobile game title decoration with NO LETTERS and NO TEXT or text-like shapes. Transparent cutout, horizontal landscape 3:2 canvas. An airy oval wreath framing a TRANSPARENT EMPTY CENTER using a delicate curling brass and gold vine at the lower edge. Large luminous faceted emerald heart jewel in a fine gold mounting at bottom center. Short branches forming S-shaped golden flourishes carrying clusters of jewel-green apple leaves and small creamy pink apple flowers at far right and far left edges. A small second leafy sprig centered at top. Keep the entire middle huge negative space empty for two lines of future logo text. Rich fairy-tale gouache painting with dimensional sculpted forms, vivid jewel highlights, warm sunlight, clean alpha. No wood block, no shield, no people, no lettering.",
-    "negative": "No words, brand, watermark, labels, logos, text or unrelated elements."
+    "purpose": "Рисованный логотип Jevels Dree",
+    "prompt": "Create a finished original high-end casual mobile game logotype on a fully TRANSPARENT background. Wide horizontal 3:2 framing, one central compact wordmark. The exact English text must be “Jevels Dree” (J-e-v-e-l-s then D-r-e-e). Two tightly stacked lines: Jevels on top, Dree below, both equally large and fully legible as miniature. No other words. Chunky rounded curving storybook serif letters with bold thick cream and bright honey gold bevels, highlights from upper left, dark burnt sienna facets along the sides, rich deep teal-green raised outer enamel keyline and warm gold leaf edging. Slight jaunty tilt. On the crown a beautiful large single luminous faceted emerald flanked by two glossy fresh green apple leaves. A few tiny apple blossoms, twinkling points and bright gilt flourishes accent only the left and right edges, symmetrical balance. Sunlit magical spring garden theme, meticulously hand-painted, jubilant, juicy artistic polish and confident bold graphic shapes. Entire silhouette visible. Do not use the letter w, spells \"Jevels Dree\". No landscape, plaque, ribbons, no backdrop, no badges or extra emblems. HD, no watermark.",
+    "negative": "No backgrounds, watermarks, lettering outside the logo, grid lines, clipped edges or cast shadows."
   },
   {
     "id": "farm0",
@@ -2730,5 +2730,29 @@
     "purpose": "Финал пятой главы и повтор в энциклопедии",
     "prompt": "Landscape 16:9 storybook painting for the finale of an original cozy fantasy orchard puzzle game. In the center an ancient mossy circular stone spring, a luminous turquoise stream of water bursts out in a joyous curving rush and spills down glowing steps through a valley of pink apple blossoms. A single tiny mint-green glowing spirit with leaf ears is flying over the water at the right. A distant honey coloured mill wheel turns again and there are half-timbered cottages with warm roofs. Lush dark teal fern leaves, golden sunlight, pollen, rim light. The spring and the flowing water are unmistakably the focus. Hand-painted gouache, charming theatrical light, premium animated feature production painting. No people. No letters, no borders, no interface, no typography or logo. Full bleed.",
     "negative": "No lettering, labels, brands, watermarks or grid lines."
+  },
+  {
+    "id": "cheer",
+    "file": "public/assets/art/cheer.webp",
+    "size": [
+      820,
+      820
+    ],
+    "transparent": true,
+    "purpose": "Портреты Миры и Искры для комбо и победы",
+    "prompt": "In the visual style of this portrait reference, prepare a brand new 2 by 2 character portrait atlas, transparent PNG square. Four separate heads only. No body parts below chins, no frames, no typography. Four equally sized spacious tiles. In each tile center a fully visible character head leaving 7% margin all around. Upper row: SAME cheerful auburn-haired gardener girl in the SAME flowered straw hat with emerald bow, freckles, chestnut curls. Upper LEFT head has closed crescent eyes and is laughing in joy with open-mouth brilliant happy smile. Upper RIGHT head is delighted with wide shining amber eyes and little round surprised mouth in awe. Lower row: SAME extremely cute small cream magical fennec fox fairy spirit, leafy sprout between tall mint tipped pointy ears. Lower LEFT head fox with joyful happy closed smiling eyes laughing, lower RIGHT same fox excited with big sparkling amber eyes and delighted happy open mouth. Rich, bright, crisply painted, summer golden light from the top left, elegant precise outlines and confident expressive silhouettes, cutouts for 2-D skeleton for a premium storybook casual game. Ensure the art of all four heads is fully separated by empty transparency. No outlines of tiles, no extra symbols, neck, bust or limbs. Transparent background. Match the faces to the supplied concept.",
+    "negative": "No backgrounds, watermarks, lettering outside the logo, grid lines, clipped edges or cast shadows."
+  },
+  {
+    "id": "glints",
+    "file": "public/assets/art/glints.webp",
+    "size": [
+      704,
+      704
+    ],
+    "transparent": true,
+    "purpose": "Общий атлас частиц, спецфигур, ленточки, венков и короны",
+    "prompt": "SQUARE, production-ready premium transparent game texture atlas. EXACTLY 16 individually isolated magical visual effects game sprites on a transparent background. Arrange into a STRICT RECTANGULAR GRID OF 4 COLUMNS and 4 ROWS. Each object centered in one square cell. Leave a safe transparent gutter around every sprite, no overlap. Match-3 fantasy enchanted garden with jewel-like highlights. Each icon readable in miniature. No visible grid, no letters or words.\nROW 1 left to right: (1) a thin blazing horizontal laser beam of white and mint light with comet-shaped ends (2) round magical bright white and gold explosion flash with long rays (3) perfectly circular expanding clean fiery golden shockwave ring with a big TRANSPARENT center (4) fine mint green four point sparkle with a soft glimmer.\nROW 2: (5) two bold triangular solid bright white and gold arrowheads pointing OUTWARDS to left AND right linked by a white luminous horizontal stripe (6) a polished charcoal spherical BOMB with glowing golden star emblem and burning fuse (7) gorgeous spherical glossy rainbow marble with vibrant colorful swirls and bright sparkles (8) perfect circular ring of sparkling rainbow light with entirely transparent center.\nROW 3: (9) chunk of sparkling icy diamond shard (10) cloud puff of soft white and pale yellow smoke (11) bright golden soft round blurry orb of light (12) one curved pink apple blossom petal.\nROW 4: (13) empty dark teal green wavy satin horizontal award ribbon banner, elegant thin gold edges, no text (14) round silver laurel wreath open center (15) shiny ornate round gold laurel wreath open center (16) miniature radiant golden royal crown with emerald jewel.\nOne separate sprite per square. Painted crisp AAA quality. No numbers, no writing or characters, no backdrop or drop shadows. Consistent light top left. Exactly FOUR in each row of FOUR rows. PNG with alpha.",
+    "negative": "No backgrounds, watermarks, lettering outside the logo, grid lines, clipped edges or cast shadows."
   }
 ]

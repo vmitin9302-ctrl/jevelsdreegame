@@ -1,3 +1,4 @@
+import { air } from './air'
 import { ornaments,specialties } from './seasons'
 import { season } from '../core/seasons'
 import { effects, milestones, plots, positions, rules, zones, type Effect } from '../config/farm'
@@ -33,7 +34,7 @@ export function farm(p:Save,now:number,message='') {
   const ticket=p.level>rules.animalWin&&s.orders.some(id=>exchangeGoods(p,orders[id].needs,[],false))
   const beds=s.beds.some(b=>b&&b.end<=now)
   const food=s.pets.some(pet=>pet.end&&pet.end<=now)
-  return `<div class="vista" style="filter:${season(now).tone};background-image:url(${backdrop(z)})"></div>
+  return `<div class="vista" style="filter:${season(now).tone};background-image:url(${backdrop(z)})"></div>${air(z)}
     <header>${roundButton('home',3,t.home)}${wallet(p)}${roundButton('shop',2,words.shop)}</header>
     <div class="zoneTitle">${go('zone-'+((z+zones.length-1)%zones.length),'‹')}${go('regions',t.zone[z])}${go('zone-'+((z+1)%zones.length),'›')}</div>
     <div class="land">${ornaments(p)}${areas.map((i,j)=>{

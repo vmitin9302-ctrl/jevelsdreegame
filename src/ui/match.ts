@@ -1,3 +1,5 @@
+import { chapterRule } from '../config/chapters'
+import { air } from './air'
 import { summon } from '../core/nursery'
 import { size } from '../config/tuning'
 import { toolsConfig, type Tool } from '../config/economy'
@@ -38,7 +40,7 @@ function toolbar(r:Round,p:Save,armed:boolean) {
 export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish:(prize:Prize)=>void) {
   const level=r.level,tip=briefing(level)
   root.innerHTML=`<div class="screen match">
-    <div class="vista" style="background-image:url(${chapterImage(level.number)})"></div>
+    <div class="vista" style="background-image:url(${chapterImage(level.number)})"></div>${air(chapterRule(level.number)+2)}
     <header>${roundButton('leave',3,t.leave)}<h2>${r.event?(r.event==='daily'?'Вызов дня':'Испытание'):t.zone+' '+level.number}</h2>${roundButton('pause',0,t.pause)}</header>
     <div id="stats"></div><div class="board"><div id="field" role="application" aria-label="${t.field}"></div></div>
     <div class="tools"></div><button class="tip" type="button" aria-label="${g.tip}">${frame('life',14)}<span></span></button></div>`

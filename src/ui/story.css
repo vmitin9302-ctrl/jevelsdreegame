@@ -6,7 +6,7 @@
 #app .result:has(.spring) { padding-bottom:2cqh }
 .home .school-tab { left:auto; right:3cqw; width:26cqw }
 .training { justify-content:center; gap:1cqh }
-.training>p,.training>h3,#exercise { background:url('/assets/art/panel.webp') center /100% 100%; padding:2.4cqw 5cqw; width:94cqw; text-align:center }
+.training>p,.training>h3,#exercise { padding:2.4cqw 5cqw; width:94cqw; text-align:center }
 .training>p { font-size:3.55cqw }
 .training .btn,.classes .btn { font-size:4.9cqw }
 .lesson-link { font-weight:800; color:#543820; text-decoration:underline }
@@ -27,7 +27,7 @@
 @keyframes sit { 25%,55% { transform:scale(1.05,.76) } }
 @keyframes twirl { 0%,45% { rotate:0deg } 85%,100% { rotate:360deg } }
 @keyframes jumpPet { 18% { translate:0 -24% } 35% { translate:0 0 } }
-.opening { width:86cqw; height:17cqh; background:center/cover; display:flex; align-items:end; color:#fffbe4; text-shadow:0 .3cqw .6cqw #241710; border-radius:6cqw; font:800 5cqw Alegreya,serif; padding:1.5cqw; margin-bottom:-3cqh; overflow:hidden }
+.opening { width:86cqw; height:17cqh; background:center 7%/cover; display:flex; align-items:end; color:#fffbe4; text-shadow:0 .3cqw .6cqw #241710; border-radius:6cqw; font:800 5cqw Alegreya,serif; padding:1.5cqw; margin-bottom:-1cqh; overflow:hidden }
 .opening b { background:url('/assets/art/buttons.webp') center 20% /100% 600%; padding:2cqw 4cqw; flex:1 }
 .opening .sprite { width:16cqw; height:16cqw }
 .building-scene { display:flex; flex-shrink:0; align-items:center; width:23cqw }

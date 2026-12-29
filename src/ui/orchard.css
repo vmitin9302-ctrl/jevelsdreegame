@@ -1,0 +1,58 @@
+.home::before,.result::before {
+  content:''; position:absolute; inset:-2.5%; background:url('/assets/art/valley.webp') center / cover; z-index:-2
+}
+.home::before,.result::before,.farm .vista,.match .vista { animation:drift 19s ease-in-out infinite alternate }
+@keyframes drift { from { transform:scale(1.04) translate(-1%,-.5%) } to { transform:scale(1.06) translate(1%,.6%) } }
+.farm .vista { opacity:.9 }
+.farm .building { filter:drop-shadow(0 1.25cqw .65cqw #512f146e) }
+.air { position:absolute; inset:0; pointer-events:none; z-index:-1; overflow:hidden }
+.air>i { position:absolute; left:-45%; top:-12%; width:125%; height:auto; aspect-ratio:1; opacity:.18; mix-blend-mode:screen }
+.air span { position:absolute; top:91%; opacity:0; font-size:2.1cqw; animation:float 14s linear infinite }
+.air span:nth-child(odd) { animation-duration:9s; font-size:3.4cqw }
+.air.weather-3 span { animation-direction:reverse; animation-duration:3.4s; rotate:-65deg }
+.weather-2 { background-color:#13225f42 }
+.weather-5 { background-color:#ccf8ff22 }
+@keyframes float {
+  0% { transform:translate(0,0) rotate(0) }
+  20%,78% { opacity:.86 }
+  51% { transform:translate(4cqw,-41cqh) rotate(160deg); opacity:.47 }
+  100% { transform:translate(-4cqw,-90cqh) rotate(300deg) }
+}
+.glints { background-image:url('/assets/art/glints.webp') }
+.home .mira { width:min(62cqw,28cqh); margin-right:19% }
+.home .fox { width:35cqw; bottom:11% }
+.home:has(.toast) .logo { width:min(65cqw,33cqh); top:15cqh }
+.home .toast { top:38%; font-size:3.7cqw; padding-inline:5cqw }
+.home:has(.new-run) .mira { width:min(52cqw,22cqh) }
+.result .friends { height:29cqh }
+.result .mira { width:min(49cqw,21cqh) }
+.result .friends .fox { width:30cqw; bottom:17%; right:6% }
+[data-motion=joy] .head,.result[data-motion=joy] .fox::after,.portrait {
+  background-image:url('/assets/art/cheer.webp'); background-size:200% 200%; background-position:0 0!important
+}
+.result[data-motion=joy] .fox::after {
+  content:''; position:absolute; inset:-5% 12% auto 15%; aspect-ratio:1; background-position:0 100%!important;
+  animation:bob 1.5s ease-in-out infinite
+}
+.result[data-motion=sad] .fox { rotate:12deg; scale:.8; translate:0 10% }
+.result[data-motion=sad] .fox .wing { opacity:.7 }
+.result .rating span { animation:award .46s backwards }
+.rating span:nth-child(2) { animation-delay:.13s }
+.rating span:nth-child(3) { animation-delay:.26s }
+@keyframes award { from { scale:.25; opacity:0 } 72% { scale:1.16 } }
+.intro .vista { animation:dawn .45s ease-out }
+@keyframes dawn { from { opacity:.35; scale:1.03 } }
+.folio .btn:not(.pair .btn,.tilelist .btn,.journey .btn) { white-space:normal; padding:1.5cqw 5cqw; line-height:1.05 }
+.manual .folio article { line-height:1.35; gap:2cqw; margin-block:2.6cqw }
+.manual h3 .sprite,.manual h3 .icon { width:10cqw; height:10cqw }
+#app .folio [data-do=autoHint] { font-size:4.45cqw }
+@media (min-aspect-ratio:1/2) {
+  .home .logo { top:18.5cqh; width:33cqh }
+  .home:has(.toast) .logo { top:18cqh; width:29cqh }
+  .result .mira { width:18cqh }
+  .result .friends { height:23cqh }
+  .result .friends .fox { width:25cqw }
+}
+@media (prefers-reduced-motion:reduce) { .loading,.loading * { animation:none } }
+.calm .home::before,.calm .result::before { animation:none }
+.calm .air { display:none }

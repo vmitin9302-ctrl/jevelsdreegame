@@ -34,6 +34,7 @@ import {permission,support} from './ui/support'
 import { yard, progress } from './ui/yard'
 import './ui/style.css'
 import './ui/journey.css'
+import './ui/orchard.css'
 
 document.title=title
 const root=document.querySelector<HTMLElement>('#app')!
@@ -341,9 +342,8 @@ root.onclick=async event=>{
   }
 }
 
-root.querySelector('.logo')!.innerHTML=t.brand.map(v=>`<span>${v}</span>`).join(' ')
 root.querySelector('p')!.textContent=t.loading
-const preload=(p.intro?['valley','friends','logo','buttons','icons','gems']:['arrival','buttons','panel']).map(name=>{
+const preload=(p.intro?['valley','friends','logo','buttons','icons','gems']:['arrival','valley','logo','buttons','panel']).map(name=>{
   const image=new Image()
   image.src=`./assets/art/${name}.webp`
   return image.decode()

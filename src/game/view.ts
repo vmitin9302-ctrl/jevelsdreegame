@@ -6,7 +6,7 @@ import type { Result, Step } from '../core/play'
 import { journey } from '../config/progress'
 import { cue } from '../ui/audio'
 
-const width=768, cell=width/size
+const width=800, cell=width/size
 const x = (i:number) => (col(i)+0.5)*cell
 const y = (i:number) => (row(i)+0.5)*cell
 type Piece = Phaser.GameObjects.Container
@@ -83,7 +83,7 @@ export class Field extends Phaser.Scene {
     this.clearHint()
     this.suggest = this.time.delayedCall(delay,()=>{
       for (const i of cells) {
-        const light = this.picture('icons',15,cell*1.16).setPosition(x(i),y(i)).setDepth(-1)
+        const light = this.picture('icons',15,cell*1.2).setPosition(x(i),y(i)).setDepth(4).setBlendMode(Phaser.BlendModes.ADD).setAlpha(.72)
         this.rings.push(light)
         if(!this.reduced)this.tweens.add({ targets:light, alpha:0.3, duration:480, yoyo:true, repeat:-1 })
       }

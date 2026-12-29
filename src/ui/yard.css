@@ -36,11 +36,11 @@
 .farm .toast .fox { width:17cqw; left:-4%; bottom:75% }
 .sheet { padding-inline:2cqw; gap:1cqh }
 .folio { width:95cqw; max-height:78cqh; overflow:auto; overscroll-behavior:contain; scrollbar-width:none;
-  border:solid 6cqw transparent; border-image:url('/assets/art/panel.webp') 15% 14% fill / 9cqw 8cqw stretch;
+  border:solid 6cqw transparent; border-image:url('/assets/art/panel.webp') 17% fill / 10cqw 10cqw stretch;
   padding:5cqw 3cqw; display:flex; flex-direction:column; align-items:center; gap:2.1cqw; font-size:4cqw }
 .folio>* { flex:none }
 .folio:has(>.animal) { gap:1.5cqw; padding-block:3cqw }
-.folio:has(>.animal)>.animal { width:min(34cqw,15cqh) }
+.folio:has(>.animal)>.animal { width:min(38cqw,17cqh) }
 .folio:has(>.animal)>small { font-size:3.3cqw }
 .folio:has(>.animal)>h2 { font-size:6.6cqw }
 .folio .btn,.farm footer .btn,.pair .btn { min-height:max(44px,11.7cqw); font-size:4.75cqw; max-width:100% }
