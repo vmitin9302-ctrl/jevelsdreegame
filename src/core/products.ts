@@ -1,3 +1,5 @@
+import { season,saleBonus } from './seasons'
+import { seasons } from '../config/seasons'
 import { delivery, orders, plants, recipes, seeds, type Stock } from '../config/farmGoods'
 import { rules } from '../config/farm'
 import { effectValue, hasFarm } from './farm'
@@ -23,11 +25,12 @@ export function exchangeGoods(p:Save,take:Stock,add:Stock,commit=true) {
   if(commit) p.land.supply=stock
   return true
 }
-export function plant(p:Save,i:number,crop:number,now:number) {
+export function plant(p:Save,i:number,crop:number,now:number,seasonal=false) {
+  if(seasonal&&crop!==season(now).crop)return false
   if(!hasFarm(p)||i<0||i>=bedCount(p)||p.land.beds[i]!==null||!seeds[crop]) return false
   const delay=Math.round(seeds[crop]*rules.ms*(100-effectValue(p,'growth'))/100)
   p.land.seed=next(p.land.seed)
-  p.land.beds[i]={crop,end:now+delay,delay,roll:p.land.seed%100}
+  p.land.beds[i]={crop,seasonal,end:now+delay,delay,roll:p.land.seed%100}
   return true
 }
 export function pick(p:Save,i:number,now:number) {
@@ -35,7 +38,7 @@ export function pick(p:Save,i:number,now:number) {
   if(!b) return false
   const count=cycles(b.end,b.delay,now)
   const double=b.roll<Math.min(plants.doubleCap,effectValue(p,'yield'))
-  if(!count || !exchangeGoods(p,[],[[b.crop,plants.amount*count*(double?2:1)]])) return false
+  if(!count || !exchangeGoods(p,[],[[b.crop,(plants.amount+(b.seasonal?seasons.bonus:0))*count*(double?2:1)]])) return false
   p.land.beds[i]=null
   p.land.harvests++
   return true
@@ -47,7 +50,7 @@ export function craft(p:Save,index:number) {
 export function sell(p:Save,i:number,now:number) {
   const s=p.land, today=day(now)
   if(s.soldDay!==today){ s.sales=0; s.soldDay=today }
-  const price=i>=15?rules.premiumSale:rules.sale
+  const price=i>=15?rules.premiumSale+saleBonus(p,i):rules.sale
   if(s.sales+price>delivery.coinLimit||!exchangeGoods(p,[[i,1]],[])) return false
   s.sales+=price
   p.coins+=price
@@ -61,13 +64,15 @@ function replace(p:Save,slot:number) {
   s.seed=next(s.seed)
   s.orders[slot]=choices[s.seed%choices.length]
 }
-export function deliver(p:Save,slot:number,refresh=false) {
+export function deliver(p:Save,slot:number,refresh=false,charge=false) {
   const s=p.land, order=orders[s.orders[slot]]
   if(!order||p.level<=rules.animalWin) return false
   if(!refresh) {
     const rare=(s.delivered+1)%delivery.rareEvery===0
     if(!exchangeGoods(p,order.needs,rare?[[23,1]]:[])) return false
-    p.coins+=order.pay
+    if(charge)p.inventory[tools[s.delivered%tools.length]]++
+    else p.coins+=order.pay
+    if((s.delivered+1)%seasons.chain===0)p.inventory.mix++
     s.delivered++
     s.turn=rules.orderTurn
     if(s.delivered%delivery.toolEvery===0) p.inventory[tools[(s.delivered/delivery.toolEvery-1)%tools.length]]++

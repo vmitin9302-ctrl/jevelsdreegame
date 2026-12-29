@@ -103,3 +103,22 @@ test('G5 · все занятия школы касаниями и повтор'
   await expect(page.locator('#exercise b')).toContainText('Получилось')
   expect((await data(page)).school.length).toBe(curriculum.length)
 })
+
+test('G6 · перенос фонаря и смена специализации',async({page})=>{
+  const p=initial()
+  p.level=60;p.farm.fill(3);p.coins=700
+  for(let i=1;i<60;i++)p.stars[i]=3
+  await load(page,p)
+  await tap(page,'farm')
+  await tap(page,'yard-summary')
+  await tap(page,'yard-decorate-0')
+  await tap(page,'yard-decorate-1')
+  await tap(page,'yard-place-1-0')
+  await expect(page.locator('.ornament.pos1')).toBeVisible()
+  await tap(page,'yard-regions')
+  await tap(page,'yard-zone-5')
+  await tap(page,'yard-plot-16')
+  await tap(page,'yard-spec-16-1')
+  await tap(page,'yard-spec-16-2')
+  expect((await data(page)).garden.spec[0]).toBe(2)
+})

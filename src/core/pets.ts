@@ -1,3 +1,4 @@
+import { season } from './seasons'
 import { accessories } from '../config/accessories'
 import { species, animalRules as a, traits } from '../config/breeds'
 import { rules } from '../config/farm'
@@ -91,7 +92,7 @@ export function visit(p:Save,now:number) {
   if(p.level<=rules.animalWin||s.visit>=0||s.guestDay===today||comfort(p)<f.guestMin) return false
   const roll=next(today+p.level)
   if(roll%100>f.guestChance+comfort(p)*f.guestScale && (today+p.level)%3) return false
-  s.visit=(roll+(new Date(now).getHours()>=f.guestHour?1:0))%guestNeeds.length
+  s.visit=roll%2?season(now).guest:(roll+(new Date(now).getHours()>=f.guestHour?1:0))%guestNeeds.length
   s.guestDay=today
   return true
 }

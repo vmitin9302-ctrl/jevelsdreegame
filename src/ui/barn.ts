@@ -1,3 +1,5 @@
+import { season } from '../core/seasons'
+import { seasons } from '../config/seasons'
 import { forgeCards } from './market'
 import { accessories } from '../config/accessories'
 import { animalRules, species } from '../config/breeds'
@@ -23,8 +25,9 @@ export function garden(p:Save,now:number) {
     return go('pick-'+i,product(b.crop)+(cycles(b.end,b.delay,now)?t.gather:timer(b.end,b.end-b.delay,now)),now<b.end)
   }).join(''))+go('pickall',t.all)+`<small>${t.rows}</small>`
 }
-export function sow(i:number) {
-  return grid(seeds.map((sec,j)=>go('plant-'+i+'-'+j,product(j)+t.product[j]+' · '+time(sec*rules.ms))).join(''))
+export function sow(i:number,now:number) {
+  const s=season(now)
+  return go('season-'+i,product(s.crop)+s.name+' · '+s.label+' +1',false,'green')+grid(seeds.map((sec,j)=>go('plant-'+i+'-'+j,product(j)+t.product[j]+' · '+time(sec*rules.ms))).join(''))
 }
 export function storage(p:Save) {
   return used(p)+`<small>${t.sell} · ${gem(10)}${rules.sale} / ${rules.premiumSale}</small>`+
@@ -40,10 +43,10 @@ export function kitchen(p:Save) {
 }
 export function ordersPanel(p:Save) {
   if(p.level<=rules.animalWin) return t.petLock
-  return `<small>${t.bonusOrder}</small>`+p.land.orders.map((id,i)=>{
+  return `<small>${seasons.steps[p.land.delivered%3]} · ${1+p.land.delivered%3}/3. В конце цепочки — Перетасовка.</small><small>${t.bonusOrder}</small>`+p.land.orders.map((id,i)=>{
     const {needs,pay}=orders[id]
-    return `<article><h3>${t.customer[i]}</h3><small>${materials(p,needs)}</small>
-      ${pad(go('give-'+i,t.fulfill+gem(10)+pay,!exchangeGoods(p,needs,[],false),'green')+go('replace-'+i,t.fresh))}</article>`
+    return `<article><h3>${t.customer[i]??['Сове','Ёжику'][i-3]}</h3><small>${materials(p,needs)}</small>
+      ${pad(go('give-'+i,t.fulfill+gem(10)+pay,!exchangeGoods(p,needs,[],false),'green')+go('replace-'+i,t.fresh))}${go('charge-'+i,'Взять заряд вместо монет',!exchangeGoods(p,needs,[],false))}</article>`
   }).join('')
 }
 export function stable(p:Save,now:number) {

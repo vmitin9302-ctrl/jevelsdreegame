@@ -1,3 +1,4 @@
+import { assistBuild } from './seasons'
 import { markVictory } from './story'
 import { rewards, tools, toolsConfig, type Tool } from '../config/economy'
 import { Apple, col, copyBoard, row, shuffle, type Board, type Pair } from './board'
@@ -76,9 +77,10 @@ export function useTool(r:Round,p:Save,k:Tool,at=-1): Result | true | null {
   return outcome
 }
 
-export function collect(p:Save,r:Round) {
+export function collect(p:Save,r:Round,now=Date.now()) {
   if (status(r) !== 'won' || r.settled) return null
   r.settled = true
+  const helped=assistBuild(p,now)
   countTask(p,'wins')
   p.failures=0
   p.lostAt=0
@@ -87,7 +89,7 @@ export function collect(p:Save,r:Round) {
     const coins=p.land.trials.includes(n)?0:schedule.trialCoins
     if(coins)p.land.trials.push(n)
     p.coins+=coins
-    return {rating:3,coins,gift:null}
+    return {rating:3,coins,gift:null,helped}
   }
   const first = n === p.level
   const rating = 1 + rewards.starsAt.filter(x => r.turns >= r.level.turns*x).length
@@ -101,7 +103,7 @@ export function collect(p:Save,r:Round) {
   const crown=markVictory(p,r)
   if (first) p.level++
   p.stars[n] = Math.max(p.stars[n] ?? 0,rating)
-  return { rating, coins, gift, crown }
+  return { rating, coins, gift, crown, helped }
 }
 
 export function restoreRound(r:Round|undefined,p:Save,expected?:number):Round|null {

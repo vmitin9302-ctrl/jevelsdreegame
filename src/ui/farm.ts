@@ -1,3 +1,5 @@
+import { ornaments,specialties } from './seasons'
+import { season } from '../core/seasons'
 import { effects, milestones, plots, positions, rules, zones, type Effect } from '../config/farm'
 import { tools } from '../config/economy'
 import { species } from '../config/breeds'
@@ -31,10 +33,10 @@ export function farm(p:Save,now:number,message='') {
   const ticket=p.level>rules.animalWin&&s.orders.some(id=>exchangeGoods(p,orders[id].needs,[],false))
   const beds=s.beds.some(b=>b&&b.end<=now)
   const food=s.pets.some(pet=>pet.end&&pet.end<=now)
-  return `<div class="vista" style="background-image:url(${backdrop(z)})"></div>
+  return `<div class="vista" style="filter:${season(now).tone};background-image:url(${backdrop(z)})"></div>
     <header>${roundButton('home',3,t.home)}${wallet(p)}${roundButton('shop',2,words.shop)}</header>
     <div class="zoneTitle">${go('zone-'+((z+zones.length-1)%zones.length),'‹')}${go('regions',t.zone[z])}${go('zone-'+((z+1)%zones.length),'›')}</div>
-    <div class="land">${areas.map((i,j)=>{
+    <div class="land">${ornaments(p)}${areas.map((i,j)=>{
       const {stage,work,canBuild}=plotInfo(p,i,now)
       const [x,y]=positions[areas.length-2][j]
       const a=species.findIndex(v=>v.site===i)
@@ -58,7 +60,7 @@ export function regions(p:Save) {
   return zones.map(([stars,n],z)=>go('zone-'+z,t.zone[z]+(openZone(p,z)?'':icon(7)+gem(11)+stars+' · '+n),!openZone(p,z))).join('')
 }
 export function summary(p:Save) {
-  return `<h3>${t.workers} · ${p.land.work.length}/${crews(p)}</h3><p>${bonusLineForFarm(p)}</p>`+
+  return go('decorate-0','Украсить зону',false,'green')+`<h3>${t.workers} · ${p.land.work.length}/${crews(p)}</h3><p>${bonusLineForFarm(p)}</p>`+
     plots.map(({effect:k},i)=>p.farm[i]?`<small>${t.building[i]} · ${effect(k,p.farm[i])}</small>`:'').join('')
 }
 const bonusLineForFarm=(p:Save)=>p.land.turn?t.boost:t.help
@@ -73,7 +75,7 @@ export function detail(p:Save,i:number,now:number) {
     full?t.max:`<small>${time(delay)} · ${t.workers} ${p.land.work.length}/${crews(p)}</small>`+
     go('build-'+i,label+' '+(lesson?t.free:gem(10)+cost),!canBuild,'green')
   return `${picture(i,rank,p.land.styles[i])}<h3>${t.stage} ${rank}/3 · ${effect(plot.effect,rank)}</h3>
-    ${lesson?`<p>${t.help}</p>`:''}${action}${stage?go('design-'+i+'-'+p.land.styles[i],t.design):''}
+    ${lesson?`<p>${t.help}</p>`:''}${action}${specialties(p,i)}${stage?go('design-'+i+'-'+p.land.styles[i],t.design):''}
     ${a>=0&&hasPet(p,a)?go('pet-'+a,t.pet[a]):''}`
 }
 export function designs(p:Save,i:number,d:number) {

@@ -1,3 +1,5 @@
+import { arrange,season,specialize,syncOrders } from '../core/seasons'
+import { landscaper } from './seasons'
 import { forge } from '../core/market'
 import { journalEntry } from './statistics'
 import { plots, rules, zones } from '../config/farm'
@@ -40,13 +42,15 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     const previous=parse(current)
     current=key
     const message=progress(p,now)
+    if(syncOrders(p))save()
     next=Math.min(...[...s.beds,...s.pets].map(b=>b&&b.end>now?b.end:Infinity))
     if(message) { save();cue('reward') }
     if(!hasFarm(p)&&!(i===0&&name==='plot'&&p.level>rules.lessonWin)) current='locked'
     const views:Record<string,()=>[string,string]>={
+      decorate:()=>['Украшения',landscaper(p,now,i)],
       regions:()=>[t.plots,regions(p)],plot:()=>[t.building[i],detail(p,i,now)],
       summary:()=>[t.cozy,summary(p)],design:()=>[t.design,designs(p,i,j)],
-      beds:()=>[t.garden,panes.garden(p,now)],sow:()=>[t.plant,panes.sow(i)],
+      beds:()=>[t.garden,panes.garden(p,now)],sow:()=>[t.plant,panes.sow(i,now)],
       recipes:()=>[t.craft,panes.kitchen(p)],storage:()=>[t.barn,panes.storage(p)],
       orders:()=>[t.orders,panes.ordersPanel(p)],animals:()=>[t.pets,panes.stable(p,now)],
       pet:()=>[t.pet[i],panes.friend(p,i,now,motion)],closet:()=>[t.hat,panes.closet(p,i)],
@@ -96,7 +100,7 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     const result=(ok:boolean,page:string,fail=t.enough,gesture='joy',success=t.got)=>{
       if(ok){
         if(name==='build')journalEntry('build',p.level,i)
-        if(name==='give')journalEntry('order',p.level,i)
+        if(name==='give'||name==='charge')journalEntry('order',p.level,i)
         if(cash>p.coins)journalEntry('farm.purchase',p.level,cash-p.coins)
         save()
         cue(gesture==='harvest'?'reward':name==='give'?'order':'build')
@@ -106,6 +110,9 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     }
     const pet='pet-'+i
     switch(name) {
+      case 'place':case 'remove':return result(arrange(p,i,name==='remove'?-1:j,now),'map')
+      case 'spec':return result(specialize(p,i,j),'plot-'+i)
+      case 'season':return result(plant(p,i,season(now).crop,now,true),'beds')
       case 'zone':
         if(!openZone(p,i)) return render('regions',t.need+' '+zones[i][0]+' '+t.stars+' · '+zones[i][1]+' '+t.level)
         s.zone=i
@@ -120,7 +127,7 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       case 'forge':return result(forge(p,i),'recipes')
       case 'make':return result(craft(p,i),'recipes')
       case 'sell':return result(sell(p,i,now),'storage')
-      case 'give':case 'replace':return result(deliver(p,i,name==='replace'),'orders',t.enough,'joy',name==='give'?t.boost:t.fresh)
+      case 'charge':case 'give':case 'replace':return result(deliver(p,i,name==='replace',name==='charge'),'orders',t.enough,'joy',name==='give'?t.boost:t.fresh)
       case 'feedall':case 'takeall':{
         const action=name==='feedall'?feed:milk
         return result(species.map((_,k)=>action(p,k,now)).some(Boolean),'animals',name==='feedall'?t.noFood:t.already,'harvest')

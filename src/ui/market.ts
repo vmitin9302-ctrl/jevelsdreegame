@@ -2,7 +2,7 @@ import { tools,toolsConfig } from '../config/economy'
 import { commerce as c,decor,formulas } from '../config/market'
 import { starStep } from '../config/story'
 import { toolNames,ru } from '../content/ru'
-import { stock,giftsLeft } from '../core/market'
+import { stock,giftsLeft,forgePrice } from '../core/market'
 import { stars,type Save } from '../core/save'
 import { button,gem } from './components'
 import { go,frame,product } from './farmArt'
@@ -11,7 +11,7 @@ export function forgeCards(p:Save){
   return '<h3>Заряды из урожая</h3>'+formulas.map(({station,cost},i)=>{
     const needs=cost.map(([k,n])=>product(k)+ru.product[k]+' '+p.land.supply[k]+'/'+n)
     return `<article><b>${ru.building[station]}</b><small>${needs.join(' · ')}</small>
-      ${go('forge-'+i,toolNames[tools[i]]+gem(10)+c.forge,!p.farm[station]||p.coins<c.forge||cost.some(([k,n])=>p.land.supply[k]<n),'green')}</article>`
+      ${go('forge-'+i,toolNames[tools[i]]+gem(10)+forgePrice(p,i),!p.farm[station]||p.coins<forgePrice(p,i)||cost.some(([k,n])=>p.land.supply[k]<n),'green')}</article>`
   }).join('')
 }
 export function market(p:Save,now:number){

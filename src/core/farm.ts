@@ -14,7 +14,7 @@ export const effectValue=(p:Save,k:Effect)=>p.farm.reduce((v,rank,i)=>
 export const hasPet=(p:Save,i:number)=>p.level>rules.animalWin && p.farm[species[i].site]>0
 export function comfort(p:Save) {
   const furry=species.filter((s,i)=>hasPet(p,i)&&traits[s.first+p.land.pets[i].breed]==='cozy').length
-  return effectValue(p,'cozy')+p.land.styles.reduce((v,d)=>v+appearance.adornment[d],0)+furry
+  return p.garden.layout.filter(n=>n>=0).length+effectValue(p,'cozy')+p.land.styles.reduce((v,d)=>v+appearance.adornment[d],0)+furry
 }
 export function unlockedDesigns(p:Save,i:number) {
   const second=p.shop.owned.includes(13+i)||p.farm[i]>=appearance.newRank && stars(p)>=appearance.stars

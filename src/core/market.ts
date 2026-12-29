@@ -1,3 +1,5 @@
+import { seasons } from '../config/seasons'
+import { specialization } from './seasons'
 import { tools } from '../config/economy'
 import { plots } from '../config/farm'
 import { commerce as c,formulas } from '../config/market'
@@ -43,10 +45,11 @@ export function trade(p:Save,action:string,i:number,now:number){
   }else return false
   return true
 }
+export const forgePrice=(p:Save,i:number)=>c.forge-(specialization(p,formulas[i]?.station)===2?seasons.fee:0)
 export function forge(p:Save,i:number){
   const r=formulas[i]
-  if(!r||!p.farm[r.station]||p.coins<c.forge||!exchangeGoods(p,r.cost,[]))return false
-  p.coins-=c.forge
+  if(!r||!p.farm[r.station]||p.coins<forgePrice(p,i)||!exchangeGoods(p,r.cost,[]))return false
+  p.coins-=forgePrice(p,i)
   p.inventory[tools[i]]++
   return true
 }

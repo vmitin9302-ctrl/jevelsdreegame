@@ -61,6 +61,7 @@ export function outcome(p:Save,level:Level,prize:Prize,final=false) {
     <div class="rating">${[1,2,3].map(i=>`<span class="${i>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
     <h3>${t.zone} ${n} ${t.finished}</h3><div class="goal">${gem(10)} +${prize.coins}</div>
     ${level.design.quest==='trial'?frame('riddles',14)+guide.medal:''}
+    ${prize.helped?`<small class="courier">${frame('wonders',15)} Стройка быстрее на ${Math.ceil(prize.helped/1000)} с</small>`:''}
     ${prize.crown?'<h3>Корона мастерства!</h3>':''}
     ${prize.gift?`<p>${ru.gift} · ${toolNames[prize.gift]}</p>`:''}
     ${bonus?`<small>${bonus}</small>`:''}

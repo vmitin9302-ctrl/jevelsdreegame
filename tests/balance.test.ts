@@ -1,4 +1,5 @@
 import { expect,it } from 'vitest'
+import { syncOrders } from '../src/core/seasons'
 import { stock,trade,forge } from '../src/core/market'
 import { tools } from '../src/config/economy'
 import { plots,rules } from '../src/config/farm'
@@ -12,14 +13,14 @@ import { bedCount,capacity,craft,deliver,pick,plant,sell,total } from '../src/co
 import { care,feed,milk,show } from '../src/core/pets'
 import { claim,countTask,refresh } from '../src/core/tasks'
 
-function victory(p:Save){
+function victory(p:Save,now:number){
   const r=begin(generate(p.level),p,selectable(p))
   p.land.turn=0
   for(const pair of r.level.solution){
     const step=exchange(r,pair)
     if(step?.steps[0].combo)countTask(p,'combo')
   }
-  expect(collect(p,r)).not.toBeNull()
+  expect(collect(p,r,now)).not.toBeNull()
 }
 
 function order(p:Save) {
@@ -74,11 +75,12 @@ function simulate(days:number,perDay:number) {
     for(let clock=0;clock<perDay+(marathon&&d%3===0?1:0);clock++){
       const now=(20000+d)*rules.day+(7+clock*3)*3600000
       refresh(p,now)
-      book('levels',()=>victory(p))
+      book('levels',()=>victory(p,now))
       moves++
       book('farm',()=>{
         settle(p,now)
         unlocks(p)
+        syncOrders(p)
         if(hasFarm(p))visitYard(p,now,clock)
       })
       book('awards',()=>{

@@ -4,7 +4,7 @@ import { items } from '../config/farmGoods'
 import { bonding } from '../config/friendship'
 
 export type Work = { site:number; start:number; end:number; paid:number }
-export type Bed = { crop:number; end:number; delay:number; roll:number }
+export type Bed = { crop:number; seasonal?:boolean; end:number; delay:number; roll:number }
 export function companion() {
   return {
     breed:0, name:'', love:0, mood:bonding.mood, cleaned:0, attention:0,
@@ -48,7 +48,7 @@ export function reviveLand(input:Partial<Land>|undefined) {
   for(const key of ['visited','guests','opened','trials'] as const) s[key]=nums(input[key],Number.MAX_SAFE_INTEGER)
   if(Array.isArray(input.designs)) s.designs=input.designs.filter(x=>typeof x==='string' && /^\d+-\d$/.test(x))
   const tickets=nums(input.orders,18)
-  if(tickets.length===rules.seats) s.orders=tickets
+  if(tickets.length>=rules.seats&&tickets.length<=rules.seats+2) s.orders=tickets
   if(Array.isArray(input.work)) for(const w of input.work.slice(0,2)) {
     if(w && valid(w.site,plots.length-1) && valid(w.start) && valid(w.end) && valid(w.paid) &&
       w.end>w.start && !s.work.some(j=>j.site===w.site)) s.work.push(w)
