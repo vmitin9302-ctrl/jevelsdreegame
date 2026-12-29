@@ -5,7 +5,7 @@
 * { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
 body { margin:0; height:100dvh; display:grid; place-items:center; background:#17453e url('/assets/art/valley.webp') center/cover; color:#532d18; font:800 16px/1.22 'Nunito Variable',sans-serif; overflow:hidden }
 body::before { content:''; position:fixed; inset:0; background:#112f32a6; backdrop-filter:blur(22px) }
-#app { width:min(100vw,56.25dvh,560px); height:100dvh; position:relative; overflow:hidden; text-align:center; isolation:isolate; background:#4c8ba1 url('/assets/art/valley.webp') center/cover; box-shadow:0 0 80px #132821b0; container-type:size; user-select:none }
+#app { width:min(100vw,56.25dvh,560px); height:100dvh; position:relative; overflow:clip; text-align:center; isolation:isolate; background:#4c8ba1 url('/assets/art/valley.webp') center/cover; box-shadow:0 0 80px #132821b0; container-type:size; user-select:none }
 .screen,.overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:max(env(safe-area-inset-top),2.3cqh) 4cqw max(env(safe-area-inset-bottom),2.6cqh); gap:1.5cqh; animation:enter .28s ease-out; font-size:4.1cqw }
 @keyframes enter { from { opacity:0; transform:translateY(1.2cqh) } }
 @keyframes bob { 50% { transform:translateY(-3%) rotate(3deg) } }
@@ -62,11 +62,12 @@ nav>.btn { font-size:8cqw; width:83cqw; height:18.5cqw }
 .rating { font-size:9cqw; gap:2cqw }
 .rating>span:nth-child(2) { font-size:12cqw; margin-top:-3cqw }
 .return { z-index:3; width:91cqw; min-height:11cqw; font-size:5cqw; position:absolute; bottom:4.5cqh }
-.shop .panel { margin:auto }
+.shop .panel { margin:auto; padding-block:11cqw }
 article { flex-direction:column; width:100%; gap:1cqw }
 article .btn { font-size:4.7cqw; min-height:10cqw; width:53cqw }
 article h3 .icon { width:9.4cqw; height:9.4cqw }
 .overlay { z-index:4; background:#1226218a; backdrop-filter:blur(4px) }
+.overlay .btn { font-size:5.9cqw; width:70cqw }
 .overlay input { width:28cqw; background:#fcf2d8; border:1px solid #bf8949; padding:.2em }
 .levels { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5cqw }
 .levels .btn { min-height:12cqw; width:23cqw }
@@ -83,9 +84,9 @@ article h3 .icon { width:9.4cqw; height:9.4cqw }
 #field { cursor:pointer }
 #field canvas { pointer-events:none }
 .tools,.tip { width:97%; background:url('/assets/art/panel.webp') center/100% 100% no-repeat }
-.tools { height:21cqw; justify-content:space-evenly; padding:1.7cqw 3cqw }
+.tools { height:21cqw; justify-content:space-evenly; padding:1.7cqw 5cqw }
 .tool { flex-direction:column; width:33%; position:relative; font-size:3.15cqw; font-weight:1000 }
-.tool b { position:absolute; top:0; right:1.5cqw; font-size:4.3cqw }
+.tool b { position:absolute; top:0; left:calc(50% + 5.6cqw); font-size:4.1cqw }
 .tool .icon { width:11cqw; height:11cqw }
 .armed { color:#0b7454; transform:scale(1.1); filter:drop-shadow(0 0 4px #ffa900) }
 .tip { min-height:18cqw; padding:3cqw 6cqw; display:grid; place-items:center; font-size:3.62cqw }

@@ -45,3 +45,17 @@ it('бонусы дохода, урожая, инструментов и ход�
   for (const pair of l.solution) exchange(again,pair)
   expect(collect(p,again)!.coins).toBe(128)
 })
+
+
+it('десять учебных побед без бустеров покрывают восемь строек без повторов',()=>{
+  const p=initial()
+  for (let n=1;n<=10;n++) {
+    const level=generate(n)
+    const r=begin(level,p)
+    for (const pair of level.solution) exchange(r,pair)
+    expect(collect(p,r)!.coins).toBeGreaterThanOrEqual(100)
+  }
+  expect(p.level).toBe(11)
+  for (let i=0;i<8;i++) expect(construct(p,i)).toBeTruthy()
+  expect(p.coins).toBeGreaterThanOrEqual(275)
+})

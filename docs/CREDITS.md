@@ -19,5 +19,5 @@
 
 ## Зависимости
 
-- [Phaser](https://github.com/phaserjs/phaser/tree/v3.90.0) — MIT.
+- [Phaser](https://github.com/phaserjs/phaser/tree/v3.90.0) — [MIT](../public/Phaser-LICENSE.txt).
 - Alegreya 800 и Nunito Variable включены через Fontsource. Обе гарнитуры распространяются по SIL Open Font License 1.1. Копии лицензий [Alegreya](art/Alegreya-OFL.txt) и [Nunito](art/Nunito-OFL.txt).

@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "test": "vitest run",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node tools/precache.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "validate": "vitest run --mode validation tests/levels.test.ts",
     "smoke": "playwright test"

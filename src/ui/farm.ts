@@ -1,6 +1,6 @@
 import { effects, milestones, plots, stages, type Effect } from '../config/farm'
 import { tools } from '../config/economy'
-import { bonuses, buildingCount, plotInfo } from '../core/farm'
+import { type bonuses, buildingCount, plotInfo } from '../core/farm'
 import { stars, type Save } from '../core/save'
 import { toolNames } from '../content/story'
 import { button, gem, icon, panel, roundButton, wallet, spirit } from './components'
@@ -8,8 +8,7 @@ import { button, gem, icon, panel, roundButton, wallet, spirit } from './compone
 function picture(i:number,rank:number) {
   return `<i data-actor="prop" class="plot-art farm${Math.floor(i/4)}" style="--x:${i%4*100/3}%;--y:${50*Math.max(0,rank-1)}%"></i>`
 }
-export function bonusLine(p:Save,n:number) {
-  const b=bonuses(p,n)
+export function bonusLine(b:ReturnType<typeof bonuses>) {
   return [
     b.turns && `Ходы +${b.turns}`, b.percent && `Монеты +${b.percent}%`, b.flat && `Урожай +${b.flat}`,
     ...tools.map(k=>b[k] && `${toolNames[k]} +1`)

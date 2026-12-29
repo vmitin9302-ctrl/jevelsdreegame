@@ -10,7 +10,7 @@ import './ui/style.css'
 
 import { animateActors } from './ui/actors'
 import { cue, prepareAudio, setAudio } from './ui/audio'
-import { construct } from './core/farm'
+import { bonuses, construct } from './core/farm'
 import { plots } from './config/farm'
 import { farm, detail, bonusLine } from './ui/farm'
 
@@ -21,6 +21,18 @@ let p=initial()
 let level:Level
 let dispose:(()=>void)|undefined
 let storageError=false
+let offline='Офлайн-режим недоступен'
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  const report=(message:string)=>{
+    offline=message
+    const label=root.querySelector('#offline')
+    if (label) label.textContent=message
+  }
+  report('Загружаем игру для работы без сети…')
+  void navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
+    .then(()=>report('Можно играть без сети'))
+    .catch(()=>report('Офлайн-режим недоступен'))
+}
 try { p=restore(localStorage.getItem(key)) } catch { storageError=true }
 
 function save() {
@@ -47,9 +59,10 @@ function home() {
 
 function prepare(n=p.level) {
   level=generate(n)
+  const bonus=bonuses(p,n)
   screen(`${friends()}${panel(`<h2>Поляна ${n}</h2><div class="goal">${gem(targetImage(level))} × ${level.amount}</div>
-    <h3>${goalNames[level.goal]}</h3><p>Ходов в запасе · ${level.turns}</p>
-    <small>${bonusLine(p,n)}</small>
+    <h3>${goalNames[level.goal]}</h3><p>Ходов в запасе · ${level.turns+bonus.turns}</p>
+    <small>${bonusLine(bonus)}</small>
     <p>${tips[n-1] ?? 'Каждая новая поляна возвращает долине немного волшебства.'}</p>
     ${button('start','Начать')}${button('home','В меню','wood')}`)}`,'dialog')
 }
@@ -82,6 +95,7 @@ function settings(paused:boolean) {
   const body=panel(`<h2>${paused?'Пауза':'Настройки'}</h2>
     ${button('sound',icon(10)+'Звуки · '+(p.sound?'вкл':'выкл'),'wood')}
     ${button('music',icon(9)+'Музыка · '+(p.music?'вкл':'выкл'),'wood')}
+    ${import.meta.env.PROD && !paused?`<small id="offline">${offline}</small>`:''}
     ${debug}${button('resume',paused?'Продолжить':'Готово')}
     ${paused?button('home','Выйти в меню','plum'):''}`)
   root.querySelector('.overlay')?.remove()

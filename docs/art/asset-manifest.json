@@ -154,5 +154,29 @@
     "purpose": "Выражение лица при поражении",
     "prompt": "Produce ONE transparent game sprite, a sad expression variant of ONLY the first top-left head in the reference sheet. Use precisely the same character, same proportions, hat with same flowers, angle, hair, size and pose as this head. Replace the happy open mouth with a small softly disappointed closed mouth and slightly lowered eyebrows with raised inner corners, gently downcast wistful eyes, cute little pout, no tears. Kind and hopeful, not tragic. Only her head, complete hat, all the hair ending just below the chin. No neck or torso or arm whatsoever, no shadows, no halo, no gradients in the background, transparent png tight square composition. Exclude all other assets or elements of the sheet.",
     "negative": "No props, no body, no text"
+  },
+  {
+    "id": "icon-192",
+    "file": "public/icon-192.png",
+    "size": [
+      192,
+      192
+    ],
+    "transparent": false,
+    "purpose": "Значок устанавливаемой игры",
+    "prompt": "A full bleed square app icon for an original fantasy cozy orchard puzzle game. No rounded corners. Single huge centrally placed heart-shaped faceted red ruby gemstone with luminous coral and white highlights, bright deep red gradient facets, outlined with exactly one thick antique golden bevel. Small fresh apple leaves and two little creamy flowers curled around its lower rim. One four-point magical spark on top left facet. Very clean clear simple silhouette readable at thumbnail size. Rich softly painted deep dark peacock teal background edge-to-edge, smooth vignette and diffused turquoise light behind the ruby, no edge margins or border. Premium whimsical illustrated fairytale game art, softly hand painted, high contrast. No text, no words, no characters, no logos.",
+    "negative": "No letters, logo, brand mark, border or rounded corners."
+  },
+  {
+    "id": "icon-512",
+    "file": "public/icon-512.png",
+    "size": [
+      512,
+      512
+    ],
+    "transparent": false,
+    "purpose": "Значок устанавливаемой игры",
+    "prompt": "A full bleed square app icon for an original fantasy cozy orchard puzzle game. No rounded corners. Single huge centrally placed heart-shaped faceted red ruby gemstone with luminous coral and white highlights, bright deep red gradient facets, outlined with exactly one thick antique golden bevel. Small fresh apple leaves and two little creamy flowers curled around its lower rim. One four-point magical spark on top left facet. Very clean clear simple silhouette readable at thumbnail size. Rich softly painted deep dark peacock teal background edge-to-edge, smooth vignette and diffused turquoise light behind the ruby, no edge margins or border. Premium whimsical illustrated fairytale game art, softly hand painted, high contrast. No text, no words, no characters, no logos.",
+    "negative": "No letters, logo, brand mark, border or rounded corners."
   }
 ]

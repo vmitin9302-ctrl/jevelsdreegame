@@ -1,5 +1,5 @@
 import Phaser from 'phaser'
-import { size } from '../config/tuning'
+import { combos, size } from '../config/tuning'
 import { Apple, Bomb, Column, Rainbow, Row, col, color, kind, row, type Board, type Pair } from '../core/board'
 import type { Result, Step } from '../core/play'
 import { cue } from '../ui/audio'
@@ -98,10 +98,10 @@ export class Field extends Phaser.Scene {
       flash(i,horizontal?width*2:cell*0.7,horizontal?cell*0.7:width*2,0,14)
     }
     if (combo==='cross' || combo==='sweep') {
-      const radius=combo==='sweep'?1:0
+      const radius=(combos[combo].rows-1)/2
       for (let offset=-radius;offset<=radius;offset++) {
-        beam(at+offset*size,true)
-        beam(at+offset,false)
+        if (row(at)+offset>=0 && row(at)+offset<size) beam(at+offset*size,true)
+        if (col(at)+offset>=0 && col(at)+offset<size) beam(at+offset,false)
       }
     } else if (combo==='blast') flash(at,cell*7,cell*7,130)
     else if (combo==='prism') {
