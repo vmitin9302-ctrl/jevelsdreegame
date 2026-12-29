@@ -29,7 +29,7 @@ export class Field extends Phaser.Scene {
     return this.add.image(0,0,sheet,index).setDisplaySize(w,w)
   }
 
-  private piece(v:number,i:number) {
+  piece(v:number,i:number) {
     const type = kind(v)
     const gem = v === Apple ? 9 : type === Rainbow ? 6 : color(v)
     const p = this.add.container(x(i),y(i))

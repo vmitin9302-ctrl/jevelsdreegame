@@ -1,5 +1,5 @@
 import { feel as f } from '../config/feel'
-import { type Pair } from '../core/board'
+import { color,type Pair } from '../core/board'
 import type { Result,Step } from '../core/play'
 import { Playback } from './clock'
 import { Feedback,sound,type Ending,type Reaction } from './feedback'
@@ -34,9 +34,42 @@ export class Director {
       right.setPosition(x(b)-dx,y(b)-dy)
     })
   }
+  private async reveal(clock:Playback,s:Step,w:Wave){
+    const view=this.scene,from=s.previous??s.tiles
+    const targets=s.converted??s.removed.filter(i=>color(from[i])===s.target)
+    const original=s.converted?.map(i=>view.piece(from[i],i))
+    const scales=targets.map(i=>view.pieces[i].scale)
+    for(let n=0;n<targets.length;n++){
+      const i=targets[n]
+      if(original)view.pieces[i].visible=false
+      this.fx.add(3,x(i),y(i),n*f.fan/targets.length,f.flash,cell,cell,.8,0,0,94)
+    }
+    cue('prism',1.34,.54)
+    await clock.play(w.lead/w.rate,elapsed=>{
+      const t=elapsed*w.rate
+      this.fx.update(t)
+      for(let n=0;n<targets.length;n++){
+        const p=view.pieces[targets[n]],q=t-n*f.fan/targets.length
+        if(original){
+          original[n].visible=q<0
+          p.visible=q>=0
+        }
+        p.scale=scales[n]*(1+.23*Math.sin(Math.PI*unit(q/f.convert)))
+      }
+    })
+    this.fx.clear()
+    for(let n=0;n<targets.length;n++){
+      const p=view.pieces[targets[n]]
+      p.visible=true
+      p.scale=scales[n]
+      original?.[n].destroy()
+    }
+  }
   private async wave(clock:Playback,result:Result,s:Step,w:Wave,prefs:Reaction){
     const view=this.scene,cam=view.cameras.main
     view.draw({...result.board,tiles:s.tiles,ice:s.ice,field:s.field})
+    if(w.lead)await this.reveal(clock,s,w)
+    if(clock.skipped)return
     const pieces=view.pieces,scale=pieces.map(p=>p.scale),alpha=pieces.map(p=>p.alpha)
     const fallAt=f.anticipate+f.pop+w.spread
     const hazard=s.field?.hazard
@@ -45,7 +78,7 @@ export class Director {
     specials(this.fx,s,w)
     this.fx.burst(s,w)
     let hit=false,dropped=false
-    await clock.play(w.length/w.rate,elapsed=>{
+    await clock.play((w.length-w.lead)/w.rate,elapsed=>{
       const t=phase(elapsed*w.rate,w.slow),since=t-f.anticipate
       if(!hit&&since>=0){
         hit=true

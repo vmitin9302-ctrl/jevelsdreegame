@@ -1,3 +1,6 @@
+import { feel } from '../config/feel'
+import { kind,Rainbow } from '../core/board'
+import { fixed } from '../core/terrain'
 import { chapterRule } from '../config/chapters'
 import { air } from './air'
 import { summon } from '../core/nursery'
@@ -81,7 +84,10 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     if(import.meta.env.DEV)host.dataset.hint=pair.join(',')
   }
   get('.tip').onclick=()=>{if(!busy){armed=false;selected=-1;paint(available(r,p,'extra')&&r.turns===1?t.lastMove:t.tapHint);hint(true)}}
-  root.onpointerdown=()=>{if(busy)view.fast()}
+  root.onpointerdown=e=>{
+    if(busy)view.fast()
+    else if(!host.contains(e.target as Node)&&selected>=0){clear();selected=-1}
+  }
   function resume(message?:string) {
     busy=false
     paint(message)
@@ -98,6 +104,8 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     cue(!outcome?'bad':k?'tool':'swap')
     let prize:Prize=null
     const result=status(r)
+    const teachRainbow=!p.rainbowCard&&!r.event&&result==='active'&&outcome&&outcome!==true&&
+      outcome.steps.some(s=>s.created.some(i=>kind(s.after[s.origins.indexOf(i)])===Rainbow))
     if(outcome){
       if(!k&&level.number===1&&r.turn===0)journalEntry('tutorial.move',1)
       const route=level.solution[r.turn]
@@ -123,6 +131,12 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       root.classList.remove('busy')
       finish(prize)
       return
+    }
+    if(teachRainbow){
+      p.rainbowCard=true
+      save()
+      get('.tip').hidden=true
+      get('.tip').insertAdjacentHTML('afterend',`<button class="tip lesson-card" data-do="learn-2">Радуга! Тап — самый частый цвет. Обмен — цвет соседа. Открыть урок</button>`)
     }
     resume(outcome!==true&&outcome.phase?g.voices[r.board.field!.done]:
       combo?g.combo[['cross','sweep','blast','stripes','mines','prism'].indexOf(combo)]:
@@ -153,6 +167,8 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
   host.onpointerdown=e=>{
     if (busy || !e.isPrimary) return
     clear()
+    get('.tip').hidden=false
+    root.querySelector('.lesson-card')?.remove()
     const box=host.getBoundingClientRect()
     const x=e.clientX-box.left, y=e.clientY-box.top
     down={x:e.clientX,y:e.clientY,i:Math.floor(x*size/box.width)+size*Math.floor(y*size/box.height)}
@@ -179,7 +195,11 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       clear()
       selected=i
       view.highlight([i])
-      if(p.autoHint)timer=window.setTimeout(()=>{selected=-1;hint(true)},journey.timeHint)
+      if(kind(r.board.tiles[i])===Rainbow&&!fixed(r.board.field,i)){
+        timer=window.setTimeout(()=>{
+          if(!busy&&selected===i&&!get('.match').inert&&!document.hidden)void action([i,i])
+        },feel.tap)
+      }else if(p.autoHint)timer=window.setTimeout(()=>{selected=-1;hint(true)},journey.timeHint)
     }
   }
   resume()

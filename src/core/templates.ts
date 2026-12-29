@@ -66,7 +66,7 @@ export function template(n:number,seed:number,turns:number,trial=false,legacy=fa
   const theme=legacy?-1:chapterRule(n)
   const boss=quest==='keeper'&&!legacy?Math.max(0,n/schedule.boss-3)%sentinels.length:0
   const alternate=!legacy&&variant(n)&&!trial
-  return {id:alternate?id+'-echo':id,index,quest,covers,danger,motion,lesson,budget,range,theme,boss,alternate,revision:legacy?12:13}
+  return {id:alternate?id+'-echo':id,index,quest,covers,danger,motion,lesson,budget,range,theme,boss,alternate,revision:legacy?12:14}
 }
 export type Template=ReturnType<typeof template>
 export function decorate(b:Board,plan:Template,n:number,seed:number) {

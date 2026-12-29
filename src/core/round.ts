@@ -2,7 +2,7 @@ import { assistBuild } from './seasons'
 import { markVictory } from './story'
 import { rewards, tools, toolsConfig, type Tool } from '../config/economy'
 import { Apple, col, copyBoard, row, shuffle, type Board, type Pair } from './board'
-import { cleared, gain, candidate, type Level } from './levels'
+import { cleared, gain, candidate, layout, type Level } from './levels'
 import { hammer, play, type Result } from './play'
 import type { Save } from './save'
 
@@ -109,8 +109,12 @@ export function collect(p:Save,r:Round,now=Date.now()) {
 export function restoreRound(r:Round|undefined,p:Save,expected?:number):Round|null {
   if(!r?.level||r.settled||!Number.isSafeInteger(r.level.number)||r.level.number<1||(expected?r.level.number!==expected:r.level.number>p.level||r.event!==undefined))return null
   if(!Number.isSafeInteger(r.level.salt)||r.level.salt<0)return null
-  const level=candidate(r.level.number,r.level.design.quest==='trial',r.level.salt,(r.level.design.revision??12)===12)
+  const legacy=(r.level.design.revision??12)===12,trial=r.level.design.quest==='trial'
+  // A new conversion can change the solver's route. Keep the old layout and use live hints.
+  const level=candidate(r.level.number,trial,r.level.salt,legacy)??
+    (r.level.design.revision<14||legacy?layout(r.level.number,r.level.salt,trial,legacy):undefined)
   if(!level||r.level.seed!==level.seed)return null
+  if(!level.solution.length&&!legacy)level.design.revision=13
   const b=r.board, f=b?.field
   const safe=(n:number)=>Number.isSafeInteger(n)&&n>=0
   const indices=(v:number[])=>Array.isArray(v)&&v.every(i=>safe(i)&&i<cells)

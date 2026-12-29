@@ -33,7 +33,7 @@ export class Particles {
     const obj=this.pool[this.used]??=this.slot()
     this.used++
     obj.image.setFrame(frame).setVisible(false)
-      .setBlendMode(frame===8||frame===9?Phaser.BlendModes.NORMAL:Phaser.BlendModes.ADD)
+      .setBlendMode(frame===7||frame===8||frame===9?Phaser.BlendModes.NORMAL:Phaser.BlendModes.ADD)
     obj.left=cx;obj.top=cy;obj.start=start;obj.ms=ms;obj.w=w;obj.h=h;obj.grow=grow
     obj.dx=dx;obj.dy=dy;obj.angle=angle;obj.spin=spin;obj.gravity=gravity
   }

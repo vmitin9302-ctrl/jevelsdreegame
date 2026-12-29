@@ -19,3 +19,6 @@
 .tool .medal,.shop .medal { width:11.5cqw; height:11.5cqw }
 .tool b { left:calc(50% + 6.1cqw) }
 .tools:has([data-summon]) .tool { font-size:2.9cqw; width:25% }
+
+.tip[hidden] { display:none }
+.lesson-card { color:#165541; font-weight:1000; line-height:1.1 }

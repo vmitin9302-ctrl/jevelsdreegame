@@ -26,13 +26,14 @@ export function specials(fx:Particles,s:Step,w:Wave){
     }
   }else if(combo==='blast')blast(at,0,combos.blast.radius)
   else if(combo==='prism'){
-    fx.add(1,width/2,width/2,0,f.flash,width*2.8)
-    fx.add(7,x(at),y(at),0,f.streak,cell*2,cell*2,9,0,0,105)
+    fx.add(1,width/2,width/2,0,f.flash*.54,width*2.8)
+    fx.add(7,x(at),y(at),f.echo,f.streak*.75,cell*2,cell*2,9,0,0,105)
   }
   for(let n=0;n<s.activated.length;n++){
     const i=s.activated[n],k=kind(s.tiles[i])
-    if(combo&&n<2)continue
-    const start=n*f.fan/s.activated.length
+    if(combo&&n<(s.converted?1:2))continue
+    const pos=s.converted?.indexOf(i)??-1
+    const start=pos>=0?f.fan*pos/s.converted!.length:n*f.fan/s.activated.length
     if(k===Row||k===Column)beam(i,k===Row,start)
     if(k===Bomb)blast(i,start)
     if(k===Rainbow)fx.add(7,x(i),y(i),start,f.pop,cell,cell,6,0,0,97)

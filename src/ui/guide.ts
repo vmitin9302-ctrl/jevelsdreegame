@@ -39,6 +39,9 @@ export function reference(paused:boolean,p:Save) {
   return `<div class="overlay sheet manual"><div class="folio"><h2>${g.rules}</h2>
     ${button('school','Школа садовницы','wood')}
     ${p.story.restored?button('scene','Как вернулся ручей'):''}<p>${g.manual}</p><small>${g.layers}</small>
+    <article><h3>${gem(6)} Радуга</h3><p>${curriculum[2].hint}</p>
+      <small>Можно провести пальцем или быстро коснуться двух соседей. Две Радуги бьют по всему полю.</small>
+      ${[2,6,7].map(i=>button('learn-'+i,curriculum[i].title,'wood')).join('')}</article>
     ${progression.map(({item:k,n})=>{
       const b=matrix[k as Obstacle]
       return `<article><h3>${symbol(k)} ${g.entries[k][0]} · ${n}</h3><p>${g.entries[k][1]}</p>

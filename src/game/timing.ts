@@ -9,11 +9,12 @@ export function timings(steps:Step[],pair:Pair|null){
     const strength=s.combo||s.chain>=3?2:s.removed.length>=5||s.activated.length||s.created.length?1:0
     const slow=!slowed&&strength>0
     slowed ||= slow
-    const origin=s.activated[0]??(i===0&&pair?pair[1]:s.removed[0])
+    const origin=s.activated[0]??(i===0&&pair?pair[1]:s.removed[0]??s.damaged[0]??0)
     const delays=s.removed.map(j=>Math.min(f.spread,f.delay*(Math.abs(col(j)-col(origin))+Math.abs(row(j)-row(origin)))))
     const spread=s.combo?f.fan:Math.max(0,...delays)
-    const length=f.anticipate+f.pop+spread+f.fall+(slow?extra:0)
-    return {origin,delays,strength,slow,length,rate:1,spread}
+    const lead=s.converted?f.convert+f.fan:s.target!==undefined?f.convert:0
+    const length=lead+f.anticipate+f.pop+spread+f.fall+(slow?extra:0)
+    return {lead,origin,delays,strength,slow,length,rate:1,spread}
   })
   const budget=(steps.some(s=>s.combo)?f.comboLimit:f.chainLimit)-(pair?f.exchange:0)
   const first=waves.slice(0,2).reduce((n,v)=>n+v.length,0)

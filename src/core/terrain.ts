@@ -50,7 +50,7 @@ export function damage(f:Terrain,i:number,hit:Set<Source>) {
   return false
 }
 
-export type Wave={ clear:Set<number>; ordinary:Set<number>; activated:Set<number>; shots:Set<Source>; hammer:Set<number> }
+export type Wave={ full?:boolean; clear:Set<number>; ordinary:Set<number>; activated:Set<number>; shots:Set<Source>; hammer:Set<number> }
 export function impact(f:Terrain,w:Wave) {
   const hit:number[]=[], near=new Set<number>(), special=new Set<number>()
   for(const i of w.ordinary)for(const j of adjacent(i))near.add(j)
@@ -64,7 +64,7 @@ export function impact(f:Terrain,w:Wave) {
     if(!b) continue
     const via=new Set<Source>()
     if(near.has(i)) via.add('near')
-    if(special.has(i)) via.add('special')
+    if(w.full||special.has(i)) via.add('special')
     if(w.ordinary.has(i)) via.add('hit')
     if(w.hammer.has(i)) via.add('hammer')
     if(w.clear.has(i))for(const k of w.shots) via.add(k)

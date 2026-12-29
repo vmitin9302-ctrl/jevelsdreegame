@@ -10,6 +10,7 @@ import { tickHazards } from './hazards'
 
 export type Step = {
   tiles: number[]; ice: number[]; removed: number[]; activated: number[]; created: number[];
+  previous?:number[]; converted?:number[]; target?:number
   after: number[]; origins: number[]; chain: number; combo?: Combo; field?:Terrain; damaged:number[]
 }
 export type Result = {
@@ -73,19 +74,28 @@ function resolve(b:Board,hits:Hits,pair?:Pair):Result {
     }
     if(chain>scoring.maxCascades)throw new Error(words.tooLong)
     const activated=new Set<number>()
-    let combo:Combo|undefined,target:number|undefined
+    let combo:Combo|undefined,target:number|undefined,previous:number[]|undefined,converted:number[]|undefined
+    const visible=f&&[...clear].some(i=>special(t[i]))?masked(t,f):t
     let ordinary=!!f&&!tool?new Set(clear):undefined
     const hammer=new Set<number>(tool?clear:[])
     if(chain===1&&pair) {
       const [x,y]=pair.map(i=>t[i])
-      if(special(x)&&special(y))combo=combine(t,pair,clear,activated)
+      if(pair[0]===pair[1])target=majority(b)
+      else if(special(x)&&special(y)){
+        if((kind(x)===Rainbow)!==(kind(y)===Rainbow)){
+          previous=t.slice()
+          converted=[]
+          target=Math.max(color(x),color(y))
+        }
+        combo=combine(t,pair,clear,activated,converted,visible)
+      }
       else if(kind(x)===Rainbow||kind(y)===Rainbow)target=Math.max(color(x),color(y))
       if(combo||target!==undefined)ordinary=undefined
     }
-    expand(t,clear,activated,target)
+    expand(t,clear,activated,target,visible)
     if(delivery)for(const i of clear)if(t[i]===Apple&&!eligible(i))clear.delete(i)
     const field=f?{...f,blocks:f.blocks.slice(),targets:f.targets.slice()}:undefined
-    const damaged=f?impact(f,{clear,ordinary:ordinary??new Set(),activated,shots:charges(t,activated),hammer}):[]
+    const damaged=f?impact(f,{clear,ordinary:ordinary??new Set(),activated,shots:charges(t,activated),hammer,full:combo==='prism'}):[]
     const tiles=t.slice(),ice=b.ice.slice()
     for(const i of clear) {
       if(t[i]===Apple){
@@ -103,7 +113,7 @@ function resolve(b:Board,hits:Hits,pair?:Pair):Result {
     const origins=drop(b,clear)
     if(f)for(let i=0;i<cells;i++)if(origins[i]!==i)displaced.add(i)
     result.steps.push({tiles,ice,removed,activated:[...activated],created:[...spawn.keys()],
-      after:t.slice(),origins,chain,combo,field,damaged})
+      after:t.slice(),origins,chain,combo,field,damaged,previous,converted,target})
     hits=matches(masked(t,f))
   }
   if(f) {
@@ -114,8 +124,22 @@ function resolve(b:Board,hits:Hits,pair?:Pair):Result {
   if(!moves(b,true).length){result.board=shuffle(b);result.shuffled=true}
   return result
 }
+// Equal counts use the lower palette index, independent of the seed or scan order.
+export function majority(board:Board){
+  const counts=Array<number>(board.palette).fill(0)
+  for(const v of masked(board.tiles,board.field)){
+    const c=color(v)
+    if(c>=0)counts[c]++
+  }
+  const amount=Math.max(...counts)
+  return amount?counts.indexOf(amount):-1
+}
 export function play(input:Board,pair:Pair) {
   const [a,b]=pair
+  if(a===b){
+    if(!inside(a)||fixed(input.field,a)||kind(input.tiles[a])!==Rainbow||majority(input)<0)return null
+    return resolve(copyBoard(input),{clear:new Set([a]),spawn:new Map()},pair)
+  }
   if(!legal(input,a,b))return null
   const board=copyBoard(input)
   const t=board.tiles
