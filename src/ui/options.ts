@@ -7,14 +7,14 @@ import { exportCode } from '../core/archive'
 
 export const sheet=(html:string,action='resume',label=ru.ready)=>`<div class="overlay sheet">
   <div class="folio">${html}</div>${button(action,label)}</div>`
-export function options(p:Save,paused:boolean,offline:string) {
+export function options(p:Save,paused:boolean,offline:string,event=false) {
   const switches=Object.keys(t.toggle) as (keyof typeof t.toggle)[]
   const toggles=switches.map(k=>button(k,(k==='music'?icon(9):k==='sound'?icon(10):'')+t.toggle[k]+' · '+(p[k]?t.on:t.off),'wood')).join('')
   const debug=import.meta.env.DEV?`<h3>${t.debug} · seed ${p.round?.level.seed??0}</h3>
     <span id="fps"></span><label>${t.zone} <input id="debug" type="number" min="1" value="${p.level}"></label>
     ${button('jump',t.jump,'plum')}${button('grant',t.grant)}`:''
   return sheet(`<h2>${paused?t.pause:t.settings}</h2>
-    ${paused?pad(button('restart',t.restart,'plum')+button('home',ru.home,'wood'))+`<small>${t.spent}</small>`:''}
+    ${paused?pad((event?button('retire','Сдаться','plum'):button('restart',t.restart,'plum'))+button('home',ru.home,'wood'))+`<small>${t.spent}</small>`:''}
     ${!paused?`<div id="pack">${offline}</div>`:''}
     ${button('manual',guide.rules,'plum')}${toggles}<small>${t.lang}</small>
     ${button('support',text.help,'plum')}

@@ -36,7 +36,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
   const level=r.level,tip=briefing(level)
   root.innerHTML=`<div class="screen match">
     <div class="vista" style="background-image:url(${chapterImage(level.number)})"></div>
-    <header>${roundButton('leave',3,t.leave)}<h2>${t.zone} ${level.number}</h2>${roundButton('pause',0,t.pause)}</header>
+    <header>${roundButton('leave',3,t.leave)}<h2>${r.event?(r.event==='daily'?'Вызов дня':'Испытание'):t.zone+' '+level.number}</h2>${roundButton('pause',0,t.pause)}</header>
     <div id="stats"></div><div class="board"><div id="field" role="application" aria-label="${t.field}"></div></div>
     <div class="tools"></div><button class="tip" type="button" aria-label="${g.tip}">${frame('life',14)}<span></span></button></div>`
   const get=(sel:string)=>root.querySelector<HTMLElement>(sel)!
@@ -100,17 +100,17 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       refresh(p,Date.now())
       if(k)journalEntry(`booster.${k}`,level.number)
       if(combo){
-        countTask(p,'combo')
+        if(!r.event)countTask(p,'combo')
         if(p.shake&&!reduced())view.cameras.main.shake(journey.tremor,.008)
         if(p.vibration){
           try{navigator.vibrate?.(journey.tap)}catch{ /* Haptics can be blocked by the host. */ }
         }
       }
-      if(result==='won'){
+      if(!r.event&&result==='won'){
         prize=collect(p,r)
         p.round=null
         journalEntry(level.design.quest==='trial'?'trial.won':'won',level.number,prize?.rating)
-      }else if(result==='lost'){
+      }else if(!r.event&&result==='lost'){
         lose(p,r)
         journalEntry(level.design.quest==='trial'?'trial.lost.no-turns':'lost.no-turns',level.number)
       }

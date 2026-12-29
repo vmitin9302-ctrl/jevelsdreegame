@@ -1,5 +1,6 @@
 import { price, rewards, tools, type Tool } from '../config/economy'
 
+import { calendar,readCalendar } from './challenge'
 import { shopState,readShop } from './market'
 import { story, readStory } from './story'
 import { homestead, reviveLand } from './homestead'
@@ -9,7 +10,7 @@ import { plots, stages } from '../config/farm'
 
 export function initial() {
   return {
-    version:5 as const, story:story(), shop:shopState(), intro:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
+    version:5 as const, story:story(), events:calendar(), shop:shopState(), intro:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
     round:null as Round|null, lostAt:0, failures:0, land:homestead(), farm:plots.map(()=>0), coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
     inventory:{ hammer:rewards.stock, mix:rewards.stock, extra:rewards.stock },
     ranks:{ hammer:1, mix:1, extra:1 }, sound:true, music:true
@@ -51,6 +52,7 @@ export function restore(raw:string|null): Save {
     p.lostAt=count(data.lostAt)
     p.failures=count(data.failures)
     p.round=restoreRound(data.round,p)
+    p.events=readCalendar(data.events,p)
     p.sound = data.sound !== false
     p.music = data.music !== false
     return p

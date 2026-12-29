@@ -1,5 +1,7 @@
 import type { Tool } from './config/economy'
 import { journey } from './config/progress'
+import { eventNumber,openEvent,closeEvent,rollover,type EventKey } from './core/challenge'
+import { calendarPanel,shareScore } from './ui/challenge'
 import { market } from './ui/market'
 import { trade } from './core/market'
 import { unveil } from './core/story'
@@ -32,6 +34,7 @@ document.title=title
 const root=document.querySelector<HTMLElement>('#app')!
 const store=vault(root), {p,save}=store, sw=offline(root)
 const preference=matchMedia('(prefers-reduced-motion: reduce)')
+let contest:EventKey|undefined
 let level:Level,kit:Tool[]=[],easy=false,fresh=false
 let game:Awaited<ReturnType<typeof match>>|undefined
 let imported:Save|null=null
@@ -63,6 +66,7 @@ function overlay(html='') {
   else sw.announce()
 }
 function home() {
+  contest=undefined
   const report=progress(p,Date.now())
   if(refresh(p,Date.now())||report)save()
   screen(menu(p,report),'home','hello')
@@ -86,13 +90,38 @@ function finish(prize:Prize) {
   if(final)save()
   screen(outcome(p,level,prize,final),'dialog result',prize?'joy':'sad')
 }
+function raceMenu(){
+  if(rollover(p,Date.now()))save()
+  overlay(calendarPanel(p))
+}
+function endRace(abandon=false){
+  const lane=p.events[contest!],r=lane.run!
+  const text=closeEvent(p,contest!,Date.now(),abandon)
+  save()
+  cue(text.won?'won':'lost')
+  contest=undefined
+  screen(panel(`<h2>${text.message}</h2><p>${r.points} очков</p>${button('calendar','К вызовам')+button('home','В долину','wood')}`),'dialog result')
+}
+function launchRace(key:EventKey){
+  const now=Date.now()
+  rollover(p,now)
+  const lane=p.events[key],n=eventNumber(key,lane)
+  screen(panel('Готовим вызов…'+button('home','Отмена')),'preparing')
+  cancelLevel=requestLevel(n,false,l=>{
+    const r=openEvent(p,key,Date.now(),l)
+    if(!r){home();raceMenu();return}
+    save()
+    contest=key
+    void enter()
+  },home)
+}
 async function enter() {
-  const r=p.round!
+  const r=contest?p.events[contest].run!:p.round!
   level=r.level
   if(!r.turns)return finish(null)
   setAudio(p,'level')
   root.querySelector('.overlay')?.remove()
-  try { game=await match(root,p,r,save,finish);showWarning() }
+  try { game=await match(root,p,r,save,contest?()=>endRace():finish);showWarning() }
   catch(error) {
     console.error(error)
     home()
@@ -111,7 +140,7 @@ function start() {
 }
 function settings() {
   const scroll=root.querySelector('.folio')?.scrollTop??0
-  overlay(options(p,!!game,sw.controls()))
+  overlay(options(p,!!game,sw.controls(),!!contest))
   root.querySelector('.folio')?.scrollTo(0,scroll)
   if(import.meta.env.DEV)fps(root.querySelector('#fps')!)
 }
@@ -211,6 +240,10 @@ root.onclick=async event=>{
     case 'replace':start();break
     case 'settings':case 'leave':case 'pause':settings();break
     case 'manual':overlay(reference(!!game,p));break
+    case 'calendar':raceMenu();break
+    case 'race':launchRace(value as EventKey);break
+    case 'share':await shareScore(p,value as EventKey,root);break
+    case 'retire':if(contest)endRace(true);break
     case 'market':case 'buy':case 'donate':case 'claimstar':case 'claimcrown':{
       const y=root.querySelector('.market .folio')?.scrollTop??0
       const cash=p.coins

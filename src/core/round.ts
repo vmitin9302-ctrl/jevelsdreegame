@@ -22,7 +22,7 @@ export function begin(level:Level,p:Save=initial(),kit:readonly Tool[]=tools,eas
     uses:{ hammer:0,mix:0,extra:0 }, freeMix:0, settled:false }
 }
 export type Round={
-  level:Level; board:Board; turns:number; progress:number;points:number;
+  event?:'daily'|'weekly'; level:Level; board:Board; turns:number; progress:number;points:number;
   bonus:Record<Tool|'percent'|'flat'|'first'|'turns',number>; kit:Tool[]; easy:boolean;
   revived:boolean;turn:number;uses:Record<Tool,number>; freeMix:number; settled:boolean
 }
@@ -104,8 +104,8 @@ export function collect(p:Save,r:Round) {
   return { rating, coins, gift, crown }
 }
 
-export function restoreRound(r:Round|undefined,p:Save):Round|null {
-  if(!r?.level||r.settled||!Number.isSafeInteger(r.level.number)||r.level.number<1||r.level.number>p.level)return null
+export function restoreRound(r:Round|undefined,p:Save,expected?:number):Round|null {
+  if(!r?.level||r.settled||!Number.isSafeInteger(r.level.number)||r.level.number<1||(expected?r.level.number!==expected:r.level.number>p.level||r.event!==undefined))return null
   if(!Number.isSafeInteger(r.level.salt)||r.level.salt<0)return null
   const level=candidate(r.level.number,r.level.design.quest==='trial',r.level.salt,(r.level.design.revision??12)===12)
   if(!level||r.level.seed!==level.seed)return null

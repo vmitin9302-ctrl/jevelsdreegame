@@ -62,3 +62,20 @@ test('G3 · звёзды и заряд из урожая',async({page})=>{
   await tap(page,'yard-forge-0')
   expect((await data(page)).inventory.hammer).toBe(4)
 })
+
+test('G4 · попытка после перезагрузки и отправка только по нажатию',async({page})=>{
+  await load(page)
+  for(let i=0;i<2;i++){
+    await tap(page,'book')
+    await tap(page,'calendar')
+    await tap(page,'race-daily')
+    await page.locator('#field[data-busy="false"]').waitFor()
+    if(!i)await page.reload()
+  }
+  for(const pair of (await data(page)).events.daily.run!.level.solution)await swap(page,pair)
+  await tap(page,'calendar')
+  await page.evaluate(()=>{Object.defineProperty(navigator,'share',{value:({text}:{text:string})=>{document.title=text}})})
+  await tap(page,'share-daily')
+  await expect(page).toHaveTitle(/🟩⬜⬜/)
+  expect((await data(page)).events.daily.attempts).toBe(1)
+})
