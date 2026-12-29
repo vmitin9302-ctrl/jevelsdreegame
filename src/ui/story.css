@@ -4,3 +4,14 @@
 .diary .folio p { line-height:1.25 }
 #app .diary .folio .btn { font-size:4.8cqw }
 #app .result:has(.spring) { padding-bottom:2cqh }
+.home .school-tab { left:auto; right:3cqw; width:26cqw }
+.training { justify-content:center; gap:1cqh }
+.training>p,.training>h3,#exercise { background:url('/assets/art/panel.webp') center /100% 100%; padding:2.4cqw 5cqw; width:94cqw; text-align:center }
+.training>p { font-size:3.55cqw }
+.training .btn,.classes .btn { font-size:4.9cqw }
+.lesson-link { font-weight:800; color:#543820; text-decoration:underline }
+#app .briefing:has(.lesson-link) .friends { display:none }
+#app .briefing .panel { max-height:86cqh; overflow:auto; justify-content:safe center }
+#app .briefing .panel>* {flex-shrink:0}
+#exercise { display:grid; justify-items:center }
+.classes .folio { margin:auto }

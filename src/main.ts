@@ -2,6 +2,7 @@ import type { Tool } from './config/economy'
 import { journey } from './config/progress'
 import { eventNumber,openEvent,closeEvent,rollover,type EventKey } from './core/challenge'
 import { calendarPanel,shareScore } from './ui/challenge'
+import { classes, practice } from './ui/school'
 import { market } from './ui/market'
 import { trade } from './core/market'
 import { unveil } from './core/story'
@@ -240,6 +241,14 @@ root.onclick=async event=>{
     case 'replace':start();break
     case 'settings':case 'leave':case 'pause':settings();break
     case 'manual':overlay(reference(!!game,p));break
+    case 'school':screen(classes(p),'classes');break
+    case 'learn':
+      screen('','match training')
+      root.classList.add('busy')
+      try{game=await practice(root,p,+value,save)}
+      catch{screen(classes(p),'classes')}
+      root.classList.remove('busy')
+      break
     case 'calendar':raceMenu();break
     case 'race':launchRace(value as EventKey);break
     case 'share':await shareScore(p,value as EventKey,root);break

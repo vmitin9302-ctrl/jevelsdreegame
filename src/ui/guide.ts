@@ -1,3 +1,4 @@
+import { curriculum } from '../config/school'
 import type { Save } from '../core/save'
 import { sentinels,themes,eliteAt } from '../config/chapters'
 import { progression, type Feature } from '../config/levelTemplates'
@@ -24,15 +25,19 @@ export function goal(l:Level) {
 export const label=(l:Level)=>l.design.boss?sentinels[l.design.boss].name:g.quests[l.design.quest]||goalNames[l.goal]
 export const briefing=(l:Level)=>tips[l.number-1]??g.explain[l.design.quest]
 export function lesson(l:Level,fresh:boolean) {
+  const topic=eliteAt(l.number)?'elite'+eliteAt(l.number):l.design.lesson
+  const index=curriculum.findIndex(item=>item.id===topic)
+  const link=index<0?'':`<button class="lesson-link" data-do="learn-${index}">Открыть урок</button>`
   const theme=themes[l.design.theme]
   const header=theme?`<small>${theme[0]} · ${theme[1]}</small>`:''
   const k=l.design.lesson
   if(l.design.boss)return header+'<p>'+sentinels[l.design.boss].tip+'</p>'
-  if(eliteAt(l.number))return header+'<p>Элита · лишний слой. Лучи и бомбы снимают по два.</p>'
-  return header+(fresh&&k?`<p class="lesson">${symbol(k)} <b>${g.entries[k][0]}</b> · ${g.entries[k][1]}</p>`:`<p>${briefing(l)}</p>`)
+  if(eliteAt(l.number))return header+link+'<p>Элита · лишний слой. Лучи и бомбы снимают по два.</p>'
+  return header+link+(fresh&&k?`<p class="lesson">${symbol(k)} <b>${g.entries[k][0]}</b> · ${g.entries[k][1]}</p>`:`<p>${briefing(l)}</p>`)
 }
 export function reference(paused:boolean,p:Save) {
   return `<div class="overlay sheet manual"><div class="folio"><h2>${g.rules}</h2>
+    ${button('school','Школа садовницы','wood')}
     ${p.story.restored?button('scene','Как вернулся ручей'):''}<p>${g.manual}</p><small>${g.layers}</small>
     ${progression.map(({item:k,n})=>{
       const b=matrix[k as Obstacle]

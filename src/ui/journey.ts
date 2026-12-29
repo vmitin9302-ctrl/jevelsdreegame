@@ -29,6 +29,7 @@ export function menu(p:Save,report:string) {
   return `<header>${wallet(p)}<div class="links">
       <button class="daily" data-do="awards" aria-label="${t.awards}">${frame('riddles',14)}${p.tasks.gift?'':gem(15)}</button>
       ${roundButton('levels',6,t.levels)}${roundButton('settings',0,t.settings)}</div></header>
+    <button class="book-tab school-tab btn wood" data-do="school">Школа</button>
     <button class="book-tab btn plum" data-do="book">${frame('riddles',14)} Дневник</button>
     <h1 class="logo">${t.brand.map(v=>`<span>${v}</span>`).join(' ')}</h1>
     ${friends()}${report?`<div class="toast">${report}</div>`:''}

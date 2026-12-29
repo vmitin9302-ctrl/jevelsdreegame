@@ -14,6 +14,7 @@ export function journal(p:Save){
   return `<div class="overlay sheet diary"><div class="folio">
     <h2>Дневник Миры</h2><h3>${p.story.restored?'Хранительница долины':'Садовница'}</h3>
     <p>${p.story.restored?'Источник восстановлен. Впереди бесконечные поляны.':'Верни воду в ручей · '+(p.level-1)+' из '+finale}</p>
+    ${button('school','Школа садовницы','wood')}
     ${button('calendar','Вызовы дня и недели','plum')}
     ${button('market','Звёздный путь и лавка')}
     <h3>Мастерство · ${p.story.crowns.length}</h3><p>Заработай три звезды, затем пройди эту поляну снова без инструментов, облегчения и докупки ходов.</p>

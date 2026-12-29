@@ -79,3 +79,27 @@ test('G4 · попытка после перезагрузки и отправк
   await expect(page).toHaveTitle(/🟩⬜⬜/)
   expect((await data(page)).events.daily.attempts).toBe(1)
 })
+
+import {curriculum} from '../src/config/school'
+import {training} from '../src/core/school'
+test('G5 · все занятия школы касаниями и повтор',async({page})=>{
+  await page.setViewportSize({width:360,height:640})
+  await load(page)
+  await tap(page,'school')
+  await tap(page,'learn-0')
+  for(const [i,item] of curriculum.entries()){
+    const {pair}=training(i)
+    await page.locator('#field[data-busy="false"]').waitFor()
+    if(item.tool)await tap(page,'practice')
+    if(!item.tool)await swap(page,pair)
+    if(item.tool==='hammer'){
+      const box=(await page.locator('#field').boundingBox())!
+      await page.touchscreen.tap(box.x+box.width*3.5/8,box.y+box.height*3.5/8)
+    }
+    await expect(page.locator('#exercise b')).toContainText('Получено')
+    await tap(page,'learn-'+((i+1)%curriculum.length))
+  }
+  await swap(page,training(0).pair)
+  await expect(page.locator('#exercise b')).toContainText('Получилось')
+  expect((await data(page)).school.length).toBe(curriculum.length)
+})
