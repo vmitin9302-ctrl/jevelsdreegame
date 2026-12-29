@@ -35,6 +35,7 @@ import { yard, progress } from './ui/yard'
 import './ui/style.css'
 import './ui/journey.css'
 import './ui/orchard.css'
+import './ui/feedback.css'
 
 document.title=title
 const root=document.querySelector<HTMLElement>('#app')!

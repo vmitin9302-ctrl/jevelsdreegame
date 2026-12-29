@@ -104,13 +104,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       if(k!=='extra') r.turn=pair&&route&&pair[0]===route[0]&&pair[1]===route[1]?r.turn+1:-1
       refresh(p,Date.now())
       if(k)journalEntry(`booster.${k}`,level.number)
-      if(combo){
-        if(!r.event)countTask(p,'combo')
-        if(p.shake&&!reduced())view.cameras.main.shake(journey.tremor,.008)
-        if(p.vibration){
-          try{navigator.vibrate?.(journey.tap)}catch{ /* Haptics can be blocked by the host. */ }
-        }
-      }
+      if(combo&&!r.event)countTask(p,'combo')
       if(!r.event&&result==='won'){
         prize=collect(p,r)
         p.round=null
@@ -123,8 +117,8 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     }
     paint()
     if(outcome===true)view.draw(r.board,k==='mix')
-    else await view.animate(pair,outcome)
-    if(!outcome)return resume(k?t.badTool:t.invalid)
+    else await view.animate(pair,outcome,result,p)
+    if(!outcome){view.draw(r.board);return resume(k?t.badTool:t.invalid)}
     if(result!=='active'){
       root.classList.remove('busy')
       finish(prize)

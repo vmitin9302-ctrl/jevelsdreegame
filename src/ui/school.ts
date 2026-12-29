@@ -21,6 +21,7 @@ export async function practice(root:HTMLElement,p:Save,i:number,save:()=>void){
   const host=root.querySelector<HTMLElement>('#field')!
   const footer=root.querySelector<HTMLElement>('#exercise')!
   const view=await (await import('../game/view')).mount(host,document.documentElement.classList.contains('calm'))
+  root.onpointerdown=()=>{if(root.classList.contains('busy'))view.fast()}
   const targets=tool?[27]:pair
   view.draw(r.board)
   view.highlight(targets)
@@ -32,7 +33,7 @@ export async function practice(root:HTMLElement,p:Save,i:number,save:()=>void){
     root.classList.add('busy')
     const out=act()
     if(out===true)view.draw(r.board,true)
-    else await view.animate(tool?null:pair,out)
+    else await view.animate(tool?null:pair,out,'active',p)
     const k=out&&graduation(p,i)
     if(k)save()
     cue('reward')
@@ -57,5 +58,5 @@ export async function practice(root:HTMLElement,p:Save,i:number,save:()=>void){
     }else if(tool||selected!==-1&&selected!==at)void pass()
     else{selected=at;view.highlight(targets.filter(t=>t!==at))}
   }
-  return {close:()=>view.rest(),update:()=>{view.reduced=document.documentElement.classList.contains('calm')}}
+  return {close:()=>{root.onpointerdown=null;view.rest()},update:()=>{view.reduced=document.documentElement.classList.contains('calm')}}
 }

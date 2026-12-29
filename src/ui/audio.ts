@@ -62,17 +62,17 @@ export function prepareAudio(p:Save) {
   }
   if(!track.src||music&&track.paused||enabled&&audio?.state!=='running'||!buffers.has(sound.sfx))setAudio(p)
 }
-function sample(file:string,params:number[],pitch:number) {
+function sample(file:string,params:number[],pitch:number,gainScale=1) {
   const buffer=buffers.get(file)
   if(!audio||!buffer||!enabled||document.hidden)return
   const [start,duration,rate,gain]=params
   const node=audio.createBufferSource(), volume=audio.createGain()
   node.buffer=buffer
   node.playbackRate.value=rate*pitch
-  volume.gain.value=gain*0.7
+  volume.gain.value=Math.min(1,gain*0.7*gainScale)
   node.connect(volume).connect(audio.destination)
   node.onended=()=>{node.disconnect();volume.disconnect()}
   node.start(0,start,duration)
 }
-export const cue=(name:Sound,pitch=1)=>sample(sound.sfx,sound.cues[name],pitch)
+export const cue=(name:Sound,pitch=1,gain=1)=>sample(sound.sfx,sound.cues[name],pitch,gain)
 export const petVoice=(i:number)=>sample(sound.pets,sound.voices[i],1)
