@@ -2,15 +2,18 @@ import Phaser from 'phaser'
 import { decorateBoard } from './decals'
 import { Apple, Bomb, Column, Rainbow, Row, color, kind, row, type Board, type Pair } from '../core/board'
 import type { Result } from '../core/play'
+import { cells } from '../config/tuning'
 import { feel } from '../config/feel'
 import { cell,width,x,y } from './particles'
 import { Director } from './director'
 import type { Ending,Reaction } from './feedback'
 
-type Piece = Phaser.GameObjects.Container
+type Piece = Phaser.GameObjects.Container|Phaser.GameObjects.Image
 
 export class Field extends Phaser.Scene {
   director!:Director
+  private stones:Phaser.GameObjects.Image[]=[]
+  private layer!:Phaser.GameObjects.Layer
   pieces: Piece[] = []
   private suggest?: Phaser.Time.TimerEvent
   private rings: Phaser.GameObjects.Image[] = []
@@ -23,7 +26,16 @@ export class Field extends Phaser.Scene {
     for (const [key,frame] of Object.entries({gems:224,icons:224,blocks:256,riddles:256,wonders:156,glints:176}))
       this.load.spritesheet(key,`./assets/art/${key}.webp`,{frameWidth:frame,frameHeight:frame})
   }
-  create() { this.director=new Director(this);this.ready() }
+  create() {
+    this.director=new Director(this)
+    this.layer=this.add.layer()
+    for(let i=0;i<cells;i++){
+      const gem=this.picture('gems',0,cell*.84).setVisible(false)
+      this.layer.add(gem)
+      this.stones.push(gem)
+    }
+    this.ready()
+  }
 
   private picture(sheet:string, index:number, w:number) {
     return this.add.image(0,0,sheet,index).setDisplaySize(w,w)
@@ -67,16 +79,19 @@ export class Field extends Phaser.Scene {
     // Text objects own canvas textures until destroy() runs.
     const fx=this.director.fx
     fx.clear()
-    for(const child of this.children.getAll())if(!Object.is(child,fx.layer))child.destroy()
+    for(const stone of this.stones)stone.visible=false
+    for(const child of this.children.getAll())if(!Object.is(child,fx.layer)&&!Object.is(child,this.layer))child.destroy()
     this.pieces=[]
   }
 
   draw(board:Board, enter=false) {
     this.discard()
     this.pieces = board.tiles.map((v,i) => {
-      if (board.ice[i]) this.picture('gems',8,cell).setPosition(x(i),y(i)).setAlpha(0.95)
-      const p = this.piece(v,i)
-      if (board.ice[i]) {
+      if (board.ice[i]) this.picture('gems',8,cell).setPosition(x(i),y(i)).setAlpha(0.95).setDepth(-1)
+      const simple=!board.ice[i]&&v>=0&&v<10
+      const p=simple?this.stones[i].setFrame(v).setDisplaySize(cell*.84,cell*.84)
+        .setPosition(x(i),y(i)).setAlpha(1).setVisible(true):this.piece(v,i)
+      if (board.ice[i]&&p instanceof Phaser.GameObjects.Container) {
         p.setScale(0.74)
         if (board.ice[i]===2) p.add(this.picture('gems',8,cell*1.18).setAlpha(0.52))
       }
@@ -120,7 +135,7 @@ export class Field extends Phaser.Scene {
     this.cameras.main.resetFX()
   }
   fast(){this.director.fast()}
-  animate(pair:Pair|null,result:Result|null,ending:Ending='active',prefs:Reaction={shake:true,vibration:false}){
+  animate(pair:Pair|null,result:Result|null,ending:Ending='active',prefs:Reaction={shake:true,vibration:false,quality:'auto'}){
     return this.director.run(surface.closest<HTMLElement>('.board')!,pair,result,ending,prefs)
   }
 }

@@ -13,13 +13,15 @@ export const y=(i:number)=>(row(i)+.5)*cell
 export class Particles {
   private pool:ReturnType<Particles['slot']>[]=[]
   private used=0
+  highWater=0
   limit:number=f.peak
   readonly layer:Phaser.GameObjects.Layer
   constructor(private scene:Phaser.Scene){
     this.layer=scene.add.layer().setDepth(10)
+    for(let i=0;i<f.peak;i++)this.pool.push(this.slot())
   }
   private slot(){
-    const image=this.scene.add.image(0,0,'glints',0)
+    const image=this.scene.add.image(0,0,'glints',0).setVisible(false)
     this.layer.add(image)
     return {image,left:0,top:0,start:0,ms:0,w:0,h:0,dx:0,dy:0,angle:0,grow:0,spin:0,gravity:0}
   }
@@ -30,8 +32,8 @@ export class Particles {
   add(frame:number,cx:number,cy:number,start:number,ms:number,w:number,h=w,grow=0,
     dx=0,dy=0,spin=0,angle=0,gravity=0){
     if(this.used>=this.limit)return
-    const obj=this.pool[this.used]??=this.slot()
-    this.used++
+    const obj=this.pool[this.used++]
+    this.highWater=Math.max(this.highWater,this.used)
     obj.image.setFrame(frame).setVisible(false)
       .setBlendMode(frame===7||frame===8||frame===9?Phaser.BlendModes.NORMAL:Phaser.BlendModes.ADD)
     obj.left=cx;obj.top=cy;obj.start=start;obj.ms=ms;obj.w=w;obj.h=h;obj.grow=grow

@@ -48,6 +48,7 @@ let imported:Save|null=null
 let cancelLevel:(()=>void)|undefined
 function motion() {
   document.documentElement.classList.toggle('calm',p.reduced||preference.matches)
+  document.documentElement.classList.toggle('light-fx',p.quality==='low')
   if(!root.classList.contains('busy'))game?.update()
 }
 preference.addEventListener('change',motion)
@@ -290,6 +291,12 @@ root.onclick=async event=>{
     case 'book':overlay(journal(p));break
     case 'scene':overlay(finalScene(true));break
     case 'resume':overlay();break
+    case 'quality':
+      p.quality=p.quality==='auto'?'high':p.quality==='high'?'low':'auto'
+      save()
+      motion()
+      settings()
+      break
     case 'sound':case 'music':case 'vibration':case 'reduced':case 'shake':case 'autoHint':
       p[name]=!p[name]
       setAudio(p)

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const notices = ['LICENSE','docs/art/Alegreya-OFL.txt','docs/art/Nunito-OFL.txt']
+const notices = ['LICENSE','node_modules/phaser/LICENSE.md','node_modules/eventemitter3/LICENSE','docs/art/Alegreya-OFL.txt','docs/art/Nunito-OFL.txt']
 writeFileSync('dist/LICENSES.txt',notices.map(path=>readFileSync(path,'utf8')).join('\n\n'))
 
 // The separate promotional page shares the game's self-hosted font files.

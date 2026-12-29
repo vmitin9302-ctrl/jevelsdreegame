@@ -1,3 +1,5 @@
+import { QualityMonitor } from '../src/game/clock'
+import { initial,restore } from '../src/core/save'
 import { describe,it,expect } from 'vitest'
 import { feel as f } from '../src/config/feel'
 import { fall,timings,phase } from '../src/game/timing'
@@ -36,4 +38,20 @@ describe('Партитура хода',()=>{
     expect(waves.filter(w=>w.slow)).toHaveLength(1)
     expect(waves.reduce((n,w)=>n+w.length/w.rate,Number(f.exchange))).toBeLessThan(2500)
   })
+})
+
+it('авто снижает качество при серии медленных кадров, ручной режим остаётся',()=>{
+  const quality=new QualityMonitor()
+  for(let i=0;i<f.autoSample;i++)quality.frame(16.7)
+  expect(quality.resolve('auto')).toBe('high')
+  for(let i=0;i<f.autoSample;i++)quality.frame(34)
+  expect(quality.resolve('auto')).toBe('low')
+  expect(quality.resolve('high')).toBe('high')
+  expect(quality.resolve('low')).toBe('low')
+})
+it('хранит качество и возвращается к авто для неизвестного значения',()=>{
+  const p=initial()
+  p.quality='high'
+  expect(restore(JSON.stringify(p)).quality).toBe('high')
+  expect(restore(JSON.stringify({...p,quality:'test'})).quality).toBe('auto')
 })

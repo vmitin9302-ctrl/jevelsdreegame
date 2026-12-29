@@ -1,7 +1,7 @@
 import { feel as f } from '../config/feel'
 import { color,type Pair } from '../core/board'
 import type { Result,Step } from '../core/play'
-import { Playback } from './clock'
+import { Playback,QualityMonitor } from './clock'
 import { Feedback,sound,type Ending,type Reaction } from './feedback'
 import { specials } from './specials'
 import { cell,Particles,width,x,y } from './particles'
@@ -12,6 +12,7 @@ import { puppet } from './decals'
 
 export class Director {
   readonly fx:Particles
+  private monitor=new QualityMonitor()
   private clock?:Playback
   private ui?:Feedback
   constructor(private scene:Field){
@@ -67,6 +68,7 @@ export class Director {
   }
   private async wave(clock:Playback,result:Result,s:Step,w:Wave,prefs:Reaction){
     const view=this.scene,cam=view.cameras.main
+    this.fx.limit=this.monitor.resolve(prefs.quality)==='low'?f.low:f.peak
     view.draw({...result.board,tiles:s.tiles,ice:s.ice,field:s.field})
     if(w.lead)await this.reveal(clock,s,w)
     if(clock.skipped)return
@@ -121,8 +123,9 @@ export class Director {
     cam.setZoom(1).setScroll(0,0)
   }
   async run(board:HTMLElement,pair:Pair|null,result:Result|null,ending:Ending,prefs:Reaction){
-    const clock=this.clock=new Playback(),view=this.scene
+    const clock=this.clock=new Playback(this.monitor),view=this.scene
     const steps=result?.steps??[],reduced=view.reduced
+    this.fx.highWater=0
     view.clearHint()
     view.tweens.killAll()
     const ui=this.ui=new Feedback(board,!reduced&&(steps.length>1||!!steps[0]?.combo),()=>this.fast())
@@ -149,6 +152,8 @@ export class Director {
         await clock.play(ms,t=>{view.cameras.main.alpha=1-.8*eased(unit(t/ms*1.7))})
       }
     }finally{
+      board.dataset.quality=this.monitor.resolve(prefs.quality)
+      board.dataset.particles=String(this.fx.highWater)
       clock.close()
       ui.remove()
       this.ui=undefined

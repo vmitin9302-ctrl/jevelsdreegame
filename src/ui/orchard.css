@@ -56,3 +56,7 @@
 @media (prefers-reduced-motion:reduce) { .loading,.loading * { animation:none } }
 .calm .home::before,.calm .result::before { animation:none }
 .calm .air { display:none }
+
+.light-fx .air,.light-fx .farm .building::after { display:none }
+.light-fx .vista,.light-fx .home::before,.light-fx .result::before { animation:none }
+#app .folio [data-do=quality] { font-size:4.4cqw }

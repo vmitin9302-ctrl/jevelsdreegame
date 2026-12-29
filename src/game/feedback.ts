@@ -1,4 +1,4 @@
-import { cheers,feel as f } from '../config/feel'
+import { cheers,feel as f,type Quality } from '../config/feel'
 import { scoring,size } from '../config/tuning'
 import { col,kind,row,Bomb,Rainbow } from '../core/board'
 import type { Step } from '../core/play'
@@ -6,7 +6,7 @@ import { cue } from '../ui/audio'
 import { gem,icon } from '../ui/components'
 import type { Wave } from './timing'
 
-export type Reaction={shake:boolean;vibration:boolean}
+export type Reaction={shake:boolean;vibration:boolean;quality:Quality}
 export type Ending='won'|'lost'|'active'
 export function sound(s:Step,w:Wave,haptic:boolean){
   const lift=Math.min(f.maxLift,s.chain-1)

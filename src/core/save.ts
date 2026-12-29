@@ -1,3 +1,4 @@
+import type { Quality } from '../config/feel'
 import { neighbours } from './village'
 import { mergeFields } from './homestead'
 import { curriculum } from '../config/school'
@@ -15,7 +16,7 @@ import { plots, stages } from '../config/farm'
 
 export function initial() {
   return {
-    version:5 as const, story:story(), village:neighbours(), school:[] as number[], events:calendar(), kennel:kennel(), garden:gardenState(), shop:shopState(), intro:false, rainbowCard:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
+    version:5 as const, story:story(), village:neighbours(), school:[] as number[], events:calendar(), kennel:kennel(), garden:gardenState(), shop:shopState(), intro:false, quality:'auto' as Quality, rainbowCard:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
     round:null as Round|null, lostAt:0, failures:0, land:homestead(), farm:plots.map(()=>0), coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
     inventory:{ hammer:rewards.stock, mix:rewards.stock, extra:rewards.stock },
     ranks:{ hammer:1, mix:1, extra:1 }, sound:true, music:true
@@ -53,6 +54,7 @@ export function restore(raw:string|null): Save {
       p.ranks[k] = Math.max(1,Math.min(price.length+1,count(data.ranks?.[k],1)))
     }
     p.intro=data.version<5 || data.intro===true
+    if(data.quality==='high'||data.quality==='low')p.quality=data.quality
     p.rainbowCard=data.rainbowCard===true
     p.reduced=data.reduced===true
     p.shake=data.shake!==false

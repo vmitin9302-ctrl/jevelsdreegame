@@ -10,6 +10,8 @@ export const feel={
   score:510,banner:760,win:660,loss:360,fade:68,breath:1440,orbit:2550,
   autoFrame:23,autoSample:14
 } as const
+export const qualityNames={auto:'авто',high:'высокое',low:'низкое'}
+export type Quality=keyof typeof qualityNames
 export const cheers={
   cross:'Звёздный крест!',sweep:'Сияющий залп!',blast:'Двойной взрыв!',
   stripes:'Радуга линий!',mines:'Цветной салют!',prism:'Двойная радуга!'

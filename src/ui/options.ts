@@ -1,3 +1,4 @@
+import { qualityNames } from '../config/feel'
 import {optedIn} from './statistics'
 import { words as t,guide,ru,privacy as text } from '../content/ru'
 import { button,icon } from './components'
@@ -16,7 +17,7 @@ export function options(p:Save,paused:boolean,offline:string,event=false) {
   return sheet(`<h2>${paused?t.pause:t.settings}</h2>
     ${paused?pad((event?button('retire','Сдаться','plum'):button('restart',t.restart,'plum'))+button('home',ru.home,'wood'))+`<small>${t.spent}</small>`:''}
     ${!paused?`<div id="pack">${offline}</div>`:''}
-    ${button('manual',guide.rules,'plum')}${toggles}<small>${t.lang}</small>
+    ${button('manual',guide.rules,'plum')}${toggles}${button('quality','Эффекты · '+qualityNames[p.quality],'wood')}<small>${t.lang}</small>
     ${button('support',text.help,'plum')}
     ${button('statistics',text.title+' · '+(optedIn()?t.on:t.off),'wood')}
     ${optedIn()?button('log',t.log,'wood'):''}
