@@ -1,9 +1,10 @@
 import { cheers,feel as f,type Quality } from '../config/feel'
-import { scoring,size } from '../config/tuning'
+import { size } from '../config/tuning'
 import { col,kind,row,Bomb,Rainbow } from '../core/board'
 import type { Step } from '../core/play'
 import { cue } from '../ui/audio'
 import { gem,icon } from '../ui/components'
+import { wavePoints } from './progress'
 import type { Wave } from './timing'
 
 export type Reaction={shake:boolean;vibration:boolean;quality:Quality}
@@ -22,7 +23,11 @@ export function sound(s:Step,w:Wave,haptic:boolean){
 
 export class Feedback {
   private box:HTMLElement
-  constructor(private board:HTMLElement,canSpeed:boolean,fast:()=>void){
+  private title:HTMLElement
+  private banner?:HTMLElement
+  private speedButton?:HTMLButtonElement
+  constructor(board:HTMLElement,canSpeed:boolean,fast:()=>void){
+    this.title=board.parentElement!.querySelector<HTMLElement>('header h2, :scope > h3')!
     this.box=document.createElement('div')
     this.box.className='feedback'
     this.box.setAttribute('aria-hidden','true')
@@ -34,15 +39,17 @@ export class Feedback {
       btn.textContent='2×'
       btn.setAttribute('aria-label','Ускорить вдвое')
       btn.onclick=fast
-      board.append(btn)
+      this.speedButton=btn
+      const parent=board.parentElement!
+      parent.querySelector('header,#exercise')!.append(btn)
     }
   }
   speed(){
-    this.board.querySelector('.speed')?.classList.add('armed')
-    for(const a of this.box.getAnimations({subtree:true}))a.playbackRate=f.fast
+    this.speedButton?.classList.add('armed')
+    for(const a of [...this.box.getAnimations({subtree:true}),...this.banner?.getAnimations()??[]])a.playbackRate=f.fast
   }
   wave(s:Step,w:Wave,rate:number){
-    const points=s.removed.length*scoring.perGem*Math.min(scoring.chainCap,s.chain)
+    const points=wavePoints(s)
     const pos=(n:number)=>Math.min(79,Math.max(21,(n+.5)*100/size))
     const title=s.combo?cheers[s.combo]:s.chain>=3?'Фантастика!':s.activated.length?'Невероятно!':'Отлично!'
     const extra=s.chain>1?' · ×'+s.chain:''
@@ -53,9 +60,10 @@ export class Feedback {
     label.animate([{opacity:0,transform:'translateY(2cqw)'},{opacity:1,offset:.12},
       {opacity:1,offset:.7},{opacity:0,transform:'translateY(-9cqw)'}],{duration:f.score/rate,fill:'forwards'})
     if(!w.slow)return
-    this.box.insertAdjacentHTML('beforeend',`<div class="praise">${icon(12,'glints')}<i class="portrait"></i><b>${title}</b><i class="portrait spark"></i></div>`)
-    this.box.querySelector('.praise')!.animate([{transform:'scale(.35)',opacity:0},{transform:'scale(1.05)',opacity:1,offset:.17},
-      {transform:'scale(1)',opacity:1,offset:.73},{transform:'translateY(-3cqw)',opacity:0}],{duration:f.banner/rate,fill:'forwards'})
+    this.title.insertAdjacentHTML('beforeend',`<span aria-hidden="true" class="praise">${icon(12,'glints')}<i class="portrait"></i><b>${title}</b><i class="portrait spark"></i></span>`)
+    const banner=this.banner=this.title.querySelector<HTMLElement>('.praise')!
+    banner.animate([{transform:'scale(.35)',opacity:0},{transform:'scale(1.05)',opacity:1,offset:.17},
+      {transform:'scale(1)',opacity:1,offset:.73},{transform:'translateY(-3cqw)',opacity:0}],{duration:f.banner/rate,fill:'forwards'}).onfinish=()=>banner.remove()
   }
   award(){
     for(let i=0;i<6;i++){
@@ -68,6 +76,7 @@ export class Feedback {
   }
   remove(){
     this.box.remove()
-    this.board.querySelector('.speed')?.remove()
+    this.banner?.remove()
+    this.speedButton?.remove()
   }
 }

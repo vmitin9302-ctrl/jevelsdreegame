@@ -2,12 +2,19 @@
 .feedback>.icon { position:absolute; left:44%; top:54%; width:12%; height:12% }
 .points,.praise { position:absolute; color:#fff9cc; font:800 5.6cqw/1.05 Alegreya,serif; text-shadow:0 2px 1px #512101,0 0 5px #391c02; white-space:nowrap }
 .points { translate:-50% -50%; filter:drop-shadow(0 1px 3px #35230c) }
-.praise { top:-16.7cqw; left:7%; width:86%; height:17cqw; display:flex; justify-content:center; align-items:center }
-.praise .glints { position:absolute; width:100%; height:240% }
-.praise b { z-index:1; rotate:3deg; font-size:5.3cqw }
+.match header,.match header h2,.training>h3,#exercise { position:relative }
+.match :is(h2,h3):has(>.praise) { color:transparent; text-shadow:none }
+.praise { top:50%; left:50%; translate:-50% -50%; width:61cqw; height:12cqw; pointer-events:none; display:flex; justify-content:center; align-items:center }
+.praise .glints { position:absolute; width:100%; height:228% }
+.praise b { z-index:1; rotate:3deg; font-size:4.35cqw }
 .portrait { position:absolute; width:20%; aspect-ratio:1; left:-4%; background-position:100% 0!important }
 .portrait.spark { left:auto; right:-3%; background-position:100% 100%!important }
-.speed.btn { width:18cqw; position:absolute; bottom:-7.2cqw; right:3cqw; pointer-events:auto; z-index:7; font-size:5cqw; min-height:11cqw }
+.speed.btn { width:14cqw; position:absolute; right:1cqw; top:50%; translate:0 -50%; pointer-events:auto; z-index:7; font-size:4.7cqw; height:12cqw }
+.match header:has(.speed) [data-do=pause],#exercise:has(.speed)>:not(.speed) { visibility:hidden }
+#exercise .speed.btn { left:50%; translate:-50% -50%; width:23cqw }
+#exercise { min-height:max(12cqw,44px) }
+.match:not(.training) .tip { height:19cqw; flex:none }
+@media (min-aspect-ratio:1/2) { .match:not(.training) .tip { height:max(15.5cqw,44px) } }
 .busy .training { pointer-events:none }
 .busy .board { touch-action:none }
 

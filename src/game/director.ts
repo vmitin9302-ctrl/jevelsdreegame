@@ -1,5 +1,5 @@
 import { feel as f } from '../config/feel'
-import { color,type Pair } from '../core/board'
+import { Apple,color,type Pair } from '../core/board'
 import type { Result,Step } from '../core/play'
 import { Playback,QualityMonitor } from './clock'
 import { Feedback,sound,type Ending,type Reaction } from './feedback'
@@ -66,7 +66,7 @@ export class Director {
       original?.[n].destroy()
     }
   }
-  private async wave(clock:Playback,result:Result,s:Step,w:Wave,prefs:Reaction){
+  private async wave(clock:Playback,result:Result,s:Step,w:Wave,prefs:Reaction,onClear?:(step:Step)=>void){
     const view=this.scene,cam=view.cameras.main
     this.fx.limit=this.monitor.resolve(prefs.quality)==='low'?f.low:f.peak
     view.draw({...result.board,tiles:s.tiles,ice:s.ice,field:s.field})
@@ -79,6 +79,7 @@ export class Director {
       puppet(view,'blocks',11,14,x(hazard.at),y(hazard.at),cell,'banish',false)
     specials(this.fx,s,w)
     this.fx.burst(s,w)
+    const onImpact=!s.field&&!s.removed.some(i=>s.ice[i]||s.tiles[i]===Apple)
     let hit=false,dropped=false
     await clock.play((w.length-w.lead)/w.rate,elapsed=>{
       const t=phase(elapsed*w.rate,w.slow),since=t-f.anticipate
@@ -86,6 +87,7 @@ export class Director {
         hit=true
         sound(s,w,prefs.vibration)
         this.ui!.wave(s,w,clock.speed)
+        if(onImpact)onClear?.(s)
       }
       const pulse=since<0?0:1-unit(since/f.pop)
       if(w.strength){
@@ -110,6 +112,7 @@ export class Director {
       }
       if(!dropped){
         dropped=true
+        if(!onImpact)onClear?.(s)
         const next=result.steps[s.chain]
         view.draw({...result.board,tiles:s.after,ice:next?.ice??result.board.ice,field:next?.field??result.board.field})
       }
@@ -122,7 +125,7 @@ export class Director {
     })
     cam.setZoom(1).setScroll(0,0)
   }
-  async run(board:HTMLElement,pair:Pair|null,result:Result|null,ending:Ending,prefs:Reaction){
+  async run(board:HTMLElement,pair:Pair|null,result:Result|null,ending:Ending,prefs:Reaction,onClear?:(step:Step)=>void){
     const clock=this.clock=new Playback(this.monitor),view=this.scene
     const steps=result?.steps??[],reduced=view.reduced
     this.fx.highWater=0
@@ -144,7 +147,7 @@ export class Director {
       if(!clock.skipped&&pair&&pair[0]!==pair[1])await this.swap(clock,pair,!!result)
       if(!result)return
       const waves=timings(steps,pair)
-      for(let i=0;i<steps.length&&!clock.skipped;i++)await this.wave(clock,result,steps[i],waves[i],prefs)
+      for(let i=0;i<steps.length&&!clock.skipped;i++)await this.wave(clock,result,steps[i],waves[i],prefs,onClear)
       if(!clock.skipped&&result.changed.length)cue('trap')
       if(!clock.skipped&&ending!=='active'){
         const won=ending==='won',ms=won?f.win:f.loss

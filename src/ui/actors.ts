@@ -39,7 +39,7 @@ function burst(root:HTMLElement,type:string) {
 }
 
 export function animateActors(root:HTMLElement,motion:Motion) {
-  const anchor=root.querySelector<HTMLElement>('.screen')!
+  const anchor=root.querySelector<HTMLElement>('.screen')??root
   anchor.dataset.motion=motion
   const bones=[...root.querySelectorAll<HTMLElement>('[data-actor]')].flatMap(assemble)
   const animals=[...root.querySelectorAll<HTMLElement>('[data-gesture]')].map(node=>({
@@ -60,6 +60,7 @@ export function animateActors(root:HTMLElement,motion:Motion) {
       node.style.transform=`translate(${x}%,${y}%) rotate(${angle}deg)`
     }
     for (const pet of animals) {
+      if(!pet.face.isConnected)continue
       const t=elapsed*pet.speed
       const c=t<pet.clip.duration||pet.clip===petClips.sleep?pet.clip:petClips.idle
       for(const key of ['face','torso'] as const) {

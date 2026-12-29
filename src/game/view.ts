@@ -1,7 +1,7 @@
 import Phaser from 'phaser'
 import { decorateBoard } from './decals'
 import { Apple, Bomb, Column, Rainbow, Row, color, kind, row, type Board, type Pair } from '../core/board'
-import type { Result } from '../core/play'
+import type { Result,Step } from '../core/play'
 import { cells } from '../config/tuning'
 import { feel } from '../config/feel'
 import { cell,width,x,y } from './particles'
@@ -135,8 +135,8 @@ export class Field extends Phaser.Scene {
     this.cameras.main.resetFX()
   }
   fast(){this.director.fast()}
-  animate(pair:Pair|null,result:Result|null,ending:Ending='active',prefs:Reaction={shake:true,vibration:false,quality:'auto'}){
-    return this.director.run(surface.closest<HTMLElement>('.board')!,pair,result,ending,prefs)
+  animate(pair:Pair|null,result:Result|null,ending:Ending='active',prefs:Reaction={shake:true,vibration:false,quality:'auto'},onClear?:(step:Step)=>void){
+    return this.director.run(surface.closest<HTMLElement>('.board')!,pair,result,ending,prefs,onClear)
   }
 }
 

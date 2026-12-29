@@ -28,7 +28,7 @@ export function garden(p:Save,now:number) {
 }
 export function sow(i:number,now:number) {
   const s=season(now)
-  return go('season-'+i,product(s.crop)+s.name+' · '+s.label+' +1',false,'green')+grid(seeds.map((sec,j)=>go('plant-'+i+'-'+j,product(j)+t.product[j]+' · '+time(sec*rules.ms))).join(''))
+  return go('season-'+i,product(s.crop)+s.name+' · '+s.label+' +1',false,'green')+grid(seeds.map((sec,j)=>go('plant-'+i+'-'+j,product(j)+`<span>${t.product[j]}<br>${time(sec*rules.ms)}</span>`)).join(''))
 }
 export function storage(p:Save) {
   return used(p)+`<small>${t.sell} · ${gem(10)}${rules.sale} / ${rules.premiumSale}</small>`+

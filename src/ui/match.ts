@@ -1,3 +1,4 @@
+import { waveGain } from '../game/progress'
 import { feel } from '../config/feel'
 import { kind,Rainbow } from '../core/board'
 import { fixed } from '../core/terrain'
@@ -99,6 +100,8 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     busy=true
     selected=-1
     armed=false
+    const counter=get('.hud strong')
+    let shown=r.progress
     const outcome=k?useTool(r,p,k,at):exchange(r,pair!)
     const combo=outcome&&outcome!==true&&outcome.steps[0]?.combo
     cue(!outcome?'bad':k?'tool':'swap')
@@ -111,6 +114,7 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       const route=level.solution[r.turn]
       if(k!=='extra') r.turn=pair&&route&&pair[0]===route[0]&&pair[1]===route[1]?r.turn+1:-1
       refresh(p,Date.now())
+      if(k)bar.innerHTML=toolbar(r,p,false)
       if(k)journalEntry(`booster.${k}`,level.number)
       if(combo&&!r.event)countTask(p,'combo')
       if(!r.event&&result==='won'){
@@ -123,9 +127,16 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       }
       save()
     }
-    paint()
+    // The saved state is authoritative. Reveal only the current wave while input is locked.
+    host.dataset.busy='true'
+    root.classList.add('busy')
+    get('.hud > :last-child strong').textContent=String(r.turns)
     if(outcome===true)view.draw(r.board,k==='mix')
-    else await view.animate(pair,outcome,result,p)
+    else await view.animate(pair,outcome,result,p,step=>{
+      if(!outcome)return
+      shown+=waveGain(level,outcome,step)
+      counter.textContent=`${Math.min(level.amount,shown)} / ${level.amount}`
+    })
     if(!outcome){view.draw(r.board);return resume(k?t.badTool:t.invalid)}
     if(result!=='active'){
       root.classList.remove('busy')

@@ -38,18 +38,23 @@
 .folio { width:95cqw; max-height:78cqh; overflow:auto; overscroll-behavior:contain; scrollbar-width:none;
   border:solid 6cqw transparent; border-image:url('/assets/art/panel.webp') 17% fill / 10cqw 10cqw stretch;
   padding:5cqw 3cqw; display:flex; flex-direction:column; align-items:center; gap:2.1cqw; font-size:4cqw }
-.folio>* { flex:none }
-.folio:has(>.animal) { gap:1.5cqw; padding-block:3cqw }
-.folio:has(>.animal)>.animal { width:min(38cqw,17cqh) }
-.folio:has(>.animal)>small { font-size:3.3cqw }
-.folio:has(>.animal)>h2 { font-size:6.6cqw }
+.folio>*,.pet-state>* { flex:none }
+.pet-state { display:contents }
+.folio:has(.pet-state) { gap:1.5cqw; padding-block:3cqw }
+.folio .pet-state>.animal { width:min(38cqw,17cqh) }
+.folio .pet-state>small { font-size:3.3cqw }
+.folio .pet-state>.btn { white-space:normal; padding-inline:5cqw }
+.folio:has(.pet-state)>h2 { font-size:6.6cqw }
 .folio .btn,.farm footer .btn,.pair .btn { min-height:max(44px,11.7cqw); font-size:4.75cqw; max-width:100% }
 .farm .dock .btn { width:100%; font-size:3.7cqw }
 .folio>.building,.folio>.look,.folio>.animal { width:min(43cqw,21cqh) }
 .folio article { padding-block:1cqw }
-.pair>.btn,.tilelist .btn { flex:1; width:100%; min-width:0; gap:1cqw; font-size:4.15cqw }
+.pair>.btn,.tilelist .btn { flex:1; width:100%; min-width:0; gap:.8cqw; font-size:4.1cqw; white-space:normal; padding:1.7cqw 3cqw; overflow-wrap:anywhere }
 .tilelist { grid-template-columns:repeat(2,minmax(0,1fr)) }
-.tilelist .btn { min-height:16cqw; font-size:3.75cqw; white-space:normal; padding:2cqw }
+.tilelist .btn { min-height:16cqw; font-size:3.7cqw; white-space:normal; padding:2cqw 3cqw }
+.folio .pair>.btn,.folio .tilelist>.btn { font:900 3.6cqw/1.13 'Nunito Variable',sans-serif }
+#app .folio .tilelist>.btn { min-height:max(50px,15cqw) }
+.folio .tilelist .sprite { width:6cqw; height:6cqw }
 .tilelist .timer { min-width:0; background:none }
 .tilelist .timer .sprite { display:none }
 .tilelist .sprite,.album .sprite { width:8.3cqw; height:8.3cqw }

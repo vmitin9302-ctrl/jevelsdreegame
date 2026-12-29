@@ -1,3 +1,4 @@
+import { animateActors } from './actors'
 import { constructionScene } from './village'
 import { nursery as careConfig } from '../config/nursery'
 import { register,tend } from '../core/nursery'
@@ -50,6 +51,21 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     next=Math.min(...[...s.beds,...s.pets].map(b=>b&&b.end>now?b.end:Infinity))
     if(message) { save();cue('reward') }
     if(!hasFarm(p)&&!(i===0&&name==='plot'&&p.level>rules.lessonWin)) current='locked'
+    const petPanel=root.querySelector<HTMLElement>('.sheet .pet-state')
+    if(name==='pet'&&current===key&&previous.name===name&&previous.i===i&&petPanel){
+      const active=(document.activeElement as HTMLElement)?.dataset.do
+      const update=petPanel.cloneNode(false) as HTMLElement
+      update.innerHTML=panes.friend(p,i,now,motion)
+      petPanel.replaceWith(update)
+      animateActors(update,'idle')
+      if(active)update.querySelector<HTMLElement>('[data-do="'+active+'"]')?.focus({preventScroll:true})
+      root.querySelector('.folio')!.scrollTop=scroll
+      const toast=notice||message
+      root.querySelector('.pet-notice')?.remove()
+      if(toast)update.insertAdjacentHTML('afterend',`<div class="toast pet-notice" role="status">${toast}</div>`)
+      tick()
+      return
+    }
     const views:Record<string,()=>[string,string]>={
       decorate:()=>['Украшения',landscaper(p,now,i)],
       family:()=>['Питомник',nursery(p,i,now)],
@@ -58,7 +74,7 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       beds:()=>[t.garden,panes.garden(p,now)],sow:()=>[t.plant,panes.sow(i,now)],
       recipes:()=>[t.craft,panes.kitchen(p)],storage:()=>[t.barn,panes.storage(p)],
       orders:()=>[t.orders,panes.ordersPanel(p)],animals:()=>[t.pets,panes.stable(p,now)],
-      pet:()=>[t.pet[i],panes.friend(p,i,now,motion)],closet:()=>[t.hat,panes.closet(p,i)],
+      pet:()=>[t.pet[i],'<div class="pet-state">'+panes.friend(p,i,now,motion)+'</div>'],closet:()=>[t.hat,panes.closet(p,i)],
       breed:()=>[t.choice,panes.family(p,i)],book:()=>[t.album,panes.book(p)],
       fair:()=>[t.feast,panes.exhibit(p,now)],visit:()=>[t.event,panes.visitor(p)],
       locked:()=>{
@@ -87,6 +103,7 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     const now=Date.now()
     let expired=now>=next||p.land.work.some(w=>w.end<=now)
     root.querySelectorAll<HTMLElement>('.timer').forEach(el=>{
+      if(el.closest('[inert]'))return
       const end=Number(el.dataset.end),start=Number(el.dataset.since),ms=end-now
       el.style.setProperty('--angle',360*Math.min(1,1-ms/(end-start))+'deg')
       el.querySelector('b')!.textContent=time(ms)
