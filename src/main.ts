@@ -1,7 +1,124 @@
-import Phaser from 'phaser'
-import { title } from './content/story'
-import { width } from './game/view'
+import { price, tools, toolsConfig, type Tool } from './config/economy'
+import { goalNames, title, toolDescription, toolNames } from './content/story'
+import { tips } from './content/tips'
+import { generate, type Level } from './core/levels'
+import { initial, restore, upgrade } from './core/save'
+import { power } from './core/round'
+import { button, friends, gem, icon, panel, roundButton, wallet } from './ui/components'
+import { match, targetImage, type Prize } from './ui/match'
 import './ui/style.css'
 
-document.title = title
-if (import.meta.env.DEV) console.info(title, Phaser.VERSION, width)
+document.title=title
+const root=document.querySelector<HTMLElement>('#app')!
+const key='jevels.dree'
+let p=initial()
+let level:Level
+let dispose:(()=>void)|undefined
+let storageError=false
+try { p=restore(localStorage.getItem(key)) } catch { storageError=true }
+
+function save() {
+  try { localStorage.setItem(key,JSON.stringify(p)) } catch { storageError=true }
+}
+
+function screen(body:string, type='') {
+  dispose?.()
+  dispose=undefined
+  root.className=''
+  root.innerHTML=`<div class="screen ${type}">${body}</div>`
+  if (storageError) root.insertAdjacentHTML('beforeend','<small class="warning">Сохранение недоступно</small>')
+}
+
+function home() {
+  screen(`<header>${wallet(p)}${roundButton('settings',0,'Настройки')}</header>
+  <h1 class="logo" aria-label="Jevels Dree"></h1>
+  ${friends()}
+  <nav>${button('prepare',`Играть · ${p.level}`)}
+  <div class="shortcuts">${button('shop',icon(2)+'Мастерская','wood')}
+  ${button('levels',icon(6)+'Поляны','wood')}</div></nav>`,'home')
+}
+
+function prepare(n=p.level) {
+  level=generate(n)
+  screen(`${friends()}${panel(`<h2>Поляна ${n}</h2><div class="goal">${gem(targetImage(level))} × ${level.amount}</div>
+    <h3>${goalNames[level.goal]}</h3><p>Ходов в запасе · ${level.turns}</p>
+    <p>${tips[n-1] ?? 'Каждая новая поляна возвращает долине немного волшебства.'}</p>
+    ${button('start','Начать')}${button('home','В меню','wood')}`)}`,'dialog')
+}
+
+function finish(prize:Prize) {
+  dispose=undefined
+  screen(`${friends()}${panel(prize ? `<h2>Победа!</h2>
+    <div class="rating">${[1,2,3].map(n=>`<span class="${n>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
+    <h3>Поляна ${level.number} пройдена</h3><div class="goal">${gem(10)} +${prize.coins}</div>
+    ${prize.gift?`<p>Подарок · ${toolNames[prize.gift]}</p>`:''}
+    ${button('prepare','Дальше')}` : `<h2>Ходы закончились</h2>
+    <p>Искра верит в тебя. Попробуй начать с другого ряда.</p>${button('retry','Ещё раз')}`)}
+    <button class="return" data-do="home">В меню</button>`,'dialog')
+}
+
+function shop() {
+  screen(`<header>${roundButton('home',3,'Назад')}${wallet(p)}</header>
+    ${panel(`<h2>Мастерская</h2>${tools.map(k=>{
+      const cost=price[p.ranks[k]-1]
+      const next=toolsConfig[k].power[p.ranks[k]]
+      return `<article><h3>${gem(toolsConfig[k].image)} ${toolNames[k]} × ${p.inventory[k]}</h3>
+        <small>Ур. ${p.ranks[k]} · ${toolDescription(k,power(p,k))}${next?` → ${next}`:''}</small>
+        ${button('up-'+k,cost?'Улучшить '+gem(10)+cost:'Максимум','green',!cost || p.coins<cost)}</article>`
+    }).join('')}<small>Новый инструмент за каждые две поляны.</small>`)}`,'shop')
+}
+
+function settings(paused:boolean) {
+  const debug=import.meta.env.DEV && !paused ? '<label>Поляна <input id="debug" type="number" min="1" value="1"></label>'+button('jump','Перейти','plum'):''
+  const body=panel(`<h2>${paused?'Пауза':'Настройки'}</h2>
+    ${button('sound',icon(10)+'Звуки · '+(p.sound?'вкл':'выкл'),'wood')}
+    ${button('music',icon(9)+'Музыка · '+(p.music?'вкл':'выкл'),'wood')}
+    ${debug}${button('resume',paused?'Продолжить':'Готово')}
+    ${paused?button('home','Выйти в меню','plum'):''}`)
+  root.querySelector('.overlay')?.remove()
+  root.insertAdjacentHTML('beforeend',`<div class="overlay">${body}</div>`)
+}
+
+function levels(last=p.level) {
+  const start=Math.max(1,last-8)
+  const list=Array.from({length:last-start+1},(_,i)=>button('level-'+(start+i),String(start+i),'wood')).join('')
+  screen(panel(`<h2>Поляны</h2><div class="levels">${list}</div>
+    <div class="shortcuts">${button('page-'+(start-1),'Раньше','plum',start===1)}
+    ${button('page-'+Math.min(last+9,p.level),'Дальше','plum',last===p.level)}</div>${button('home','В меню')}`))
+}
+
+root.onclick=async event=>{
+  const action=(event.target as Element).closest('button')?.dataset.do
+  if (!action || root.classList.contains('busy')) return
+  const [name,value]=action.split('-')
+  switch (name) {
+    case 'home': home(); break
+    case 'prepare': prepare(); break
+    case 'retry': prepare(level.number); break
+    case 'levels': levels(); break
+    case 'page': levels(+value); break
+    case 'level': prepare(+value); break
+    case 'shop': shop(); break
+    case 'up':
+      if (upgrade(p,value as Tool)) save()
+      shop()
+      break
+    case 'start': dispose=await match(root,p,level,save,finish); break
+    case 'settings': settings(false); break
+    case 'leave':
+    case 'pause': settings(true); break
+    case 'resume': root.querySelector('.overlay')?.remove(); break
+    case 'sound':
+    case 'music':
+      p[name]=!p[name]
+      save()
+      settings(!!dispose)
+      break
+    case 'jump':
+      if (import.meta.env.DEV) {
+        const n=root.querySelector<HTMLInputElement>('#debug')!.valueAsNumber
+        if (n>0 && Number.isSafeInteger(n)) prepare(n)
+      }
+  }
+}
+home()

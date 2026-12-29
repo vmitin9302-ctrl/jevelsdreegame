@@ -3,8 +3,8 @@
     "id": "valley",
     "file": "public/assets/art/valley.webp",
     "size": [
-      900,
-      1800
+      887,
+      1774
     ],
     "transparent": false,
     "purpose": "Главная, загрузка и фон уровней",
@@ -15,8 +15,8 @@
     "id": "meadow",
     "file": "public/assets/art/meadow.webp",
     "size": [
-      900,
-      1800
+      887,
+      1774
     ],
     "transparent": false,
     "purpose": "Карта фермы",
@@ -27,8 +27,8 @@
     "id": "gems",
     "file": "public/assets/art/gems.webp",
     "size": [
-      1200,
-      1200
+      896,
+      896
     ],
     "transparent": true,
     "purpose": "Самоцветы, спецфигуры и предметы",
@@ -39,8 +39,8 @@
     "id": "buttons",
     "file": "public/assets/art/buttons.webp",
     "size": [
-      1024,
-      1536
+      768,
+      1056
     ],
     "transparent": true,
     "purpose": "Кнопки и ресурсы интерфейса",
@@ -51,8 +51,8 @@
     "id": "panel",
     "file": "public/assets/art/panel.webp",
     "size": [
-      1080,
-      1200
+      960,
+      949
     ],
     "transparent": true,
     "purpose": "Окна, панели и рамка",
@@ -63,8 +63,8 @@
     "id": "board",
     "file": "public/assets/art/board.webp",
     "size": [
-      1024,
-      1024
+      960,
+      960
     ],
     "transparent": true,
     "purpose": "Подложка игрового поля",
@@ -75,8 +75,8 @@
     "id": "icons",
     "file": "public/assets/art/icons.webp",
     "size": [
-      1024,
-      1024
+      896,
+      896
     ],
     "transparent": true,
     "purpose": "Навигация и эффекты",
@@ -87,8 +87,8 @@
     "id": "friends",
     "file": "public/assets/art/friends.webp",
     "size": [
-      1536,
-      1024
+      1380,
+      920
     ],
     "transparent": true,
     "purpose": "Персонажи для костной анимации",
@@ -99,8 +99,8 @@
     "id": "logo",
     "file": "public/assets/art/logo.webp",
     "size": [
-      1536,
-      1024
+      960,
+      640
     ],
     "transparent": true,
     "purpose": "Титульный логотип и иконка",
@@ -111,8 +111,8 @@
     "id": "farm0",
     "file": "public/assets/art/farm0.webp",
     "size": [
-      1536,
-      1152
+      1200,
+      900
     ],
     "transparent": true,
     "purpose": "Стадии объектов 1–4",
@@ -123,8 +123,8 @@
     "id": "farm1",
     "file": "public/assets/art/farm1.webp",
     "size": [
-      1536,
-      1152
+      1200,
+      900
     ],
     "transparent": true,
     "purpose": "Стадии объектов 5–8",
@@ -135,8 +135,8 @@
     "id": "farm2",
     "file": "public/assets/art/farm2.webp",
     "size": [
-      1536,
-      1152
+      1200,
+      900
     ],
     "transparent": true,
     "purpose": "Стадии объектов 9–12",

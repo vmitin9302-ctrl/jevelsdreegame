@@ -9,7 +9,8 @@
     "test": "vitest run",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "validate": "vitest run --mode validation tests/levels.test.ts"
+    "validate": "vitest run --mode validation tests/levels.test.ts",
+    "smoke": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "6.0.1",

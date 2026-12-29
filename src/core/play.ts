@@ -88,7 +88,7 @@ export function play(input: Board, pair: Pair) {
   return resolve(board,hits,pair)
 }
 
-export function hammer(input: Board, at: number, radius: number) {
+export function hammer(input: Board, at: number, radius: number, targets = area(at,radius)) {
   if (!inside(at) || input.tiles[at] === Apple) return null
-  return resolve(copyBoard(input), { clear:new Set(area(at,radius)), spawn:new Map() })
+  return resolve(copyBoard(input), { clear:new Set(targets), spawn:new Map() })
 }
