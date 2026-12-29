@@ -1,9 +1,25 @@
 import { chromium,test,expect,type Page } from '@playwright/test'
+import { initial } from '../src/core/save'
 import { generate } from '../src/core/levels'
 import { begin, exchange, status } from '../src/core/round'
 import { moves, type Pair } from '../src/core/board'
 import { play } from '../src/core/play'
 
+async function fixture(page:Page,n:number,developed=false) {
+  const p=initial()
+  p.level=n
+  p.coins=3000
+  for(let i=1;i<n;i++)p.stars[i]=3
+  if(developed){
+    p.farm.fill(2)
+    p.land.supply.fill(2)
+    p.land.pets[0].love=20
+    p.land.delivered=6
+  }
+  await page.addInitScript(save=>{
+    if(!localStorage.getItem('jevels.dree'))localStorage.setItem('jevels.dree',JSON.stringify(save))
+  },p)
+}
 const click=(page:Page,id:string)=>page.locator(`[data-do="${id}"]`).click()
 const field='#field[data-busy="false"]'
 async function start(page:Page) {
@@ -88,21 +104,27 @@ test('поражение без награды, повтор, расход ин�
 })
 
 test('карта, покупка, закрытая зона и дополнительный ход при 430 × 932', async({page},info)=>{
+  await fixture(page,6)
   await page.setViewportSize({width:430,height:932})
   await page.goto('./')
   await click(page,'farm')
-  await expect(page.locator('.plot')).toHaveCount(12)
+  await expect(page.locator('.property')).toHaveCount(4)
   await page.waitForTimeout(650)
   await page.screenshot({path:info.outputPath('farm.png')})
-  await click(page,'plot-11')
-  await expect(page.getByText(/Нужно ещё звёзд/)).toBeVisible()
-  await click(page,'resume')
-  await click(page,'plot-1')
+  await click(page,'yard-regions')
+  await expect(page.locator('.folio [data-do="yard-zone-6"]')).toBeDisabled()
+  await click(page,'yard-map')
+  await click(page,'yard-plot-1')
   await page.waitForTimeout(400)
   await page.screenshot({path:info.outputPath('well.png')})
-  await click(page,'build-1')
+  await click(page,'yard-build-1')
   await page.reload()
-  await click(page,'prepare')
+  await click(page,'farm')
+  await click(page,'yard-plot-1')
+  await click(page,'yard-rush-1')
+  await page.reload()
+  await click(page,'levels')
+  await click(page,'level-1')
   await expect(page.getByText(/Ходы \+1/)).toBeVisible()
   await expect(page.getByText('Ходов в запасе · 21')).toBeVisible()
   await click(page,'start')
@@ -160,13 +182,10 @@ test('PWA запускает первую партию, ферму и звук �
   const lesson=generate(1)
   for (const pair of lesson.solution) await move(page,pair)
   await expect(page.getByText('Победа!')).toBeVisible()
-  await click(page,'farm')
-  await click(page,'plot-0')
-  await click(page,'build-0')
   await page.reload()
   await expect(page.locator('[data-do="prepare"]')).toContainText('2')
   await click(page,'farm')
-  await expect(page.locator('.built')).toHaveCount(1)
+  await expect(page.getByText(/после пятой поляны/)).toBeVisible()
   expect(errors).toEqual([])
 })
 
@@ -188,4 +207,35 @@ test('PWA проходит проверку установки в чистом �
     await page.waitForTimeout(800)
     await page.screenshot({path:info.outputPath('desktop.png')})
   } finally { await context.close() }
+})
+
+test('долина, дизайн, питомец, семена и заказ',async({page},info)=>{
+  await fixture(page,31,true)
+  await page.goto('./')
+  await click(page,'farm')
+  await page.waitForTimeout(2400)
+  await page.screenshot({path:info.outputPath('valley.png')})
+  await click(page,'yard-plot-0')
+  await click(page,'yard-design-0-0')
+  await click(page,'yard-design-0-2')
+  await click(page,'yard-apply-0-2')
+  await click(page,'yard-pet-0')
+  await click(page,'yard-feed-0')
+  await click(page,'yard-clean-0')
+  await click(page,'yard-closet-0')
+  await click(page,'yard-wear-0-0')
+  await page.locator('.folio [data-do="yard-pet-0"]').click()
+  await page.waitForTimeout(700)
+  await page.screenshot({path:info.outputPath('hen.png')})
+  await click(page,'yard-map')
+  await click(page,'yard-beds')
+  await click(page,'yard-sow-0')
+  await click(page,'yard-plant-0-0')
+  await click(page,'yard-map')
+  await click(page,'yard-orders')
+  await click(page,'yard-give-1')
+  await page.reload()
+  const p=await page.evaluate(()=>JSON.parse(localStorage.getItem('jevels.dree')!))
+  expect([p.land.styles[0],p.land.pets[0].outfit[0],p.land.delivered,p.land.turn]).toEqual([2,0,7,1])
+  expect(p.land.beds[0].end).toBeGreaterThan(0)
 })

@@ -21,3 +21,7 @@
 
 - [Phaser](https://github.com/phaserjs/phaser/tree/v3.90.0) — [MIT](../public/Phaser-LICENSE.txt).
 - Alegreya 800 и Nunito Variable включены через Fontsource. Обе гарнитуры распространяются по SIL Open Font License 1.1. Копии лицензий [Alegreya](art/Alegreya-OFL.txt) и [Nunito](art/Nunito-OFL.txt).
+
+## Расширение долины
+
+Тема фермы [pasture.mp3](../public/assets/audio/pasture.mp3), тема партии [gems.mp3](../public/assets/audio/gems.mp3) и банк [animals.mp3](../public/assets/audio/animals.mp3) созданы для этой игры с помощью OpenAI Sound. Оригинальные материалы проекта распространяются по MIT в пределах прав авторов. Две инструментальные темы длятся по 40 секунд. Для реакций питомцев используются короткие фрагменты банка с разной высотой. Игровая версия этих записей — MP3 112 кбит/с.

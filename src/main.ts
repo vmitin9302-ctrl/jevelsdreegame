@@ -10,9 +10,9 @@ import './ui/style.css'
 
 import { animateActors } from './ui/actors'
 import { cue, prepareAudio, setAudio } from './ui/audio'
-import { bonuses, construct } from './core/farm'
-import { plots } from './config/farm'
-import { farm, detail, bonusLine } from './ui/farm'
+import { bonuses } from './core/farm'
+import { yard, progress } from './ui/yard'
+import { bonusLine } from './ui/farm'
 
 document.title=title
 const root=document.querySelector<HTMLElement>('#app')!
@@ -45,19 +45,23 @@ function screen(body:string, type='', motion:Parameters<typeof animateActors>[1]
   root.className=''
   root.innerHTML=`<div class="screen ${type}">${body}</div>`
   animateActors(root,motion)
+  setAudio(p,type==='farm'?'farm':'menu')
   if (storageError) root.insertAdjacentHTML('beforeend','<small class="warning">Сохранение недоступно</small>')
 }
 
 function home() {
+  const report=progress(p,Date.now())
+  if(report) save()
   screen(`<header>${wallet(p)}<div>${roundButton('levels',6,'Поляны')}${roundButton('settings',0,'Настройки')}</div></header>
   <h1 class="logo" aria-label="Jevels Dree"></h1>
-  ${friends()}
+  ${friends()}${report?`<div class="toast">${report}</div>`:''}
   <nav>${button('prepare',`Играть · ${p.level}`)}
   <div class="shortcuts">${button('shop',icon(2)+'Мастерская','wood')}
   ${button('farm',icon(1)+'Ферма','wood')}</div></nav>`,'home','hello')
 }
 
 function prepare(n=p.level) {
+  if(progress(p,Date.now())) save()
   level=generate(n)
   const bonus=bonuses(p,n)
   screen(`${friends()}${panel(`<h2>Поляна ${n}</h2><div class="goal">${gem(targetImage(level))} × ${level.amount}</div>
@@ -74,7 +78,8 @@ function finish(prize:Prize) {
     <div class="rating">${[1,2,3].map(n=>`<span class="${n>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
     <h3>Поляна ${level.number} пройдена</h3><div class="goal">${gem(10)} +${prize.coins}</div>
     ${prize.gift?`<p>Подарок · ${toolNames[prize.gift]}</p>`:''}
-    ${button('prepare','Дальше')}` : `<h2>Ходы закончились</h2>
+    ${button('prepare','Дальше')}
+    ${p.level>3 && p.land.free && !p.land.work.length ? button('yard-plot-0','Бесплатный дом','plum'):''}` : `<h2>Ходы закончились</h2>
     <p>Искра верит в тебя. Попробуй начать с другого ряда.</p>${button('retry','Ещё раз')}`)}
     <div class="return shortcuts">${button('farm',icon(1)+'Ферма','wood')}${button('home','В меню','wood')}</div>`,'dialog',prize?'joy':'sad')
 }
@@ -110,6 +115,7 @@ function levels(last=p.level) {
     ${button('page-'+Math.min(last+9,p.level),'Дальше','plum',last===p.level)}</div>${button('home','В меню')}`))
 }
 
+const openYard=yard(root,p,save,screen)
 root.addEventListener('pointerdown',()=>prepareAudio(p),{once:true})
 root.addEventListener('keydown',()=>prepareAudio(p),{once:true})
 document.addEventListener('visibilitychange',()=>setAudio(p))
@@ -126,23 +132,13 @@ root.onclick=async event=>{
     case 'page': levels(+value); break
     case 'level': prepare(+value); break
     case 'shop': shop(); break
-    case 'farm': screen(farm(p),'farm'); break
-    case 'plot': root.insertAdjacentHTML('beforeend',detail(p,+value)); break
-    case 'build': {
-      const gift=construct(p,+value)
-      if (!gift) break
-      save()
-      const message=gift.tool ? `Подарок! +${gift.coins} монет и ${toolNames[gift.tool]}` :
-        `${plots[+value].name} · Уровень ${p.farm[+value]}!`
-      cue('build')
-      screen(farm(p,message),'farm',gift.tool?'harvest':'build')
-      break
-    }
+    case 'farm': openYard('map'); break
+    case 'yard': openYard(action.slice(5)); break
     case 'up':
       if (upgrade(p,value as Tool)) save()
       shop()
       break
-    case 'start': dispose=await match(root,p,level,save,finish); break
+    case 'start': setAudio(p,'level'); dispose=await match(root,p,level,save,finish); break
     case 'settings': settings(false); break
     case 'leave':
     case 'pause': settings(true); break

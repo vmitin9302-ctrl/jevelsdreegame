@@ -46,7 +46,6 @@ header h2 { color:#fff7d2; text-shadow:0 2px 1px #46281a,0 0 5px #553015; font-s
 .fox { position:absolute; width:31cqw; bottom:7%; right:0 }
 .pollen { position:absolute; left:48%; top:36%; pointer-events:none; z-index:4 }
 .toast .fox { bottom:93%; width:26cqw; right:35% }
-.built .plot-art { transform-origin:50% 95% }
 nav { width:100%; flex-direction:column; z-index:1; gap:1.7cqh; margin-bottom:1.5cqh }
 nav>.btn { font-size:8cqw; width:83cqw; height:18.5cqw }
 .shortcuts { gap:2cqw }
@@ -101,21 +100,11 @@ article h3 .icon { width:9.4cqw; height:9.4cqw }
 .farm { background:url('/assets/art/meadow.webp') center/cover; justify-content:space-between }
 .farm footer { display:flex; align-items:center; gap:2cqw; width:100%; z-index:1 }
 .farm footer .btn { width:49cqw; min-height:13cqw; font-size:5cqw }
-.farm footer strong,.toast,.plot span {
+.toast {
   display:flex; align-items:center; justify-content:center; color:#fff0be;
   background:url('/assets/art/buttons.webp') center 20%/100% 600% no-repeat
 }
-.farm footer strong { font-size:3.4cqw; height:11cqw; flex:1 }
 .land { position:absolute; inset:0 }
-.plot { position:absolute; width:25cqw; aspect-ratio:1; translate:-50% -50%; filter:drop-shadow(0 .6cqw 1cqw #25330f66) }
-.plot-art { width:100%; aspect-ratio:1; display:block; background-position:var(--x) var(--y); background-size:400% 300%; background-repeat:no-repeat }
-.farm0 { background-image:url('/assets/art/farm0.webp') }
-.farm1 { background-image:url('/assets/art/farm1.webp') }
-.farm2 { background-image:url('/assets/art/farm2.webp') }
-.plot span { position:absolute; bottom:-1cqw; font-weight:1000; width:13cqw; height:6.5cqw; font-size:4cqw; gap:.8cqw }
-.locked .plot-art { filter:saturate(.2) brightness(.8); opacity:.75; scale:.83 }
-.site .plot-art { opacity:.9; scale:.87 }
-.panel .plot-art { width:min(46cqw,22cqh) }
 .toast { position:absolute; top:38%; z-index:2; pointer-events:none; width:86%; height:15cqw; background-position-y:100%; animation:toast 2.2s both }
 @keyframes toast {
   0% { opacity:0; transform:translateY(4cqw) }

@@ -28,6 +28,7 @@ function toolbar(r:Round,p:Save,armed:boolean) {
 
 export async function match(root:HTMLElement, p:Save, level:Level, save:()=>void, finish:(prize:Prize)=>void) {
   const r=begin(level,p)
+  if(p.land.turn){p.land.turn=0;save()}
   const tip=tips[level.number-1] ?? 'Обменяй две спецфигуры, чтобы вызвать двойное заклинание.'
   root.innerHTML=`<div class="screen match">
     <header>${roundButton('leave',3,'Выйти')}<h2>Поляна ${level.number}</h2>${roundButton('pause',0,'Пауза')}</header>

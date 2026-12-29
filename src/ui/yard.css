@@ -1,0 +1,74 @@
+.vista { position:absolute; inset:0; background:center / cover; z-index:-1 }
+.farm .land { inset:0; pointer-events:none }
+.farm .site { position:absolute; translate:-50% -50%; width:min(40cqw,21cqh); aspect-ratio:1; pointer-events:auto }
+.property,.building,.look,.animal,.torso,.face,.wear { display:block; aspect-ratio:1; position:relative; width:100% }
+.sprite { display:inline-block; width:1.6em; height:1.6em; vertical-align:middle; background-repeat:no-repeat; flex-shrink:0; pointer-events:none }
+.building>.sprite,.torso>.sprite,.face>.sprite,.wear>.sprite,.action-fx>.sprite { width:100%; height:100% }
+.building { scale:var(--stage); transform-origin:50% 92%; filter:drop-shadow(0 3px 3px #35221566) }
+.empty .building { filter:sepia(.3) saturate(.65); opacity:.89 }
+.property>b,.timer,.farm .toast,.flash {
+  color:#fff7da; text-shadow:0 2px 1px #442310; background:url('/assets/art/buttons.webp') center 20%/100% 600% no-repeat;
+  display:flex; align-items:center; justify-content:center; gap:1cqw
+}
+.property>b { position:absolute; bottom:-6%; width:96%; height:22%; left:2%; font-size:3.5cqw; white-space:nowrap }
+.building .wall { position:absolute; left:1%; bottom:-10%; scale:1 .57; transform-origin:center bottom }
+.building .sails,.building .steam,.building .glow,.building .icon { position:absolute; width:60%; height:60%; left:16%; top:-2% }
+.building .sails { animation:spin 16s linear infinite }
+.building .steam,.building .glow,.building .icon { width:21%;height:21%; left:54%; animation:bob 2s infinite }
+.building .steam { animation:steam 2.6s ease-out infinite }
+.firefly { position:absolute; animation:roam 5s ease-in-out alternate infinite; pointer-events:none }
+@keyframes spin { to { transform:rotate(1turn) } }
+@keyframes steam { from { opacity:0 } 40% { opacity:1 } to { opacity:0; transform:translate(20%,-120%) scale(1.5) } }
+@keyframes roam { to { transform:translate(55%,24%) rotate(6deg) } }
+.timer { min-width:31cqw; height:10cqw; font-size:3.55cqw; font-style:normal; gap:.4cqw }
+.timer .sprite { mask-image:conic-gradient(black var(--angle),#0004 var(--angle)) }
+.property .timer { position:absolute; top:-12%; left:50%; translate:-50% 0; width:94% }
+.zoneTitle,.dock,.pair,.tilelist { display:flex; justify-content:center; align-items:center; gap:1cqw; width:100%; z-index:2 }
+.zoneTitle .btn { width:max(12cqw,44px); min-height:max(11cqw,44px) }
+.zoneTitle .btn:nth-child(2) { width:63cqw; font-size:5.2cqw }
+.farm footer { flex-direction:column; margin-top:auto; gap:1cqw }
+.farm footer>.btn { position:absolute; bottom:110%; animation:bob 3s infinite }
+.dock,.tilelist { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2cqw }
+.dock .btn { width:100%; font-size:3.75cqw; gap:.65cqw; min-height:max(44px,12cqw) }
+.dock .sprite,.dock .icon { width:6.4cqw; height:6.4cqw }
+.farm .toast,.flash { z-index:8; top:14%; min-height:14cqw; padding:2cqw 5cqw; pointer-events:none; gap:1em; font-size:3.7cqw; animation:toast 2.25s both }
+.farm .toast .fox { width:17cqw; left:-4%; bottom:75% }
+.sheet { padding-inline:2cqw; gap:1cqh }
+.folio { width:95cqw; max-height:78cqh; overflow:auto; overscroll-behavior:contain; scrollbar-width:none;
+  border:solid 6cqw transparent; border-image:url('/assets/art/panel.webp') 15% 14% fill / 9cqw 8cqw stretch;
+  padding:5cqw 3cqw; display:flex; flex-direction:column; align-items:center; gap:2.1cqw; font-size:4cqw }
+.folio>* { flex:none }
+.folio:has(>.animal) { gap:1.5cqw; padding-block:3cqw }
+.folio:has(>.animal)>.animal { width:min(34cqw,15cqh) }
+.folio:has(>.animal)>small { font-size:3.3cqw }
+.folio:has(>.animal)>h2 { font-size:6.6cqw }
+.folio .btn,.farm footer .btn,.pair .btn { min-height:max(44px,11.7cqw); font-size:4.75cqw; max-width:100% }
+.farm .dock .btn { width:100%; font-size:3.7cqw }
+.folio>.building,.folio>.look,.folio>.animal { width:min(43cqw,21cqh) }
+.folio article { padding-block:1cqw }
+.pair>.btn,.tilelist .btn { flex:1; width:100%; min-width:0; gap:1cqw; font-size:4.15cqw }
+.tilelist { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.tilelist .btn { min-height:16cqw; font-size:3.75cqw; white-space:normal; padding:2cqw }
+.tilelist .timer { min-width:0; background:none }
+.tilelist .timer .sprite { display:none }
+.tilelist .sprite,.album .sprite { width:8.3cqw; height:8.3cqw }
+.album { line-height:2.1; font-size:3.7cqw }
+.missing { color:#992a1d }
+.shadow { filter:brightness(.25) }
+.sheet input,.sheet textarea { font:inherit; max-width:100%; background:#fff6db; padding:.5em; border:2px solid #b78b45; color:#4d2e1c; border-radius:12px }
+.critter { position:absolute; right:-9%; bottom:7%; width:43%; aspect-ratio:1; filter:drop-shadow(0 1px 1px #34282055) }
+.critter>.sprite,.critter>.icon { position:absolute; right:-5%; top:-15%; animation:bob 2s infinite }
+.roam { animation:roam 6s infinite alternate }
+.torso { width:89%; top:17%; left:14%; transform-origin:50% 84% }
+.face { position:absolute; width:87%; top:-25%; left:-22%; transform-origin:50% 75% }
+.wear { position:absolute; translate:-50% 0 }
+.wear>.sprite { position:absolute; left:0 }
+.animal.sleep { filter:saturate(.65) }
+.action-fx { position:absolute; left:55%; top:27%; width:48%; aspect-ratio:1; animation:actionfx 1.05s ease-out both }
+@keyframes actionfx { from { transform:scale(.6) } to { opacity:0; transform:translate(12%,-65%) rotate(30deg) } }
+@media (min-aspect-ratio:1/2) {
+ .farm.screen { gap:.6cqh; padding-block:1.3cqh }
+ .farm .site { width:33cqw; margin-top:-.6cqh }
+ .farm footer .btn,.zoneTitle .btn { min-height:44px }
+ .farm .site .property>b { font-size:3.25cqw }
+}

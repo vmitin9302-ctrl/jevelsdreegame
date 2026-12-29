@@ -1,4 +1,5 @@
 import { cues, pose, type Clip } from '../core/rig/pose'
+import petClips from '../content/petClips.json'
 import clips from '../content/clips.json'
 import skeleton from '../content/rig.json'
 import { gem, icon } from './components'
@@ -41,7 +42,11 @@ export function animateActors(root:HTMLElement,motion:Motion) {
   const anchor=root.querySelector<HTMLElement>('.screen')!
   anchor.dataset.motion=motion
   const bones=[...root.querySelectorAll<HTMLElement>('[data-actor]')].flatMap(assemble)
-  if (!bones.length) return
+  const animals=[...root.querySelectorAll<HTMLElement>('[data-gesture]')].map(node=>({
+    clip:petClips[node.dataset.gesture as keyof typeof petClips],face:node.querySelector<HTMLElement>('.face')!,
+    torso:node.querySelector<HTMLElement>('.torso')!,speed:1+Number(node.dataset.pet)%5*0.09
+  }))
+  if (!bones.length && !animals.length) return
   const clip:Clip=clips[motion], idle:Clip=clips.idle
   const first=performance.now()
   let last=-1
@@ -53,6 +58,14 @@ export function animateActors(root:HTMLElement,motion:Motion) {
       const active=elapsed<clip.duration && clip.tracks[name]
       const [x,y,angle]=pose(active || idle.tracks[name],active?elapsed:time)
       node.style.transform=`translate(${x}%,${y}%) rotate(${angle}deg)`
+    }
+    for (const pet of animals) {
+      const t=elapsed*pet.speed
+      const c=t<pet.clip.duration||pet.clip===petClips.sleep?pet.clip:petClips.idle
+      for(const key of ['face','torso'] as const) {
+        const [x,y,a]=pose(c.tracks[key],t%c.duration)
+        pet[key].style.transform=`translate(${x}%,${y}%) rotate(${a}deg)`
+      }
     }
     last=elapsed
     requestAnimationFrame(tick)

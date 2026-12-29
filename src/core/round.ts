@@ -70,7 +70,7 @@ export function collect(p:Save,r:Round) {
   const first = n === p.level
   const rating = 1 + rewards.starsAt.filter(x => r.turns >= r.level.turns*x).length
   const base = (first ? rewards.first : rewards.repeat) + rating*rewards.perStar
-  const coins = Math.round(base * (100+r.bonus.percent)/100) + r.bonus.flat
+  const coins = Math.round(base * (100+r.bonus.percent)/100) + r.bonus.flat + r.bonus.first
   const gift = first && n % rewards.toolEvery === 0 ? tools[(n/rewards.toolEvery-1) % tools.length] : null
   if (gift) p.inventory[gift]++
   p.coins += coins

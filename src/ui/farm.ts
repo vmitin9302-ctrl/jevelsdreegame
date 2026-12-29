@@ -1,50 +1,83 @@
-import { effects, milestones, plots, stages, type Effect } from '../config/farm'
+import { effects, milestones, plots, positions, zones, type Effect } from '../config/farm'
 import { tools } from '../config/economy'
-import { type bonuses, buildingCount, plotInfo } from '../core/farm'
-import { stars, type Save } from '../core/save'
+import { species } from '../config/breeds'
+import { keySites } from '../config/buildings'
+import { type bonuses, buildingCount, plotInfo, comfort, crews, hasPet, openZone, refund, rushPrice, unlockedDesigns } from '../core/farm'
+import type { Save } from '../core/save'
 import { toolNames } from '../content/story'
-import { button, gem, icon, panel, roundButton, wallet, spirit } from './components'
+import { ru as t } from '../content/ru'
+import { button, gem, icon, roundButton, wallet, spirit } from './components'
+import { frame, go, pad, petArt, picture, product, time, timer } from './farmArt'
+import { day } from '../core/products'
 
-function picture(i:number,rank:number) {
-  return `<i data-actor="prop" class="plot-art farm${Math.floor(i/4)}" style="--x:${i%4*100/3}%;--y:${50*Math.max(0,rank-1)}%"></i>`
-}
 export function bonusLine(b:ReturnType<typeof bonuses>) {
   return [
-    b.turns && `Ходы +${b.turns}`, b.percent && `Монеты +${b.percent}%`, b.flat && `Урожай +${b.flat}`,
-    ...tools.map(k=>b[k] && `${toolNames[k]} +1`)
+    b.turns && t.bonus.turns+' +'+b.turns,b.percent && t.bonus.percent+' +'+b.percent+'%',
+    b.flat && t.bonus.flat+' +'+b.flat,b.first && t.bonus.first+' +'+b.first,
+    ...tools.map(k=>b[k] && toolNames[k]+' +1')
   ].filter(Boolean).join(' · ')
 }
 function effect(k:Effect,rank:number) {
   const v=effects[k][rank-1]
-  if (k==='flat') return `Урожай · ещё ${v} монет за победу`
-  if (k==='percent') return `Доход за победу +${v}%`
-  if (k==='turns') return `Дополнительных ходов на старте: ${v}`
-  return `${toolNames[k]} в подарок ${v===1?'на каждой поляне':'на каждой '+v+'-й поляне'}`
+  if(k==='mix'||k==='hammer'||k==='extra') return `${t.bonus[k]} · ${v===1?t.daily:t.toolCycle+' '+v}`
+  return t.bonus[k]+' +'+v+(['percent','discount','growth','yield','speed'].includes(k)?'%':'')
 }
-export function farm(p:Save, message='') {
-  const count=buildingCount(p)
-  const next=milestones.find(v=>v>count)
-  const caption=next ? `До подарка · ${count} / ${next}` : 'Долина расцвела!'
-  return `<header>${roundButton('home',3,'В меню')}${wallet(p)}${roundButton('shop',2,'Мастерская')}</header>
-    <div class="land">${plots.map((plot,i)=>{
-      const {stage,locked,canBuild}=plotInfo(p,i)
-      return `<button data-do="plot-${i}" aria-label="${plot.name}" class="plot ${locked?'locked':stage?'built':'site'}"
-        style="left:${plot.x}%;top:${plot.y}%">${picture(i,stage)}
-        <span>${locked?icon(7):stage?gem(11)+stage:canBuild?'+':gem(10)}</span></button>`
-    }).join('')}</div>
-    <footer>${button('prepare','Играть · '+p.level)}<strong>${caption}</strong></footer>
+export const backdrop=(z:number)=>'./assets/art/'+(z?'place'+(z-1):'meadow')+'.webp'
+export function farm(p:Save,now:number,message='') {
+  const s=p.land,z=s.zone
+  const count=buildingCount(p),next=milestones.find(n=>n>count)
+  const areas=plots.flatMap(({zone},i)=>zone===z?[i]:[])
+  const guest=s.visit>=0?go('visit',frame('life',s.visit)+t.event):''
+  const beds=s.beds.some(b=>b&&b.end<=now)
+  const food=s.pets.some(pet=>pet.end&&pet.end<=now)
+  return `<div class="vista" style="background-image:url(${backdrop(z)})"></div>
+    <header>${roundButton('home',3,t.home)}${wallet(p)}${roundButton('shop',2,t.barn)}</header>
+    <div class="zoneTitle">${go('zone-'+((z+zones.length-1)%zones.length),'‹')}${go('regions',t.zone[z])}${go('zone-'+((z+1)%zones.length),'›')}</div>
+    <div class="land">${areas.map((i,j)=>{
+      const {stage,work,canBuild}=plotInfo(p,i,now)
+      const [x,y]=positions[areas.length-2][j]
+      const a=species.findIndex(v=>v.site===i)
+      const pet=s.pets[a]
+      const petIcon=a>=0&&hasPet(p,a)?`<button data-do="yard-pet-${a}" class="critter ${a>6?'roam':''}" aria-label="${t.pet[a]}">
+        ${petArt(p,a)}${pet.end&&pet.end<=now?gem(15):pet.request!==day(now)+1?frame('life',15):''}</button>`:''
+      return `<div class="site ${stage?'built':'empty'}" style="left:${x}%;top:${y}%">
+        <button class="property" data-do="yard-plot-${i}" aria-label="${t.building[i]}">${picture(i,stage,s.styles[i])}
+          ${work?timer(work.end,work.start,now):''}
+          <b>${work?t.faster:t.building[i]} ${work?'':canBuild?'+':stage||''}</b></button>${petIcon}</div>`
+    }).join('')}${Array.from({length:Math.min(7,comfort(p))},(_,i)=>
+      `<i class="firefly" style="left:${8+(i*37)%85}%;top:${22+(i*23)%48}%;animation-delay:-${i}s">${frame('life',i%2?10:9)}</i>`).join('')}</div>
+    <footer>${guest}
+      <div class="dock">${go('beds',product(2)+t.garden+(beds?' !':''))}${go('animals',frame('life',7)+t.pets+(food?' !':''))}${go('storage',product(0)+t.barn)}
+        ${go('recipes',product(15)+t.craft)}${go('orders',icon(6)+t.orders)}${go('book',frame('life',15)+t.album)}</div>
+      <div class="shortcuts">${button('prepare',t.play+' · '+p.level)}
+      ${go('summary',t.cozy+' '+comfort(p)+(next?' · '+count+'/'+next:''))}</div></footer>
     ${message?`<div class="toast">${spirit}${message}</div>`:''}`
 }
-export function detail(p:Save,i:number) {
-  const {stage,plot,zone,cost,locked,canBuild}=plotInfo(p,i)
-  const rank=Math.min(stage+1,stages.length)
-  const label=stage?'Улучшить':'Построить'
-  return `<div class="overlay">${panel(`<small>${zone.name} · ${gem(11)} ${zone.stars}</small>
-   <h2>${plot.name}</h2>${picture(i,rank)}
-   <h3>${cost?'После постройки':'Высшая ступень'} · ${rank}/${stages.length}</h3>
-   <p>${effect(plot.effect,rank)}</p>
-   ${locked?`<p>Нужно ещё звёзд: ${zone.stars-stars(p)}</p>`:
-      cost?button('build-'+i,label+' '+gem(10)+cost,'green',!canBuild):''}
-   ${!locked && p.coins<cost?`<small>До постройки не хватает ${cost-p.coins} монет</small>`:''}
-   ${button('resume','На карту','wood')}`)}</div>`
+export function regions(p:Save) {
+  return zones.map(([stars,n],z)=>go('zone-'+z,t.zone[z]+(openZone(p,z)?'':icon(7)+gem(11)+stars+' · '+n),!openZone(p,z))).join('')
+}
+export function summary(p:Save) {
+  return `<h3>${t.workers} · ${p.land.work.length}/${crews(p)}</h3><p>${bonusLineForFarm(p)}</p>`+
+    plots.map(({effect:k},i)=>p.farm[i]?`<small>${t.building[i]} · ${effect(k,p.farm[i])}</small>`:'').join('')
+}
+const bonusLineForFarm=(p:Save)=>p.land.turn?t.boost:t.help
+export function detail(p:Save,i:number,now:number) {
+  const {stage,plot,cost,canBuild,work,full,delay,lesson}=plotInfo(p,i,now)
+  const rank=full?stage:stage+1
+  const a=species.findIndex(v=>v.site===i)
+  const label=stage?t.improve:t.build
+  const action=work?
+    timer(work.end,work.start,now)+go('rush-'+i,t.rush+gem(10)+rushPrice(work,now),p.coins<rushPrice(work,now),'green')+
+    go('cancel-'+i,t.cancel+' +'+refund(work)):
+    full?t.max:`<small>${time(delay)} · ${t.workers} ${p.land.work.length}/${crews(p)}</small>`+
+    go('build-'+i,label+' '+(lesson?t.free:gem(10)+cost),!canBuild,'green')
+  return `${picture(i,rank,p.land.styles[i])}<h3>${t.stage} ${rank}/3 · ${effect(plot.effect,rank)}</h3>
+    ${lesson?`<p>${t.help}</p>`:''}${action}${stage?go('design-'+i+'-'+p.land.styles[i],t.design):''}
+    ${a>=0&&hasPet(p,a)?go('pet-'+a,t.pet[a]):''}`
+}
+export function designs(p:Save,i:number,d:number) {
+  const locked=d>=unlockedDesigns(p,i),max=keySites.includes(i)?3:2
+  return `<h3>${t.decor[d]}</h3><div class="look ${locked?'shadow':''}">${picture(i,p.farm[i],d)}</div>
+    ${pad(go('design-'+i+'-'+(d+max-1)%max,'‹')+go('design-'+i+'-'+(d+1)%max,'›'))}
+    ${locked?(d===1?t.look2:t.look3):go('apply-'+i+'-'+d,p.land.styles[i]===d?t.chosen:t.apply,false,'green')}`
 }

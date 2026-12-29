@@ -1,0 +1,133 @@
+import { plots, rules, zones } from '../config/farm'
+import { species } from '../config/breeds'
+import { ru as t } from '../content/ru'
+import { changeWork, construct, hasFarm, openZone, redesign, settle, unlocks } from '../core/farm'
+import { safeName } from '../core/homestead'
+import { care, dress, feed, greet, milk, show, switchBreed, visit } from '../core/pets'
+import { craft, deliver, pick, plant, sell } from '../core/products'
+import type { Save } from '../core/save'
+import { cue, petVoice } from './audio'
+import { farm, regions, detail, designs, summary } from './farm'
+import { go, time } from './farmArt'
+import * as panes from './barn'
+import './yard.css'
+
+type Page={ name:string; i:number; j:number }
+type Screen=(html:string,css:string,motion?:'idle'|'build'|'harvest')=>void
+const parse=(key:string):Page=>{
+  const [name,i,j]=key.split('-')
+  return {name,i:+i||0,j:+j||0}
+}
+export function progress(p:Save,now:number) {
+  const gifts=settle(p,now)
+  const {areas,looks}=unlocks(p)
+  const visitor=visit(p,now)
+  if(gifts.length) return t.finished+' '+t.building[gifts[0].site]+(gifts[0].coins?' · +'+gifts[0].coins:'')
+  if(areas.length) return t.opening+' '+t.zone[areas[0]]
+  if(looks.length) return t.newDesign
+  return visitor?t.event:''
+}
+export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
+  let current='map',timeout=0,next=Infinity
+  function render(key:string,notice='',motion='idle') {
+    const now=Date.now(),s=p.land
+    const {name,i,j}=parse(key)
+    const scroll=root.querySelector('.folio')?.scrollTop??0
+    const previous=parse(current)
+    current=key
+    const message=progress(p,now)
+    next=Math.min(...[...s.beds,...s.pets].map(b=>b&&b.end>now?b.end:Infinity))
+    if(message) { save();cue('reward') }
+    if(!hasFarm(p)&&!(i===0&&name==='plot'&&p.level>rules.lessonWin)) current='locked'
+    const views:Record<string,()=>[string,string]>={
+      regions:()=>[t.plots,regions(p)],plot:()=>[t.building[i],detail(p,i,now)],
+      summary:()=>[t.cozy,summary(p)],design:()=>[t.design,designs(p,i,j)],
+      beds:()=>[t.garden,panes.garden(p,now)],sow:()=>[t.plant,panes.sow(i)],
+      recipes:()=>[t.craft,panes.kitchen(p)],storage:()=>[t.barn,panes.storage(p)],
+      orders:()=>[t.orders,panes.ordersPanel(p)],animals:()=>[t.pets,panes.stable(p,now)],
+      pet:()=>[t.pet[i],panes.friend(p,i,now,motion)],closet:()=>[t.hat,panes.closet(p,i)],
+      breed:()=>[t.choice,panes.family(p,i)],book:()=>[t.album,panes.book(p)],
+      fair:()=>[t.feast,panes.exhibit(p,now)],visit:()=>[t.event,panes.visitor(p)],
+      locked:()=>[t.farm,t.farmLock]
+    }
+    let overlay=''
+    const view=views[parse(current).name]
+    if(view) {
+      const [title,html]=view()
+      overlay=`<div class="overlay sheet"><div class="folio"><h2>${title}</h2>${html}</div>${go('map',t.close)}</div>`
+    }
+    screen(farm(p,now,notice||message)+overlay,'farm',motion==='harvest'?'harvest':notice||message?'build':'idle')
+    if(previous.name===name&&previous.i===i) root.querySelector('.folio')?.scrollTo(0,scroll)
+    if(overlay) root.querySelectorAll<HTMLElement>('.farm > :not(.sheet,.toast)').forEach(el=>{el.inert=true})
+    if(!openZone(p,s.zone)&&!s.work.length&&s.zone!==0) s.zone=0
+    tick()
+  }
+  function tick() {
+    clearTimeout(timeout)
+    if(!root.querySelector('.farm')) return
+    const now=Date.now()
+    let expired=now>=next||p.land.work.some(w=>w.end<=now)
+    root.querySelectorAll<HTMLElement>('.timer').forEach(el=>{
+      const end=Number(el.dataset.end),start=Number(el.dataset.since),ms=end-now
+      el.style.setProperty('--angle',360*Math.min(1,1-ms/(end-start))+'deg')
+      el.querySelector('b')!.textContent=time(ms)
+      if(ms<=0) expired=true
+    })
+    if(expired&&document.activeElement?.id!=='nickname') {
+      cue('timer')
+      render(current,now>=next?t.done:undefined)
+      return
+    }
+    timeout=window.setTimeout(tick,rules.ms)
+  }
+  return (route:string)=>{
+    const {name,i,j}=parse(route),now=Date.now(),s=p.land
+    const result=(ok:boolean,page:string,fail=t.enough,gesture='joy',success=t.got)=>{
+      if(ok){save();cue(gesture==='harvest'?'reward':'build')}
+      else cue('bad')
+      render(page,ok?success:fail,ok?gesture:'idle')
+    }
+    const pet='pet-'+i
+    switch(name) {
+      case 'zone':
+        if(!openZone(p,i)) return render('regions',t.need+' '+zones[i][0]+' '+t.stars+' · '+zones[i][1]+' '+t.level)
+        s.zone=i
+        save()
+        return render('map')
+      case 'build':return result(construct(p,i,now),'map',t.locked,'build',t.faster)
+      case 'rush':case 'cancel':return result(changeWork(p,i,now,name==='rush'),'map',t.locked,'build','')
+      case 'apply':return result(redesign(p,i,j),'map')
+      case 'plant':return result(plant(p,i,j,now),'beds')
+      case 'pick':return result(pick(p,i,now),'beds',t.full,'harvest')
+      case 'pickall':return result(s.beds.map((_,k)=>pick(p,k,now)).some(Boolean),'beds',t.already,'harvest')
+      case 'make':return result(craft(p,i),'recipes')
+      case 'sell':return result(sell(p,i,now),'storage')
+      case 'give':case 'replace':return result(deliver(p,i,name==='replace'),'orders',t.enough,'joy',name==='give'?t.boost:t.fresh)
+      case 'feedall':case 'takeall':{
+        const action=name==='feedall'?feed:milk
+        return result(species.map((_,k)=>action(p,k,now)).some(Boolean),'animals',name==='feedall'?t.noFood:t.already,'harvest')
+      }
+      case 'petting':case 'clean':case 'fun':case 'want':{
+        const kind=({petting:'pet',clean:'brush',fun:'play',want:'request'} as const)[name]
+        petVoice(i)
+        return result(care(p,i,kind,now),pet,t.noFood,kind==='request'?'joy':kind,'')
+      }
+      case 'feed':return result(feed(p,i,now),pet,t.noFood,'eat','')
+      case 'take':return result(milk(p,i,now),pet,t.full,'harvest','')
+      case 'breedset':return result(switchBreed(p,i,j),pet)
+      case 'wear':return result(dress(p,i,j),'closet-'+i)
+      case 'rename':s.pets[i].name=safeName(root.querySelector<HTMLInputElement>('#nickname')!.value)
+        return result(true,pet)
+      case 'greet':return result(greet(p),'map')
+      case 'show':{
+        const prize=show(p,i,now)
+        return result(!!prize,pet,t.fairWait,'joy',t.feast+' +'+prize+' · '+t.accessory.at(-1))
+      }
+      case 'plot':
+        if(!openZone(p,plots[i].zone)&&!p.farm[i]&&i!==0)return render('regions')
+        break
+      case 'pet':petVoice(i)
+    }
+    render(route)
+  }
+}

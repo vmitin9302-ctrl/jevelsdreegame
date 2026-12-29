@@ -178,5 +178,2401 @@
     "purpose": "Значок устанавливаемой игры",
     "prompt": "A full bleed square app icon for an original fantasy cozy orchard puzzle game. No rounded corners. Single huge centrally placed heart-shaped faceted red ruby gemstone with luminous coral and white highlights, bright deep red gradient facets, outlined with exactly one thick antique golden bevel. Small fresh apple leaves and two little creamy flowers curled around its lower rim. One four-point magical spark on top left facet. Very clean clear simple silhouette readable at thumbnail size. Rich softly painted deep dark peacock teal background edge-to-edge, smooth vignette and diffused turquoise light behind the ruby, no edge margins or border. Premium whimsical illustrated fairytale game art, softly hand painted, high contrast. No text, no words, no characters, no logos.",
     "negative": "No letters, logo, brand mark, border or rounded corners."
+  },
+  {
+    "id": "timber",
+    "file": "public/assets/art/timber.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "small bird feeder on a pole · garden bench · dairy cow shed with milk churn · small goat byre on rocky slope · little duck pond with reeds · horse stable with horseshoe · bakery with bread basket · cheese dairy with yellow wheel of cheese · smokehouse kitchen with brick oven · group of tall lit street lanterns · small arched footbridge · huge bed of pink flowers · friendly stuffed scarecrow in straw hat · flowered swing hanging from wooden arch · low curved rustic picket fence with tiny pink flowers, no building · low rose-covered white stone wall with brass lanterns, no building",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Miniature cozy Cotswold farm objects in 3/4 isometric top view, warm timber, red terracotta roof and plaster, copper details, floral garlands, no people or animals. ROW 1 left to right: small bird feeder on a pole; garden bench; dairy cow shed with milk churn; small goat byre on rocky slope. ROW 2 left to right: little duck pond with reeds; horse stable with horseshoe; bakery with bread basket; cheese dairy with yellow wheel of cheese. ROW 3 left to right: smokehouse kitchen with brick oven; group of tall lit street lanterns; small arched footbridge; huge bed of pink flowers. ROW 4 left to right: friendly stuffed scarecrow in straw hat; flowered swing hanging from wooden arch; low curved rustic picket fence with tiny pink flowers, no building; low rose-covered white stone wall with brass lanterns, no building.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "timber_0",
+        "frame": 0,
+        "name": "small bird feeder on a pole"
+      },
+      {
+        "id": "timber_1",
+        "frame": 1,
+        "name": "garden bench"
+      },
+      {
+        "id": "timber_2",
+        "frame": 2,
+        "name": "dairy cow shed with milk churn"
+      },
+      {
+        "id": "timber_3",
+        "frame": 3,
+        "name": "small goat byre on rocky slope"
+      },
+      {
+        "id": "timber_4",
+        "frame": 4,
+        "name": "little duck pond with reeds"
+      },
+      {
+        "id": "timber_5",
+        "frame": 5,
+        "name": "horse stable with horseshoe"
+      },
+      {
+        "id": "timber_6",
+        "frame": 6,
+        "name": "bakery with bread basket"
+      },
+      {
+        "id": "timber_7",
+        "frame": 7,
+        "name": "cheese dairy with yellow wheel of cheese"
+      },
+      {
+        "id": "timber_8",
+        "frame": 8,
+        "name": "smokehouse kitchen with brick oven"
+      },
+      {
+        "id": "timber_9",
+        "frame": 9,
+        "name": "group of tall lit street lanterns"
+      },
+      {
+        "id": "timber_10",
+        "frame": 10,
+        "name": "small arched footbridge"
+      },
+      {
+        "id": "timber_11",
+        "frame": 11,
+        "name": "huge bed of pink flowers"
+      },
+      {
+        "id": "timber_12",
+        "frame": 12,
+        "name": "friendly stuffed scarecrow in straw hat"
+      },
+      {
+        "id": "timber_13",
+        "frame": 13,
+        "name": "flowered swing hanging from wooden arch"
+      },
+      {
+        "id": "timber_14",
+        "frame": 14,
+        "name": "low curved rustic picket fence with tiny pink flowers, no building"
+      },
+      {
+        "id": "timber_15",
+        "frame": 15,
+        "name": "low rose-covered white stone wall with brass lanterns, no building"
+      }
+    ],
+    "designs": [
+      {
+        "id": "house_timber_stage1",
+        "sheet": "farm0",
+        "frame": 0,
+        "prompt": "garden cottage with chimney, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "house_timber_stage2",
+        "sheet": "farm0",
+        "frame": 4,
+        "prompt": "garden cottage with chimney, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "house_timber_stage3",
+        "sheet": "farm0",
+        "frame": 8,
+        "prompt": "garden cottage with chimney, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "house_moss_stage1",
+        "sheet": "moss",
+        "frame": 0,
+        "prompt": "garden cottage with chimney, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "house_moss_stage2",
+        "sheet": "moss",
+        "frame": 0,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "garden cottage with chimney, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "house_moss_stage3",
+        "sheet": "moss",
+        "frame": 0,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "garden cottage with chimney, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "house_snow_stage1",
+        "sheet": "snow",
+        "frame": 8,
+        "prompt": "garden cottage with chimney, gingerbread, snow and candy, starter"
+      },
+      {
+        "id": "house_snow_stage2",
+        "sheet": "snow",
+        "frame": 8,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "garden cottage with chimney, gingerbread, snow and candy, improved garden, picket fence"
+      },
+      {
+        "id": "house_snow_stage3",
+        "sheet": "snow",
+        "frame": 8,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "garden cottage with chimney, gingerbread, snow and candy, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "well_timber_stage1",
+        "sheet": "farm0",
+        "frame": 1,
+        "prompt": "round stone water well with hanging bucket, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "well_timber_stage2",
+        "sheet": "farm0",
+        "frame": 5,
+        "prompt": "round stone water well with hanging bucket, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "well_timber_stage3",
+        "sheet": "farm0",
+        "frame": 9,
+        "prompt": "round stone water well with hanging bucket, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "well_moss_stage1",
+        "sheet": "moss",
+        "frame": 1,
+        "prompt": "round stone water well with hanging bucket, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "well_moss_stage2",
+        "sheet": "moss",
+        "frame": 1,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "round stone water well with hanging bucket, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "well_moss_stage3",
+        "sheet": "moss",
+        "frame": 1,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "round stone water well with hanging bucket, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "tree_timber_stage1",
+        "sheet": "farm0",
+        "frame": 2,
+        "prompt": "red apple tree, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "tree_timber_stage2",
+        "sheet": "farm0",
+        "frame": 6,
+        "prompt": "red apple tree, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "tree_timber_stage3",
+        "sheet": "farm0",
+        "frame": 10,
+        "prompt": "red apple tree, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "tree_moss_stage1",
+        "sheet": "moss",
+        "frame": 2,
+        "prompt": "red apple tree, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "tree_moss_stage2",
+        "sheet": "moss",
+        "frame": 2,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "red apple tree, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "tree_moss_stage3",
+        "sheet": "moss",
+        "frame": 2,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "red apple tree, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "barn_timber_stage1",
+        "sheet": "farm0",
+        "frame": 3,
+        "prompt": "big grain barn with X doors, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "barn_timber_stage2",
+        "sheet": "farm0",
+        "frame": 7,
+        "prompt": "big grain barn with X doors, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "barn_timber_stage3",
+        "sheet": "farm0",
+        "frame": 11,
+        "prompt": "big grain barn with X doors, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "barn_moss_stage1",
+        "sheet": "moss",
+        "frame": 3,
+        "prompt": "big grain barn with X doors, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "barn_moss_stage2",
+        "sheet": "moss",
+        "frame": 3,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "big grain barn with X doors, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "barn_moss_stage3",
+        "sheet": "moss",
+        "frame": 3,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "big grain barn with X doors, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "barn_snow_stage1",
+        "sheet": "snow",
+        "frame": 9,
+        "prompt": "big grain barn with X doors, gingerbread, snow and candy, starter"
+      },
+      {
+        "id": "barn_snow_stage2",
+        "sheet": "snow",
+        "frame": 9,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "big grain barn with X doors, gingerbread, snow and candy, improved garden, picket fence"
+      },
+      {
+        "id": "barn_snow_stage3",
+        "sheet": "snow",
+        "frame": 9,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "big grain barn with X doors, gingerbread, snow and candy, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "mill_timber_stage1",
+        "sheet": "farm1",
+        "frame": 0,
+        "prompt": "old windmill with four large sails, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "mill_timber_stage2",
+        "sheet": "farm1",
+        "frame": 4,
+        "prompt": "old windmill with four large sails, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "mill_timber_stage3",
+        "sheet": "farm1",
+        "frame": 8,
+        "prompt": "old windmill with four large sails, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "mill_moss_stage1",
+        "sheet": "moss",
+        "frame": 4,
+        "prompt": "old windmill with four large sails, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "mill_moss_stage2",
+        "sheet": "moss",
+        "frame": 4,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "old windmill with four large sails, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "mill_moss_stage3",
+        "sheet": "moss",
+        "frame": 4,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "old windmill with four large sails, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "mill_snow_stage1",
+        "sheet": "snow",
+        "frame": 10,
+        "prompt": "old windmill with four large sails, gingerbread, snow and candy, starter"
+      },
+      {
+        "id": "mill_snow_stage2",
+        "sheet": "snow",
+        "frame": 10,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "old windmill with four large sails, gingerbread, snow and candy, improved garden, picket fence"
+      },
+      {
+        "id": "mill_snow_stage3",
+        "sheet": "snow",
+        "frame": 10,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "old windmill with four large sails, gingerbread, snow and candy, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "coop_timber_stage1",
+        "sheet": "farm1",
+        "frame": 1,
+        "prompt": "chicken coop with ramp and nest, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "coop_timber_stage2",
+        "sheet": "farm1",
+        "frame": 5,
+        "prompt": "chicken coop with ramp and nest, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "coop_timber_stage3",
+        "sheet": "farm1",
+        "frame": 9,
+        "prompt": "chicken coop with ramp and nest, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "coop_moss_stage1",
+        "sheet": "moss",
+        "frame": 5,
+        "prompt": "chicken coop with ramp and nest, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "coop_moss_stage2",
+        "sheet": "moss",
+        "frame": 5,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "chicken coop with ramp and nest, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "coop_moss_stage3",
+        "sheet": "moss",
+        "frame": 5,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "chicken coop with ramp and nest, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "coop_snow_stage1",
+        "sheet": "snow",
+        "frame": 11,
+        "prompt": "chicken coop with ramp and nest, gingerbread, snow and candy, starter"
+      },
+      {
+        "id": "coop_snow_stage2",
+        "sheet": "snow",
+        "frame": 11,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "chicken coop with ramp and nest, gingerbread, snow and candy, improved garden, picket fence"
+      },
+      {
+        "id": "coop_snow_stage3",
+        "sheet": "snow",
+        "frame": 11,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "chicken coop with ramp and nest, gingerbread, snow and candy, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "field_timber_stage1",
+        "sheet": "farm1",
+        "frame": 2,
+        "prompt": "vegetable beds full of carrots, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "field_timber_stage2",
+        "sheet": "farm1",
+        "frame": 6,
+        "prompt": "vegetable beds full of carrots, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "field_timber_stage3",
+        "sheet": "farm1",
+        "frame": 10,
+        "prompt": "vegetable beds full of carrots, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "field_moss_stage1",
+        "sheet": "moss",
+        "frame": 6,
+        "prompt": "vegetable beds full of carrots, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "field_moss_stage2",
+        "sheet": "moss",
+        "frame": 6,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "vegetable beds full of carrots, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "field_moss_stage3",
+        "sheet": "moss",
+        "frame": 6,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "vegetable beds full of carrots, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "hive_timber_stage1",
+        "sheet": "farm1",
+        "frame": 3,
+        "prompt": "beehive on a stand, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "hive_timber_stage2",
+        "sheet": "farm1",
+        "frame": 7,
+        "prompt": "beehive on a stand, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "hive_timber_stage3",
+        "sheet": "farm1",
+        "frame": 11,
+        "prompt": "beehive on a stand, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "hive_moss_stage1",
+        "sheet": "moss",
+        "frame": 7,
+        "prompt": "beehive on a stand, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "hive_moss_stage2",
+        "sheet": "moss",
+        "frame": 7,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "beehive on a stand, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "hive_moss_stage3",
+        "sheet": "moss",
+        "frame": 7,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "beehive on a stand, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "glass_timber_stage1",
+        "sheet": "farm2",
+        "frame": 0,
+        "prompt": "glass greenhouse, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "glass_timber_stage2",
+        "sheet": "farm2",
+        "frame": 4,
+        "prompt": "glass greenhouse, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "glass_timber_stage3",
+        "sheet": "farm2",
+        "frame": 8,
+        "prompt": "glass greenhouse, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "glass_moss_stage1",
+        "sheet": "moss",
+        "frame": 8,
+        "prompt": "glass greenhouse, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "glass_moss_stage2",
+        "sheet": "moss",
+        "frame": 8,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "glass greenhouse, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "glass_moss_stage3",
+        "sheet": "moss",
+        "frame": 8,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "glass greenhouse, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "sheep_timber_stage1",
+        "sheet": "farm2",
+        "frame": 1,
+        "prompt": "round sheepfold with hay, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "sheep_timber_stage2",
+        "sheet": "farm2",
+        "frame": 5,
+        "prompt": "round sheepfold with hay, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "sheep_timber_stage3",
+        "sheet": "farm2",
+        "frame": 9,
+        "prompt": "round sheepfold with hay, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "sheep_moss_stage1",
+        "sheet": "moss",
+        "frame": 9,
+        "prompt": "round sheepfold with hay, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "sheep_moss_stage2",
+        "sheet": "moss",
+        "frame": 9,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "round sheepfold with hay, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "sheep_moss_stage3",
+        "sheet": "moss",
+        "frame": 9,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "round sheepfold with hay, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "feeder_timber_stage1",
+        "sheet": "timber",
+        "frame": 0,
+        "prompt": "small bird feeder on a pole, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "feeder_timber_stage2",
+        "sheet": "timber",
+        "frame": 0,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "small bird feeder on a pole, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "feeder_timber_stage3",
+        "sheet": "timber",
+        "frame": 0,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "small bird feeder on a pole, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "feeder_moss_stage1",
+        "sheet": "moss",
+        "frame": 10,
+        "prompt": "small bird feeder on a pole, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "feeder_moss_stage2",
+        "sheet": "moss",
+        "frame": 10,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "small bird feeder on a pole, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "feeder_moss_stage3",
+        "sheet": "moss",
+        "frame": 10,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "small bird feeder on a pole, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "bench_timber_stage1",
+        "sheet": "timber",
+        "frame": 1,
+        "prompt": "garden bench, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "bench_timber_stage2",
+        "sheet": "timber",
+        "frame": 1,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "garden bench, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "bench_timber_stage3",
+        "sheet": "timber",
+        "frame": 1,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "garden bench, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "bench_moss_stage1",
+        "sheet": "moss",
+        "frame": 11,
+        "prompt": "garden bench, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "bench_moss_stage2",
+        "sheet": "moss",
+        "frame": 11,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "garden bench, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "bench_moss_stage3",
+        "sheet": "moss",
+        "frame": 11,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "garden bench, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "cow_timber_stage1",
+        "sheet": "timber",
+        "frame": 2,
+        "prompt": "dairy cow shed with milk churn, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "cow_timber_stage2",
+        "sheet": "timber",
+        "frame": 2,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "dairy cow shed with milk churn, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "cow_timber_stage3",
+        "sheet": "timber",
+        "frame": 2,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "dairy cow shed with milk churn, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "cow_moss_stage1",
+        "sheet": "moss",
+        "frame": 12,
+        "prompt": "dairy cow shed with milk churn, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "cow_moss_stage2",
+        "sheet": "moss",
+        "frame": 12,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "dairy cow shed with milk churn, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "cow_moss_stage3",
+        "sheet": "moss",
+        "frame": 12,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "dairy cow shed with milk churn, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "cow_snow_stage1",
+        "sheet": "snow",
+        "frame": 12,
+        "prompt": "dairy cow shed with milk churn, gingerbread, snow and candy, starter"
+      },
+      {
+        "id": "cow_snow_stage2",
+        "sheet": "snow",
+        "frame": 12,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "dairy cow shed with milk churn, gingerbread, snow and candy, improved garden, picket fence"
+      },
+      {
+        "id": "cow_snow_stage3",
+        "sheet": "snow",
+        "frame": 12,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "dairy cow shed with milk churn, gingerbread, snow and candy, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "goat_timber_stage1",
+        "sheet": "timber",
+        "frame": 3,
+        "prompt": "small goat byre on rocky slope, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "goat_timber_stage2",
+        "sheet": "timber",
+        "frame": 3,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "small goat byre on rocky slope, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "goat_timber_stage3",
+        "sheet": "timber",
+        "frame": 3,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "small goat byre on rocky slope, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "goat_moss_stage1",
+        "sheet": "moss",
+        "frame": 13,
+        "prompt": "small goat byre on rocky slope, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "goat_moss_stage2",
+        "sheet": "moss",
+        "frame": 13,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "small goat byre on rocky slope, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "goat_moss_stage3",
+        "sheet": "moss",
+        "frame": 13,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "small goat byre on rocky slope, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "pond_timber_stage1",
+        "sheet": "timber",
+        "frame": 4,
+        "prompt": "little duck pond with reeds, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "pond_timber_stage2",
+        "sheet": "timber",
+        "frame": 4,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "little duck pond with reeds, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "pond_timber_stage3",
+        "sheet": "timber",
+        "frame": 4,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "little duck pond with reeds, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "pond_moss_stage1",
+        "sheet": "moss",
+        "frame": 14,
+        "prompt": "little duck pond with reeds, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "pond_moss_stage2",
+        "sheet": "moss",
+        "frame": 14,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "little duck pond with reeds, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "pond_moss_stage3",
+        "sheet": "moss",
+        "frame": 14,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "little duck pond with reeds, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "horse_timber_stage1",
+        "sheet": "timber",
+        "frame": 5,
+        "prompt": "horse stable with horseshoe, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "horse_timber_stage2",
+        "sheet": "timber",
+        "frame": 5,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "horse stable with horseshoe, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "horse_timber_stage3",
+        "sheet": "timber",
+        "frame": 5,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "horse stable with horseshoe, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "horse_moss_stage1",
+        "sheet": "moss",
+        "frame": 15,
+        "prompt": "horse stable with horseshoe, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "horse_moss_stage2",
+        "sheet": "moss",
+        "frame": 15,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "horse stable with horseshoe, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "horse_moss_stage3",
+        "sheet": "moss",
+        "frame": 15,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "horse stable with horseshoe, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "bakery_timber_stage1",
+        "sheet": "timber",
+        "frame": 6,
+        "prompt": "bakery with bread basket, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "bakery_timber_stage2",
+        "sheet": "timber",
+        "frame": 6,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "bakery with bread basket, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "bakery_timber_stage3",
+        "sheet": "timber",
+        "frame": 6,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "bakery with bread basket, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "bakery_moss_stage1",
+        "sheet": "snow",
+        "frame": 0,
+        "prompt": "bakery with bread basket, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "bakery_moss_stage2",
+        "sheet": "snow",
+        "frame": 0,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "bakery with bread basket, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "bakery_moss_stage3",
+        "sheet": "snow",
+        "frame": 0,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "bakery with bread basket, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "bakery_snow_stage1",
+        "sheet": "snow",
+        "frame": 13,
+        "prompt": "bakery with bread basket, gingerbread, snow and candy, starter"
+      },
+      {
+        "id": "bakery_snow_stage2",
+        "sheet": "snow",
+        "frame": 13,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "bakery with bread basket, gingerbread, snow and candy, improved garden, picket fence"
+      },
+      {
+        "id": "bakery_snow_stage3",
+        "sheet": "snow",
+        "frame": 13,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "bakery with bread basket, gingerbread, snow and candy, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "dairy_timber_stage1",
+        "sheet": "timber",
+        "frame": 7,
+        "prompt": "cheese dairy with yellow wheel of cheese, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "dairy_timber_stage2",
+        "sheet": "timber",
+        "frame": 7,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "cheese dairy with yellow wheel of cheese, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "dairy_timber_stage3",
+        "sheet": "timber",
+        "frame": 7,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "cheese dairy with yellow wheel of cheese, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "dairy_moss_stage1",
+        "sheet": "snow",
+        "frame": 1,
+        "prompt": "cheese dairy with yellow wheel of cheese, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "dairy_moss_stage2",
+        "sheet": "snow",
+        "frame": 1,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "cheese dairy with yellow wheel of cheese, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "dairy_moss_stage3",
+        "sheet": "snow",
+        "frame": 1,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "cheese dairy with yellow wheel of cheese, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "kitchen_timber_stage1",
+        "sheet": "timber",
+        "frame": 8,
+        "prompt": "smokehouse kitchen with brick oven, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "kitchen_timber_stage2",
+        "sheet": "timber",
+        "frame": 8,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "smokehouse kitchen with brick oven, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "kitchen_timber_stage3",
+        "sheet": "timber",
+        "frame": 8,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "smokehouse kitchen with brick oven, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "kitchen_moss_stage1",
+        "sheet": "snow",
+        "frame": 2,
+        "prompt": "smokehouse kitchen with brick oven, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "kitchen_moss_stage2",
+        "sheet": "snow",
+        "frame": 2,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "smokehouse kitchen with brick oven, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "kitchen_moss_stage3",
+        "sheet": "snow",
+        "frame": 2,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "smokehouse kitchen with brick oven, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "lights_timber_stage1",
+        "sheet": "timber",
+        "frame": 9,
+        "prompt": "group of tall lit street lanterns, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "lights_timber_stage2",
+        "sheet": "timber",
+        "frame": 9,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "group of tall lit street lanterns, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "lights_timber_stage3",
+        "sheet": "timber",
+        "frame": 9,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "group of tall lit street lanterns, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "lights_moss_stage1",
+        "sheet": "snow",
+        "frame": 3,
+        "prompt": "group of tall lit street lanterns, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "lights_moss_stage2",
+        "sheet": "snow",
+        "frame": 3,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "group of tall lit street lanterns, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "lights_moss_stage3",
+        "sheet": "snow",
+        "frame": 3,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "group of tall lit street lanterns, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "bridge_timber_stage1",
+        "sheet": "timber",
+        "frame": 10,
+        "prompt": "small arched footbridge, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "bridge_timber_stage2",
+        "sheet": "timber",
+        "frame": 10,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "small arched footbridge, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "bridge_timber_stage3",
+        "sheet": "timber",
+        "frame": 10,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "small arched footbridge, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "bridge_moss_stage1",
+        "sheet": "snow",
+        "frame": 4,
+        "prompt": "small arched footbridge, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "bridge_moss_stage2",
+        "sheet": "snow",
+        "frame": 4,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "small arched footbridge, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "bridge_moss_stage3",
+        "sheet": "snow",
+        "frame": 4,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "small arched footbridge, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "flowers_timber_stage1",
+        "sheet": "timber",
+        "frame": 11,
+        "prompt": "huge bed of pink flowers, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "flowers_timber_stage2",
+        "sheet": "timber",
+        "frame": 11,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "huge bed of pink flowers, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "flowers_timber_stage3",
+        "sheet": "timber",
+        "frame": 11,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "huge bed of pink flowers, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "flowers_moss_stage1",
+        "sheet": "snow",
+        "frame": 5,
+        "prompt": "huge bed of pink flowers, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "flowers_moss_stage2",
+        "sheet": "snow",
+        "frame": 5,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "huge bed of pink flowers, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "flowers_moss_stage3",
+        "sheet": "snow",
+        "frame": 5,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "huge bed of pink flowers, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "scare_timber_stage1",
+        "sheet": "timber",
+        "frame": 12,
+        "prompt": "friendly stuffed scarecrow in straw hat, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "scare_timber_stage2",
+        "sheet": "timber",
+        "frame": 12,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "friendly stuffed scarecrow in straw hat, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "scare_timber_stage3",
+        "sheet": "timber",
+        "frame": 12,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "friendly stuffed scarecrow in straw hat, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "scare_moss_stage1",
+        "sheet": "snow",
+        "frame": 6,
+        "prompt": "friendly stuffed scarecrow in straw hat, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "scare_moss_stage2",
+        "sheet": "snow",
+        "frame": 6,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "friendly stuffed scarecrow in straw hat, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "scare_moss_stage3",
+        "sheet": "snow",
+        "frame": 6,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "friendly stuffed scarecrow in straw hat, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "swing_timber_stage1",
+        "sheet": "timber",
+        "frame": 13,
+        "prompt": "flowered swing hanging from wooden arch, rustic wood and terracotta, starter"
+      },
+      {
+        "id": "swing_timber_stage2",
+        "sheet": "timber",
+        "frame": 13,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "flowered swing hanging from wooden arch, rustic wood and terracotta, improved garden, picket fence"
+      },
+      {
+        "id": "swing_timber_stage3",
+        "sheet": "timber",
+        "frame": 13,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "flowered swing hanging from wooden arch, rustic wood and terracotta, lanterns and rose stone wall, masterwork"
+      },
+      {
+        "id": "swing_moss_stage1",
+        "sheet": "snow",
+        "frame": 7,
+        "prompt": "flowered swing hanging from wooden arch, forest mushrooms, tall moss roof and crystals, starter"
+      },
+      {
+        "id": "swing_moss_stage2",
+        "sheet": "snow",
+        "frame": 7,
+        "decor": [
+          "timber",
+          14
+        ],
+        "prompt": "flowered swing hanging from wooden arch, forest mushrooms, tall moss roof and crystals, improved garden, picket fence"
+      },
+      {
+        "id": "swing_moss_stage3",
+        "sheet": "snow",
+        "frame": 7,
+        "decor": [
+          "timber",
+          15
+        ],
+        "prompt": "flowered swing hanging from wooden arch, forest mushrooms, tall moss roof and crystals, lanterns and rose stone wall, masterwork"
+      }
+    ],
+    "plan": {
+      "buildings": 24,
+      "designs": 54,
+      "stages": 162,
+      "breeds": 20,
+      "cutouts": 40,
+      "backgrounds": 6,
+      "newSheets": 13,
+      "estimatedWebPMiB": 7
+    }
+  },
+  {
+    "id": "moss",
+    "file": "public/assets/art/moss.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "garden cottage with chimney · round stone water well with hanging bucket · red apple tree · big grain barn with X doors · old windmill with four large sails · chicken coop with ramp and nest · vegetable beds full of carrots · beehive on a stand · glass greenhouse · round sheepfold with hay · small bird feeder on a pole · garden bench · dairy cow shed with milk churn · small goat byre on rocky slope · little duck pond with reeds · horse stable with horseshoe",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Miniature enchanted forest buildings in 3/4 isometric top view, gnarled tree-trunk walls, tall asymmetrical green moss-covered conical roofs, mushrooms and small teal glowing crystals. No people or animals. ROW 1 left to right: garden cottage with chimney; round stone water well with hanging bucket; red apple tree; big grain barn with X doors. ROW 2 left to right: old windmill with four large sails; chicken coop with ramp and nest; vegetable beds full of carrots; beehive on a stand. ROW 3 left to right: glass greenhouse; round sheepfold with hay; small bird feeder on a pole; garden bench. ROW 4 left to right: dairy cow shed with milk churn; small goat byre on rocky slope; little duck pond with reeds; horse stable with horseshoe.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "moss_0",
+        "frame": 0,
+        "name": "garden cottage with chimney"
+      },
+      {
+        "id": "moss_1",
+        "frame": 1,
+        "name": "round stone water well with hanging bucket"
+      },
+      {
+        "id": "moss_2",
+        "frame": 2,
+        "name": "red apple tree"
+      },
+      {
+        "id": "moss_3",
+        "frame": 3,
+        "name": "big grain barn with X doors"
+      },
+      {
+        "id": "moss_4",
+        "frame": 4,
+        "name": "old windmill with four large sails"
+      },
+      {
+        "id": "moss_5",
+        "frame": 5,
+        "name": "chicken coop with ramp and nest"
+      },
+      {
+        "id": "moss_6",
+        "frame": 6,
+        "name": "vegetable beds full of carrots"
+      },
+      {
+        "id": "moss_7",
+        "frame": 7,
+        "name": "beehive on a stand"
+      },
+      {
+        "id": "moss_8",
+        "frame": 8,
+        "name": "glass greenhouse"
+      },
+      {
+        "id": "moss_9",
+        "frame": 9,
+        "name": "round sheepfold with hay"
+      },
+      {
+        "id": "moss_10",
+        "frame": 10,
+        "name": "small bird feeder on a pole"
+      },
+      {
+        "id": "moss_11",
+        "frame": 11,
+        "name": "garden bench"
+      },
+      {
+        "id": "moss_12",
+        "frame": 12,
+        "name": "dairy cow shed with milk churn"
+      },
+      {
+        "id": "moss_13",
+        "frame": 13,
+        "name": "small goat byre on rocky slope"
+      },
+      {
+        "id": "moss_14",
+        "frame": 14,
+        "name": "little duck pond with reeds"
+      },
+      {
+        "id": "moss_15",
+        "frame": 15,
+        "name": "horse stable with horseshoe"
+      }
+    ]
+  },
+  {
+    "id": "snow",
+    "file": "public/assets/art/snow.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "bakery with bread basket · cheese dairy with yellow wheel of cheese · smokehouse kitchen with brick oven · group of tall lit street lanterns · small arched footbridge · huge bed of pink flowers · friendly stuffed scarecrow in straw hat · flowered swing hanging from wooden arch · SNOWY GINGERBREAD WINTER garden cottage with chimney · SNOWY GINGERBREAD WINTER big grain barn with X doors · SNOWY GINGERBREAD WINTER old windmill with four large sails · SNOWY GINGERBREAD WINTER chicken coop with ramp and nest · SNOWY GINGERBREAD WINTER dairy cow shed with milk churn · SNOWY GINGERBREAD WINTER bakery with bread basket · golden spinning wheel with 4 bright cream windmill blades hub at center · small isolated puff of curling pearly steam",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Miniatures viewed in 3/4 isometric top view. Rows 1 and 2 enchanted forest with green moss-covered curved timber, mushrooms and teal crystals. Row 3 and first two in row 4 are completely different snow-covered gingerbread houses with high white icing roofs, red candies and golden ornaments. No animals, no people. ROW 1 left to right: bakery with bread basket; cheese dairy with yellow wheel of cheese; smokehouse kitchen with brick oven; group of tall lit street lanterns. ROW 2 left to right: small arched footbridge; huge bed of pink flowers; friendly stuffed scarecrow in straw hat; flowered swing hanging from wooden arch. ROW 3 left to right: SNOWY GINGERBREAD WINTER garden cottage with chimney; SNOWY GINGERBREAD WINTER big grain barn with X doors; SNOWY GINGERBREAD WINTER old windmill with four large sails; SNOWY GINGERBREAD WINTER chicken coop with ramp and nest. ROW 4 left to right: SNOWY GINGERBREAD WINTER dairy cow shed with milk churn; SNOWY GINGERBREAD WINTER bakery with bread basket; golden spinning wheel with 4 bright cream windmill blades hub at center; small isolated puff of curling pearly steam.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "snow_0",
+        "frame": 0,
+        "name": "bakery with bread basket"
+      },
+      {
+        "id": "snow_1",
+        "frame": 1,
+        "name": "cheese dairy with yellow wheel of cheese"
+      },
+      {
+        "id": "snow_2",
+        "frame": 2,
+        "name": "smokehouse kitchen with brick oven"
+      },
+      {
+        "id": "snow_3",
+        "frame": 3,
+        "name": "group of tall lit street lanterns"
+      },
+      {
+        "id": "snow_4",
+        "frame": 4,
+        "name": "small arched footbridge"
+      },
+      {
+        "id": "snow_5",
+        "frame": 5,
+        "name": "huge bed of pink flowers"
+      },
+      {
+        "id": "snow_6",
+        "frame": 6,
+        "name": "friendly stuffed scarecrow in straw hat"
+      },
+      {
+        "id": "snow_7",
+        "frame": 7,
+        "name": "flowered swing hanging from wooden arch"
+      },
+      {
+        "id": "snow_8",
+        "frame": 8,
+        "name": "SNOWY GINGERBREAD WINTER garden cottage with chimney"
+      },
+      {
+        "id": "snow_9",
+        "frame": 9,
+        "name": "SNOWY GINGERBREAD WINTER big grain barn with X doors"
+      },
+      {
+        "id": "snow_10",
+        "frame": 10,
+        "name": "SNOWY GINGERBREAD WINTER old windmill with four large sails"
+      },
+      {
+        "id": "snow_11",
+        "frame": 11,
+        "name": "SNOWY GINGERBREAD WINTER chicken coop with ramp and nest"
+      },
+      {
+        "id": "snow_12",
+        "frame": 12,
+        "name": "SNOWY GINGERBREAD WINTER dairy cow shed with milk churn"
+      },
+      {
+        "id": "snow_13",
+        "frame": 13,
+        "name": "SNOWY GINGERBREAD WINTER bakery with bread basket"
+      },
+      {
+        "id": "snow_14",
+        "frame": 14,
+        "name": "golden spinning wheel with 4 bright cream windmill blades hub at center"
+      },
+      {
+        "id": "snow_15",
+        "frame": 15,
+        "name": "small isolated puff of curling pearly steam"
+      }
+    ]
+  },
+  {
+    "id": "pets0",
+    "file": "public/assets/art/pets0.webp",
+    "size": [
+      576,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "large plump golden brown chicken HEAD ONLY including ears, face, no neck · matching plump golden brown chicken BODY ONLY without head, feet and tail included · large speckled black and white calico hen HEAD ONLY including ears, face, no neck · matching speckled black and white calico hen BODY ONLY without head, feet and tail included · large fluffy pure white silky chicken with feather crest HEAD ONLY including ears, face, no neck · matching fluffy pure white silky chicken with feather crest BODY ONLY without head, feet and tail included · large black and white spotted dairy cow HEAD ONLY including ears, face, no neck · matching black and white spotted dairy cow BODY ONLY without head, feet and tail included",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 2 columns and 4 rows of 8 isolated objects. TALL portrait 1:2. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Charming extremely cute chibi baby-animal puppets for modular animation, big sparkling eyes, adorable friendly smiles. Each row is ONE animal split into a face icon on the LEFT and a separate matching short plump body in standing pose with stubby legs in the RIGHT column. Both face nearly straight to viewer, slight turn left. Head completely separate from torso. In the right column a rounded toy torso with tiny feet, shoulders and tail, no facial features. No collars, no clothing, no scenery. ROW 1 left to right: large plump golden brown chicken HEAD ONLY including ears, face, no neck; matching plump golden brown chicken BODY ONLY without head, feet and tail included. ROW 2 left to right: large speckled black and white calico hen HEAD ONLY including ears, face, no neck; matching speckled black and white calico hen BODY ONLY without head, feet and tail included. ROW 3 left to right: large fluffy pure white silky chicken with feather crest HEAD ONLY including ears, face, no neck; matching fluffy pure white silky chicken with feather crest BODY ONLY without head, feet and tail included. ROW 4 left to right: large black and white spotted dairy cow HEAD ONLY including ears, face, no neck; matching black and white spotted dairy cow BODY ONLY without head, feet and tail included.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "hen_head",
+        "frame": 0
+      },
+      {
+        "id": "hen_body",
+        "frame": 1
+      },
+      {
+        "id": "spotted_head",
+        "frame": 2
+      },
+      {
+        "id": "spotted_body",
+        "frame": 3
+      },
+      {
+        "id": "henSilk_head",
+        "frame": 4
+      },
+      {
+        "id": "henSilk_body",
+        "frame": 5
+      },
+      {
+        "id": "cow_head",
+        "frame": 6
+      },
+      {
+        "id": "cow_body",
+        "frame": 7
+      }
+    ]
+  },
+  {
+    "id": "pets1",
+    "file": "public/assets/art/pets1.webp",
+    "size": [
+      576,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "large ginger jersey cow with cream patches HEAD ONLY including ears, face, no neck · matching ginger jersey cow with cream patches BODY ONLY without head, feet and tail included · large bluish dark navy enchanted cow with golden crescent on forehead HEAD ONLY including ears, face, no neck · matching bluish dark navy enchanted cow with golden crescent on forehead BODY ONLY without head, feet and tail included · large fluffy white sheep HEAD ONLY including ears, face, no neck · matching fluffy white sheep BODY ONLY without head, feet and tail included · large fluffy charcoal mountain sheep with curly horns HEAD ONLY including ears, face, no neck · matching fluffy charcoal mountain sheep with curly horns BODY ONLY without head, feet and tail included",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 2 columns and 4 rows of 8 isolated objects. TALL portrait 1:2. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Charming extremely cute chibi baby-animal puppets for modular animation, big sparkling eyes, adorable friendly smiles. Each row is ONE animal split into a face icon on the LEFT and a separate matching short plump body in standing pose with stubby legs in the RIGHT column. Both face nearly straight to viewer, slight turn left. Head completely separate from torso. In the right column a rounded toy torso with tiny feet, shoulders and tail, no facial features. No collars, no clothing, no scenery. ROW 1 left to right: large ginger jersey cow with cream patches HEAD ONLY including ears, face, no neck; matching ginger jersey cow with cream patches BODY ONLY without head, feet and tail included. ROW 2 left to right: large bluish dark navy enchanted cow with golden crescent on forehead HEAD ONLY including ears, face, no neck; matching bluish dark navy enchanted cow with golden crescent on forehead BODY ONLY without head, feet and tail included. ROW 3 left to right: large fluffy white sheep HEAD ONLY including ears, face, no neck; matching fluffy white sheep BODY ONLY without head, feet and tail included. ROW 4 left to right: large fluffy charcoal mountain sheep with curly horns HEAD ONLY including ears, face, no neck; matching fluffy charcoal mountain sheep with curly horns BODY ONLY without head, feet and tail included.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "cowCream_head",
+        "frame": 0
+      },
+      {
+        "id": "cowCream_body",
+        "frame": 1
+      },
+      {
+        "id": "cowMoon_head",
+        "frame": 2
+      },
+      {
+        "id": "cowMoon_body",
+        "frame": 3
+      },
+      {
+        "id": "sheep_head",
+        "frame": 4
+      },
+      {
+        "id": "sheep_body",
+        "frame": 5
+      },
+      {
+        "id": "sheepGrey_head",
+        "frame": 6
+      },
+      {
+        "id": "sheepGrey_body",
+        "frame": 7
+      }
+    ]
+  },
+  {
+    "id": "pets2",
+    "file": "public/assets/art/pets2.webp",
+    "size": [
+      576,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "large white goat with tan horns HEAD ONLY including ears, face, no neck · matching white goat with tan horns BODY ONLY without head, feet and tail included · large chocolate brown floppy-eared goat HEAD ONLY including ears, face, no neck · matching chocolate brown floppy-eared goat BODY ONLY without head, feet and tail included · large plump golden honey bee with stripes and two light wings HEAD ONLY including ears, face, no neck · matching plump golden honey bee with stripes and two light wings BODY ONLY without head, feet and tail included · large plump blue violet striped magic bee with wings HEAD ONLY including ears, face, no neck · matching plump blue violet striped magic bee with wings BODY ONLY without head, feet and tail included",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 2 columns and 4 rows of 8 isolated objects. TALL portrait 1:2. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Charming extremely cute chibi baby-animal puppets for modular animation, big sparkling eyes, adorable friendly smiles. Each row is ONE animal split into a face icon on the LEFT and a separate matching short plump body in standing pose with stubby legs in the RIGHT column. Both face nearly straight to viewer, slight turn left. Head completely separate from torso. In the right column a rounded toy torso with tiny feet, shoulders and tail, no facial features. No collars, no clothing, no scenery. ROW 1 left to right: large white goat with tan horns HEAD ONLY including ears, face, no neck; matching white goat with tan horns BODY ONLY without head, feet and tail included. ROW 2 left to right: large chocolate brown floppy-eared goat HEAD ONLY including ears, face, no neck; matching chocolate brown floppy-eared goat BODY ONLY without head, feet and tail included. ROW 3 left to right: large plump golden honey bee with stripes and two light wings HEAD ONLY including ears, face, no neck; matching plump golden honey bee with stripes and two light wings BODY ONLY without head, feet and tail included. ROW 4 left to right: large plump blue violet striped magic bee with wings HEAD ONLY including ears, face, no neck; matching plump blue violet striped magic bee with wings BODY ONLY without head, feet and tail included.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "goat_head",
+        "frame": 0
+      },
+      {
+        "id": "goat_body",
+        "frame": 1
+      },
+      {
+        "id": "goatBrown_head",
+        "frame": 2
+      },
+      {
+        "id": "goatBrown_body",
+        "frame": 3
+      },
+      {
+        "id": "bee_head",
+        "frame": 4
+      },
+      {
+        "id": "bee_body",
+        "frame": 5
+      },
+      {
+        "id": "beeMoon_head",
+        "frame": 6
+      },
+      {
+        "id": "beeMoon_body",
+        "frame": 7
+      }
+    ]
+  },
+  {
+    "id": "pets3",
+    "file": "public/assets/art/pets3.webp",
+    "size": [
+      576,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "large white duck with orange beak HEAD ONLY including ears, face, no neck · matching white duck with orange beak BODY ONLY without head, feet and tail included · large emerald mallard with yellow beak and cinnamon chest HEAD ONLY including ears, face, no neck · matching emerald mallard with yellow beak and cinnamon chest BODY ONLY without head, feet and tail included · large chestnut horse with dark mane HEAD ONLY including ears, face, no neck · matching chestnut horse with dark mane BODY ONLY without head, feet and tail included · large small cream pony with flaxen mane HEAD ONLY including ears, face, no neck · matching small cream pony with flaxen mane BODY ONLY without head, feet and tail included",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 2 columns and 4 rows of 8 isolated objects. TALL portrait 1:2. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Charming extremely cute chibi baby-animal puppets for modular animation, big sparkling eyes, adorable friendly smiles. Each row is ONE animal split into a face icon on the LEFT and a separate matching short plump body in standing pose with stubby legs in the RIGHT column. Both face nearly straight to viewer, slight turn left. Head completely separate from torso. In the right column a rounded toy torso with tiny feet, shoulders and tail, no facial features. No collars, no clothing, no scenery. ROW 1 left to right: large white duck with orange beak HEAD ONLY including ears, face, no neck; matching white duck with orange beak BODY ONLY without head, feet and tail included. ROW 2 left to right: large emerald mallard with yellow beak and cinnamon chest HEAD ONLY including ears, face, no neck; matching emerald mallard with yellow beak and cinnamon chest BODY ONLY without head, feet and tail included. ROW 3 left to right: large chestnut horse with dark mane HEAD ONLY including ears, face, no neck; matching chestnut horse with dark mane BODY ONLY without head, feet and tail included. ROW 4 left to right: large small cream pony with flaxen mane HEAD ONLY including ears, face, no neck; matching small cream pony with flaxen mane BODY ONLY without head, feet and tail included.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "duck_head",
+        "frame": 0
+      },
+      {
+        "id": "duck_body",
+        "frame": 1
+      },
+      {
+        "id": "duckGreen_head",
+        "frame": 2
+      },
+      {
+        "id": "duckGreen_body",
+        "frame": 3
+      },
+      {
+        "id": "horse_head",
+        "frame": 4
+      },
+      {
+        "id": "horse_body",
+        "frame": 5
+      },
+      {
+        "id": "pony_head",
+        "frame": 6
+      },
+      {
+        "id": "pony_body",
+        "frame": 7
+      }
+    ]
+  },
+  {
+    "id": "pets4",
+    "file": "public/assets/art/pets4.webp",
+    "size": [
+      576,
+      1152
+    ],
+    "transparent": true,
+    "purpose": "large orange tabby cat HEAD ONLY including ears, face, no neck · matching orange tabby cat BODY ONLY without head, feet and tail included · large midnight dark tuxedo kitten with white bib HEAD ONLY including ears, face, no neck · matching midnight dark tuxedo kitten with white bib BODY ONLY without head, feet and tail included · large cream retriever puppy HEAD ONLY including ears, face, no neck · matching cream retriever puppy BODY ONLY without head, feet and tail included · large brown floppy-eared spaniel puppy HEAD ONLY including ears, face, no neck · matching brown floppy-eared spaniel puppy BODY ONLY without head, feet and tail included",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 2 columns and 4 rows of 8 isolated objects. TALL portrait 1:2. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines. Charming extremely cute chibi baby-animal puppets for modular animation, big sparkling eyes, adorable friendly smiles. Each row is ONE animal split into a face icon on the LEFT and a separate matching short plump body in standing pose with stubby legs in the RIGHT column. Both face nearly straight to viewer, slight turn left. Head completely separate from torso. In the right column a rounded toy torso with tiny feet, shoulders and tail, no facial features. No collars, no clothing, no scenery. ROW 1 left to right: large orange tabby cat HEAD ONLY including ears, face, no neck; matching orange tabby cat BODY ONLY without head, feet and tail included. ROW 2 left to right: large midnight dark tuxedo kitten with white bib HEAD ONLY including ears, face, no neck; matching midnight dark tuxedo kitten with white bib BODY ONLY without head, feet and tail included. ROW 3 left to right: large cream retriever puppy HEAD ONLY including ears, face, no neck; matching cream retriever puppy BODY ONLY without head, feet and tail included. ROW 4 left to right: large brown floppy-eared spaniel puppy HEAD ONLY including ears, face, no neck; matching brown floppy-eared spaniel puppy BODY ONLY without head, feet and tail included.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "cat_head",
+        "frame": 0
+      },
+      {
+        "id": "cat_body",
+        "frame": 1
+      },
+      {
+        "id": "catBlack_head",
+        "frame": 2
+      },
+      {
+        "id": "catBlack_body",
+        "frame": 3
+      },
+      {
+        "id": "dog_head",
+        "frame": 4
+      },
+      {
+        "id": "dog_body",
+        "frame": 5
+      },
+      {
+        "id": "dogBrown_head",
+        "frame": 6
+      },
+      {
+        "id": "dogBrown_body",
+        "frame": 7
+      }
+    ]
+  },
+  {
+    "id": "produce",
+    "file": "public/assets/art/produce.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "wheat bundle · oats bunch · orange carrots · pumpkin · strawberries · sunflower head · bouquet of pink flowers · basket of eggs · glass milk bottle · bundle of fluffy white sheep wool · jar of honey · blue duck feather · jug of goat milk · bag of flour · scoop of grain animal feed · loaf of bread",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines.  ROW 1 left to right: wheat bundle; oats bunch; orange carrots; pumpkin. ROW 2 left to right: strawberries; sunflower head; bouquet of pink flowers; basket of eggs. ROW 3 left to right: glass milk bottle; bundle of fluffy white sheep wool; jar of honey; blue duck feather. ROW 4 left to right: jug of goat milk; bag of flour; scoop of grain animal feed; loaf of bread.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "produce_0",
+        "frame": 0,
+        "name": "wheat bundle"
+      },
+      {
+        "id": "produce_1",
+        "frame": 1,
+        "name": "oats bunch"
+      },
+      {
+        "id": "produce_2",
+        "frame": 2,
+        "name": "orange carrots"
+      },
+      {
+        "id": "produce_3",
+        "frame": 3,
+        "name": "pumpkin"
+      },
+      {
+        "id": "produce_4",
+        "frame": 4,
+        "name": "strawberries"
+      },
+      {
+        "id": "produce_5",
+        "frame": 5,
+        "name": "sunflower head"
+      },
+      {
+        "id": "produce_6",
+        "frame": 6,
+        "name": "bouquet of pink flowers"
+      },
+      {
+        "id": "produce_7",
+        "frame": 7,
+        "name": "basket of eggs"
+      },
+      {
+        "id": "produce_8",
+        "frame": 8,
+        "name": "glass milk bottle"
+      },
+      {
+        "id": "produce_9",
+        "frame": 9,
+        "name": "bundle of fluffy white sheep wool"
+      },
+      {
+        "id": "produce_10",
+        "frame": 10,
+        "name": "jar of honey"
+      },
+      {
+        "id": "produce_11",
+        "frame": 11,
+        "name": "blue duck feather"
+      },
+      {
+        "id": "produce_12",
+        "frame": 12,
+        "name": "jug of goat milk"
+      },
+      {
+        "id": "produce_13",
+        "frame": 13,
+        "name": "bag of flour"
+      },
+      {
+        "id": "produce_14",
+        "frame": 14,
+        "name": "scoop of grain animal feed"
+      },
+      {
+        "id": "produce_15",
+        "frame": 15,
+        "name": "loaf of bread"
+      }
+    ]
+  },
+  {
+    "id": "pantry",
+    "file": "public/assets/art/pantry.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "strawberry pie · wheel of cheese · bowl of white cottage cheese · honey gingerbread biscuit · vegetable stew pot · roll of woven red tartan fabric · large shiny golden egg · blue crescent cheese with stars · tiny straw sun hat · big red satin bow · leather collar with golden medallion · teal triangular kerchief · long red knitted scarf · gold cowbell with blue ribbon · wreath of pink wildflowers · festival golden crown with jewels",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines.  ROW 1 left to right: strawberry pie; wheel of cheese; bowl of white cottage cheese; honey gingerbread biscuit. ROW 2 left to right: vegetable stew pot; roll of woven red tartan fabric; large shiny golden egg; blue crescent cheese with stars. ROW 3 left to right: tiny straw sun hat; big red satin bow; leather collar with golden medallion; teal triangular kerchief. ROW 4 left to right: long red knitted scarf; gold cowbell with blue ribbon; wreath of pink wildflowers; festival golden crown with jewels.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "pantry_0",
+        "frame": 0,
+        "name": "strawberry pie"
+      },
+      {
+        "id": "pantry_1",
+        "frame": 1,
+        "name": "wheel of cheese"
+      },
+      {
+        "id": "pantry_2",
+        "frame": 2,
+        "name": "bowl of white cottage cheese"
+      },
+      {
+        "id": "pantry_3",
+        "frame": 3,
+        "name": "honey gingerbread biscuit"
+      },
+      {
+        "id": "pantry_4",
+        "frame": 4,
+        "name": "vegetable stew pot"
+      },
+      {
+        "id": "pantry_5",
+        "frame": 5,
+        "name": "roll of woven red tartan fabric"
+      },
+      {
+        "id": "pantry_6",
+        "frame": 6,
+        "name": "large shiny golden egg"
+      },
+      {
+        "id": "pantry_7",
+        "frame": 7,
+        "name": "blue crescent cheese with stars"
+      },
+      {
+        "id": "pantry_8",
+        "frame": 8,
+        "name": "tiny straw sun hat"
+      },
+      {
+        "id": "pantry_9",
+        "frame": 9,
+        "name": "big red satin bow"
+      },
+      {
+        "id": "pantry_10",
+        "frame": 10,
+        "name": "leather collar with golden medallion"
+      },
+      {
+        "id": "pantry_11",
+        "frame": 11,
+        "name": "teal triangular kerchief"
+      },
+      {
+        "id": "pantry_12",
+        "frame": 12,
+        "name": "long red knitted scarf"
+      },
+      {
+        "id": "pantry_13",
+        "frame": 13,
+        "name": "gold cowbell with blue ribbon"
+      },
+      {
+        "id": "pantry_14",
+        "frame": 14,
+        "name": "wreath of pink wildflowers"
+      },
+      {
+        "id": "pantry_15",
+        "frame": 15,
+        "name": "festival golden crown with jewels"
+      }
+    ]
+  },
+  {
+    "id": "life",
+    "file": "public/assets/art/life.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "cute tiny hedgehog · wise baby owl · orange squirrel · cute spotted fawn · butterfly fairy · small wooden handbrush · ball of red yarn · colorful rubber ball · cluster of soap bubbles · pair of apple blossom petals · sparkling firefly · small wooden wheelbarrow · big round pocket watch · ellipse of golden sparkles forming a ring · large friendly pointing white glove with extended index finger · open storybook with gold border",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines.  ROW 1 left to right: cute tiny hedgehog; wise baby owl; orange squirrel; cute spotted fawn. ROW 2 left to right: butterfly fairy; small wooden handbrush; ball of red yarn; colorful rubber ball. ROW 3 left to right: cluster of soap bubbles; pair of apple blossom petals; sparkling firefly; small wooden wheelbarrow. ROW 4 left to right: big round pocket watch; ellipse of golden sparkles forming a ring; large friendly pointing white glove with extended index finger; open storybook with gold border.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "life_0",
+        "frame": 0,
+        "name": "cute tiny hedgehog"
+      },
+      {
+        "id": "life_1",
+        "frame": 1,
+        "name": "wise baby owl"
+      },
+      {
+        "id": "life_2",
+        "frame": 2,
+        "name": "orange squirrel"
+      },
+      {
+        "id": "life_3",
+        "frame": 3,
+        "name": "cute spotted fawn"
+      },
+      {
+        "id": "life_4",
+        "frame": 4,
+        "name": "butterfly fairy"
+      },
+      {
+        "id": "life_5",
+        "frame": 5,
+        "name": "small wooden handbrush"
+      },
+      {
+        "id": "life_6",
+        "frame": 6,
+        "name": "ball of red yarn"
+      },
+      {
+        "id": "life_7",
+        "frame": 7,
+        "name": "colorful rubber ball"
+      },
+      {
+        "id": "life_8",
+        "frame": 8,
+        "name": "cluster of soap bubbles"
+      },
+      {
+        "id": "life_9",
+        "frame": 9,
+        "name": "pair of apple blossom petals"
+      },
+      {
+        "id": "life_10",
+        "frame": 10,
+        "name": "sparkling firefly"
+      },
+      {
+        "id": "life_11",
+        "frame": 11,
+        "name": "small wooden wheelbarrow"
+      },
+      {
+        "id": "life_12",
+        "frame": 12,
+        "name": "big round pocket watch"
+      },
+      {
+        "id": "life_13",
+        "frame": 13,
+        "name": "ellipse of golden sparkles forming a ring"
+      },
+      {
+        "id": "life_14",
+        "frame": 14,
+        "name": "large friendly pointing white glove with extended index finger"
+      },
+      {
+        "id": "life_15",
+        "frame": 15,
+        "name": "open storybook with gold border"
+      }
+    ]
+  },
+  {
+    "id": "blocks",
+    "file": "public/assets/art/blocks.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "lush clump of tangled green grass vines · translucent frozen ice cube · pair of steel chains crossed like X · white cobweb on small branches · large gray rock boulder · sticky brown mud puddle · soft lavender fog cloud · purple padlock with gold magic seal · little circular bird nest with straw · dense leafy hedge bush · spreading plant tendrils with red tip · cute large face of a green frog mouth open head only · round red cartoon bomb with lit fuse · blue swirling gust of wind · smiling green frog body with feet sitting, no head · golden key",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines.  ROW 1 left to right: lush clump of tangled green grass vines; translucent frozen ice cube; pair of steel chains crossed like X; white cobweb on small branches. ROW 2 left to right: large gray rock boulder; sticky brown mud puddle; soft lavender fog cloud; purple padlock with gold magic seal. ROW 3 left to right: little circular bird nest with straw; dense leafy hedge bush; spreading plant tendrils with red tip; cute large face of a green frog mouth open head only. ROW 4 left to right: round red cartoon bomb with lit fuse; blue swirling gust of wind; smiling green frog body with feet sitting, no head; golden key.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "blocks_0",
+        "frame": 0,
+        "name": "lush clump of tangled green grass vines"
+      },
+      {
+        "id": "blocks_1",
+        "frame": 1,
+        "name": "translucent frozen ice cube"
+      },
+      {
+        "id": "blocks_2",
+        "frame": 2,
+        "name": "pair of steel chains crossed like X"
+      },
+      {
+        "id": "blocks_3",
+        "frame": 3,
+        "name": "white cobweb on small branches"
+      },
+      {
+        "id": "blocks_4",
+        "frame": 4,
+        "name": "large gray rock boulder"
+      },
+      {
+        "id": "blocks_5",
+        "frame": 5,
+        "name": "sticky brown mud puddle"
+      },
+      {
+        "id": "blocks_6",
+        "frame": 6,
+        "name": "soft lavender fog cloud"
+      },
+      {
+        "id": "blocks_7",
+        "frame": 7,
+        "name": "purple padlock with gold magic seal"
+      },
+      {
+        "id": "blocks_8",
+        "frame": 8,
+        "name": "little circular bird nest with straw"
+      },
+      {
+        "id": "blocks_9",
+        "frame": 9,
+        "name": "dense leafy hedge bush"
+      },
+      {
+        "id": "blocks_10",
+        "frame": 10,
+        "name": "spreading plant tendrils with red tip"
+      },
+      {
+        "id": "blocks_11",
+        "frame": 11,
+        "name": "cute large face of a green frog mouth open head only"
+      },
+      {
+        "id": "blocks_12",
+        "frame": 12,
+        "name": "round red cartoon bomb with lit fuse"
+      },
+      {
+        "id": "blocks_13",
+        "frame": 13,
+        "name": "blue swirling gust of wind"
+      },
+      {
+        "id": "blocks_14",
+        "frame": 14,
+        "name": "smiling green frog body with feet sitting, no head"
+      },
+      {
+        "id": "blocks_15",
+        "frame": 15,
+        "name": "golden key"
+      }
+    ]
+  },
+  {
+    "id": "riddles",
+    "file": "public/assets/art/riddles.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "transparent": true,
+    "purpose": "small locked treasure chest · fluffy baby squirrel · glowing paper lantern · bright blue stream of water · large smooth gold rune stone with swirl · friendly magical blue guardian spirit face only · shimmering blue floating spirit body without head · magical violet portal · spring trampoline · wooden conveyor belt with golden arrow · blue lifting platform with arrows · two crossed flags · wooden shield with bronze rim · small wooden mallet · ruby medal with wings · pearl crescent moon",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. TRANSPARENT SPRITE SHEET, 4 columns and 4 rows of 16 isolated objects. SQUARE 1:1. Regular invisible equal-sized square cells. Each item centered inside its own cell with generous fully transparent gutters on all sides, NO overlap, no crop, no drop shadows, no frames, NO grid lines.  ROW 1 left to right: small locked treasure chest; fluffy baby squirrel; glowing paper lantern; bright blue stream of water. ROW 2 left to right: large smooth gold rune stone with swirl; friendly magical blue guardian spirit face only; shimmering blue floating spirit body without head; magical violet portal. ROW 3 left to right: spring trampoline; wooden conveyor belt with golden arrow; blue lifting platform with arrows; two crossed flags. ROW 4 left to right: wooden shield with bronze rim; small wooden mallet; ruby medal with wings; pearl crescent moon.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": [
+      {
+        "id": "riddles_0",
+        "frame": 0,
+        "name": "small locked treasure chest"
+      },
+      {
+        "id": "riddles_1",
+        "frame": 1,
+        "name": "fluffy baby squirrel"
+      },
+      {
+        "id": "riddles_2",
+        "frame": 2,
+        "name": "glowing paper lantern"
+      },
+      {
+        "id": "riddles_3",
+        "frame": 3,
+        "name": "bright blue stream of water"
+      },
+      {
+        "id": "riddles_4",
+        "frame": 4,
+        "name": "large smooth gold rune stone with swirl"
+      },
+      {
+        "id": "riddles_5",
+        "frame": 5,
+        "name": "friendly magical blue guardian spirit face only"
+      },
+      {
+        "id": "riddles_6",
+        "frame": 6,
+        "name": "shimmering blue floating spirit body without head"
+      },
+      {
+        "id": "riddles_7",
+        "frame": 7,
+        "name": "magical violet portal"
+      },
+      {
+        "id": "riddles_8",
+        "frame": 8,
+        "name": "spring trampoline"
+      },
+      {
+        "id": "riddles_9",
+        "frame": 9,
+        "name": "wooden conveyor belt with golden arrow"
+      },
+      {
+        "id": "riddles_10",
+        "frame": 10,
+        "name": "blue lifting platform with arrows"
+      },
+      {
+        "id": "riddles_11",
+        "frame": 11,
+        "name": "two crossed flags"
+      },
+      {
+        "id": "riddles_12",
+        "frame": 12,
+        "name": "wooden shield with bronze rim"
+      },
+      {
+        "id": "riddles_13",
+        "frame": 13,
+        "name": "small wooden mallet"
+      },
+      {
+        "id": "riddles_14",
+        "frame": 14,
+        "name": "ruby medal with wings"
+      },
+      {
+        "id": "riddles_15",
+        "frame": 15,
+        "name": "pearl crescent moon"
+      }
+    ]
+  },
+  {
+    "id": "place0",
+    "file": "public/assets/art/place0.webp",
+    "size": [
+      704,
+      1408
+    ],
+    "transparent": false,
+    "purpose": "A sunlit vegetable garden with pumpkin vines and daisies",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. Horizontal landscape 3:2 edge-to-edge TRIPTYCH of THREE different portrait game backgrounds. Exactly three EQUAL vertical strips side by side, seamless edges, no margins no borders or dividers. Each vertical panel has aspect 1:2. Looking down at ground at a steep angle, a winding path running from bottom up to the top, tiny flowers and leaves framing sides only. Center 70% open clear grassy lawn for placing buildings later. Rich lush painterly pastoral landscapes, soft atmospheric depth, distant scenery restricted to upper 15 percent. No characters, no UI or writing. Left panel: A sunlit vegetable garden with pumpkin vines and daisies. Center panel: Flowering orchard with apple trees and a babbling brook. Right panel: Pond bordered by reeds, beehives and lavender flowers.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": []
+  },
+  {
+    "id": "place1",
+    "file": "public/assets/art/place1.webp",
+    "size": [
+      704,
+      1408
+    ],
+    "transparent": false,
+    "purpose": "Flowering orchard with apple trees and a babbling brook",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. Horizontal landscape 3:2 edge-to-edge TRIPTYCH of THREE different portrait game backgrounds. Exactly three EQUAL vertical strips side by side, seamless edges, no margins no borders or dividers. Each vertical panel has aspect 1:2. Looking down at ground at a steep angle, a winding path running from bottom up to the top, tiny flowers and leaves framing sides only. Center 70% open clear grassy lawn for placing buildings later. Rich lush painterly pastoral landscapes, soft atmospheric depth, distant scenery restricted to upper 15 percent. No characters, no UI or writing. Left panel: A sunlit vegetable garden with pumpkin vines and daisies. Center panel: Flowering orchard with apple trees and a babbling brook. Right panel: Pond bordered by reeds, beehives and lavender flowers.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": []
+  },
+  {
+    "id": "place2",
+    "file": "public/assets/art/place2.webp",
+    "size": [
+      704,
+      1408
+    ],
+    "transparent": false,
+    "purpose": "Pond bordered by reeds, beehives and lavender flowers",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. Horizontal landscape 3:2 edge-to-edge TRIPTYCH of THREE different portrait game backgrounds. Exactly three EQUAL vertical strips side by side, seamless edges, no margins no borders or dividers. Each vertical panel has aspect 1:2. Looking down at ground at a steep angle, a winding path running from bottom up to the top, tiny flowers and leaves framing sides only. Center 70% open clear grassy lawn for placing buildings later. Rich lush painterly pastoral landscapes, soft atmospheric depth, distant scenery restricted to upper 15 percent. No characters, no UI or writing. Left panel: A sunlit vegetable garden with pumpkin vines and daisies. Center panel: Flowering orchard with apple trees and a babbling brook. Right panel: Pond bordered by reeds, beehives and lavender flowers.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": []
+  },
+  {
+    "id": "place3",
+    "file": "public/assets/art/place3.webp",
+    "size": [
+      704,
+      1408
+    ],
+    "transparent": false,
+    "purpose": "Summer paddock dotted with fences and hay bales",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. Horizontal landscape 3:2 edge-to-edge TRIPTYCH of THREE different portrait game backgrounds. Exactly three EQUAL vertical strips side by side, seamless edges, no margins no borders or dividers. Each vertical panel has aspect 1:2. Looking down at ground at a steep angle, a winding path running from bottom up to the top, tiny flowers and leaves framing sides only. Center 70% open clear grassy lawn for placing buildings later. Rich lush painterly pastoral landscapes, soft atmospheric depth, distant scenery restricted to upper 15 percent. No characters, no UI or writing. Left panel: Summer paddock dotted with fences and hay bales. Center panel: Cozy rustic village courtyard with stone cobbles and a bakery in the far distance. Right panel: Enchanted moonlit violet woodland with glowing mushrooms and fireflies.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": []
+  },
+  {
+    "id": "place4",
+    "file": "public/assets/art/place4.webp",
+    "size": [
+      704,
+      1408
+    ],
+    "transparent": false,
+    "purpose": "Cozy rustic village courtyard with stone cobbles and a bakery in the far distance",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. Horizontal landscape 3:2 edge-to-edge TRIPTYCH of THREE different portrait game backgrounds. Exactly three EQUAL vertical strips side by side, seamless edges, no margins no borders or dividers. Each vertical panel has aspect 1:2. Looking down at ground at a steep angle, a winding path running from bottom up to the top, tiny flowers and leaves framing sides only. Center 70% open clear grassy lawn for placing buildings later. Rich lush painterly pastoral landscapes, soft atmospheric depth, distant scenery restricted to upper 15 percent. No characters, no UI or writing. Left panel: Summer paddock dotted with fences and hay bales. Center panel: Cozy rustic village courtyard with stone cobbles and a bakery in the far distance. Right panel: Enchanted moonlit violet woodland with glowing mushrooms and fireflies.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": []
+  },
+  {
+    "id": "place5",
+    "file": "public/assets/art/place5.webp",
+    "size": [
+      704,
+      1408
+    ],
+    "transparent": false,
+    "purpose": "Enchanted moonlit violet woodland with glowing mushrooms and fireflies",
+    "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. Horizontal landscape 3:2 edge-to-edge TRIPTYCH of THREE different portrait game backgrounds. Exactly three EQUAL vertical strips side by side, seamless edges, no margins no borders or dividers. Each vertical panel has aspect 1:2. Looking down at ground at a steep angle, a winding path running from bottom up to the top, tiny flowers and leaves framing sides only. Center 70% open clear grassy lawn for placing buildings later. Rich lush painterly pastoral landscapes, soft atmospheric depth, distant scenery restricted to upper 15 percent. No characters, no UI or writing. Left panel: Summer paddock dotted with fences and hay bales. Center panel: Cozy rustic village courtyard with stone cobbles and a bakery in the far distance. Right panel: Enchanted moonlit violet woodland with glowing mushrooms and fireflies.",
+    "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
+    "frames": []
   }
 ]
