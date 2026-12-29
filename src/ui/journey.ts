@@ -11,7 +11,7 @@ import type { Level } from '../core/levels'
 import { power, selectable } from '../core/round'
 import type { Save } from '../core/save'
 import { format } from '../core/templates'
-import { button, friends, gem, icon, panel, roundButton, wallet } from './components'
+import { button, friends, gem,toolIcon, icon, panel, roundButton, wallet } from './components'
 import { backdrop, bonusLine } from './farm'
 import { frame, pad } from './farmArt'
 import { goal, label, lesson } from './guide'
@@ -43,7 +43,7 @@ export function menu(p:Save,report:string) {
 export function ready(p:Save,l:Level,kit:Tool[],easy:boolean,fresh:boolean) {
   const n=l.number,bonus=bonuses(p,n)
   const canHelp=p.lostAt===n&&p.failures>=journey.helpAt
-  const list=selectable(p).map(k=>button('kit-'+k,`<span class="sr">${toolNames[k]} · ${kit.includes(k)?t.on:t.off}</span>`+gem(toolsConfig[k].image)+(p.inventory[k]+bonus[k]),
+  const list=selectable(p).map(k=>button('kit-'+k,`<span class="sr">${toolNames[k]} · ${kit.includes(k)?t.on:t.off}</span>`+toolIcon(p,k)+(p.inventory[k]+bonus[k]),
     kit.includes(k)?'green':'wood dim',p.inventory[k]+bonus[k]===0)).join('')
   return `${chapterScene(n)||friends()}${panel(`<h2>${t.zone} ${n}</h2><div class="goal">${goal(l)} × ${l.amount}</div>
     <h3>${label(l)}</h3><p>${t.left} · ${l.turns+bonus.turns+(easy?journey.helpTurns:0)}</p>
@@ -79,7 +79,7 @@ export function workshop(p:Save) {
     ${panel(`<h2>${t.shop}</h2>${tools.map(k=>{
       const cost=price[p.ranks[k]-1]
       const next=toolsConfig[k].power[p.ranks[k]]
-      return `<article><h3>${gem(toolsConfig[k].image)} ${toolNames[k]} × ${p.inventory[k]}</h3>
+      return `<article><h3>${toolIcon(p,k)} ${toolNames[k]} × ${p.inventory[k]}</h3>
         <small>${t.rank} ${p.ranks[k]} · ${toolDescription(k,power(p,k))}${next?` → ${next}`:''}</small>
         ${button('up-'+k,cost?ru.improve+' '+gem(10)+cost:t.max,'green',!cost || p.coins<cost)}</article>`
     }).join('')}<small>${t.supply}</small>`)}`

@@ -2,7 +2,7 @@ import { chapterRule } from '../config/chapters'
 import { air } from './air'
 import { summon } from '../core/nursery'
 import { size } from '../config/tuning'
-import { toolsConfig, type Tool } from '../config/economy'
+import { type Tool } from '../config/economy'
 import { toolNames,guide as g,words as t } from '../content/ru'
 import { briefing, goal, label, warning } from './guide'
 import { choice } from '../core/levels'
@@ -15,7 +15,7 @@ import { chapterImage } from './journey'
 import { frame } from './farmArt'
 import { journalEntry } from './statistics'
 import { cue } from './audio'
-import { gem, roundButton } from './components'
+import { toolIcon, roundButton } from './components'
 
 export type Prize = ReturnType<typeof collect>
 
@@ -33,7 +33,7 @@ function toolbar(r:Round,p:Save,armed:boolean) {
   return helper+r.kit.map(k=>{
     const count = p.inventory[k] + r.bonus[k] + (k==='mix' ? r.freeMix : 0)
     return `<button type="button" class="tool ${armed && k==='hammer'?'armed':''}" data-tool="${k}"
-      ${available(r,p,k)?'':'disabled'}>${gem(toolsConfig[k].image)}<b>${count}</b>${toolNames[k]}</button>`
+      ${available(r,p,k)?'':'disabled'}>${toolIcon(p,k)}<b>${count}</b>${toolNames[k]}</button>`
   }).join('')
 }
 

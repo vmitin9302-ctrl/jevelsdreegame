@@ -33,11 +33,31 @@ export class Field extends Phaser.Scene {
     const type = kind(v)
     const gem = v === Apple ? 9 : type === Rainbow ? 6 : color(v)
     const p = this.add.container(x(i),y(i))
-    p.add(this.picture('gems',gem,cell*0.84))
-    if (type === Row || type === Column) {
-      p.add(this.picture('icons',14,cell*0.8).setAngle(type===Row?0:90))
+    const idle=(node:Phaser.GameObjects.Image,angle=0)=>{
+      if(!this.reduced&&!this.director.playing)this.tweens.add(angle?
+        {targets:node,angle,duration:feel.orbit,repeat:-1}:
+        {targets:node,alpha:.46,scaleX:node.scaleX*1.13,scaleY:node.scaleY*1.08,duration:feel.breath/2,yoyo:true,repeat:-1})
     }
-    if (type === Bomb) p.add(this.picture('gems',7,cell*0.62))
+    const light=(frame:number,ratio:number)=>this.picture('glints',frame,cell*ratio)
+    if(type!==Rainbow)p.add(this.picture('gems',gem,cell*.84))
+    if(type===Row||type===Column){
+      const angle=type===Row?0:90
+      const arrow=light(4,1.1).setAngle(angle)
+      const beam=light(0,1.19).setAngle(angle)
+      p.add([beam,arrow])
+      idle(beam)
+      if(!this.reduced&&!this.director.playing)this.tweens.add({targets:arrow,scaleX:arrow.scaleX*1.14,
+        duration:feel.hint,yoyo:true,repeat:-1})
+    }else if(type===Bomb){
+      const charge=light(2,1.29)
+      p.add([charge,light(5,.78)])
+      idle(charge)
+    }else if(type===Rainbow){
+      const ring=light(7,1.18),sphere=light(6,.94)
+      p.add([sphere,ring])
+      idle(sphere)
+      idle(ring,360)
+    }
     return p
   }
 
@@ -84,9 +104,9 @@ export class Field extends Phaser.Scene {
     this.clearHint()
     this.suggest = this.time.delayedCall(delay,()=>{
       for (const i of cells) {
-        const light = this.picture('icons',15,cell*1.2).setPosition(x(i),y(i)).setDepth(4).setBlendMode(Phaser.BlendModes.ADD).setAlpha(.72)
+        const light = this.picture('icons',15,cell*1.2).setPosition(x(i),y(i)).setDepth(4).setBlendMode(Phaser.BlendModes.ADD).setAlpha(.5)
         this.rings.push(light)
-        if(!this.reduced)this.tweens.add({ targets:light, alpha:0.3, duration:feel.hint, yoyo:true, repeat:-1 })
+        if(!this.reduced)this.tweens.add({ targets:light, alpha:0.2, duration:feel.hint, yoyo:true, repeat:-1 })
       }
     })
   }

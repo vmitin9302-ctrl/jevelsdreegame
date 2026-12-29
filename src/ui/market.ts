@@ -1,10 +1,10 @@
-import { tools,toolsConfig } from '../config/economy'
+import { tools } from '../config/economy'
 import { commerce as c,decor,formulas } from '../config/market'
 import { starStep } from '../config/story'
 import { toolNames,ru } from '../content/ru'
 import { stock,giftsLeft,forgePrice } from '../core/market'
 import { stars,type Save } from '../core/save'
-import { button,gem } from './components'
+import { button,gem,toolIcon } from './components'
 import { go,frame,product } from './farmArt'
 
 export function forgeCards(p:Save){
@@ -28,6 +28,6 @@ export function market(p:Save,now:number){
       return button('buy-'+id,name+(got?' ✓':gem(10)+c.prices[i]),'wood',got||p.coins<c.prices[i])
     }).join('')}
     <h3>Подарок духу</h3><small>До понедельника осталось обменов · ${remaining}</small>
-    ${tools.map((t,i)=>button('donate-'+i,gem(toolsConfig[t].image)+toolNames[t]+gem(10)+c.donation,'wood',p.coins<c.donation||remaining<=0)).join('')}
+    ${tools.map((t,i)=>button('donate-'+i,toolIcon(p,t)+toolNames[t]+gem(10)+c.donation,'wood',p.coins<c.donation||remaining<=0)).join('')}
     </div>${button('book','В дневник')}</div>`
 }

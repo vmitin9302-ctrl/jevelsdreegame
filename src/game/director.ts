@@ -1,8 +1,9 @@
 import { feel as f } from '../config/feel'
-import { Bomb,Column,kind,Row,type Pair } from '../core/board'
+import { type Pair } from '../core/board'
 import type { Result,Step } from '../core/play'
 import { Playback } from './clock'
 import { Feedback,sound,type Ending,type Reaction } from './feedback'
+import { specials } from './specials'
 import { cell,Particles,width,x,y } from './particles'
 import { eased,fall,phase,timings,unit,type Wave } from './timing'
 import type { Field } from './view'
@@ -16,6 +17,7 @@ export class Director {
   constructor(private scene:Field){
     this.fx=new Particles(scene)
   }
+  get playing(){return !!this.clock}
   fast(){
     if(this.clock?.speed!==1)return
     this.clock.fast()
@@ -32,14 +34,6 @@ export class Director {
       right.setPosition(x(b)-dx,y(b)-dy)
     })
   }
-  private effects(s:Step,w:Wave){
-    for(const i of s.activated){
-      const k=kind(s.tiles[i])
-      if(k===Row||k===Column)this.fx.add(0,k===Row?width/2:x(i),k===Row?y(i):width/2,0,f.pop,width,cell,0,0,0,0,k===Row?0:90)
-      if(k===Bomb)this.fx.add(2,x(i),y(i),0,f.pop,cell,cell,2)
-    }
-    this.fx.burst(s,w)
-  }
   private async wave(clock:Playback,result:Result,s:Step,w:Wave,prefs:Reaction){
     const view=this.scene,cam=view.cameras.main
     view.draw({...result.board,tiles:s.tiles,ice:s.ice,field:s.field})
@@ -48,7 +42,8 @@ export class Director {
     const hazard=s.field?.hazard
     if(hazard?.kind==='frog'&&!result.board.field?.hazard)
       puppet(view,'blocks',11,14,x(hazard.at),y(hazard.at),cell,'banish',false)
-    this.effects(s,w)
+    specials(this.fx,s,w)
+    this.fx.burst(s,w)
     let hit=false,dropped=false
     await clock.play(w.length/w.rate,elapsed=>{
       const t=phase(elapsed*w.rate,w.slow),since=t-f.anticipate

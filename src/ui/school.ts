@@ -21,7 +21,7 @@ export async function practice(root:HTMLElement,p:Save,i:number,save:()=>void){
   const host=root.querySelector<HTMLElement>('#field')!
   const footer=root.querySelector<HTMLElement>('#exercise')!
   const view=await (await import('../game/view')).mount(host,document.documentElement.classList.contains('calm'))
-  root.onpointerdown=()=>{if(root.classList.contains('busy'))view.fast()}
+  root.onpointerdown=e=>{if(!host.contains(e.target as Node)&&root.classList.contains('busy'))view.fast()}
   const targets=tool?[27]:pair
   view.draw(r.board)
   view.highlight(targets)
