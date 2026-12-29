@@ -3,6 +3,8 @@ import { journey } from './config/progress'
 import { eventNumber,openEvent,closeEvent,rollover,type EventKey } from './core/challenge'
 import { calendarPanel,shareScore } from './ui/challenge'
 import { classes, practice } from './ui/school'
+import { awardGoal } from './core/collection'
+import { album } from './ui/album'
 import { market } from './ui/market'
 import { trade } from './core/market'
 import { unveil } from './core/story'
@@ -263,6 +265,14 @@ root.onclick=async event=>{
       }
       overlay(market(p,Date.now()))
       root.querySelector('.market .folio')?.scrollTo(0,y)
+      break
+    }
+    case 'album':case 'badge':case 'weekgoal':{
+      const list='.collection .folio'
+      const pos=root.querySelector(list)?.scrollTop??0
+      if(name!=='album'&&awardGoal(p,+value,name==='weekgoal')){cue('reward');save()}
+      overlay(album(p))
+      root.querySelector(list)?.scrollTo(0,pos)
       break
     }
     case 'book':overlay(journal(p));break

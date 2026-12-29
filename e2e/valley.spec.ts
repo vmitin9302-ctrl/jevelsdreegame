@@ -146,3 +146,15 @@ test('G7 · питомник, трюк и один ход от пса',async({pa
   await expect(page.locator('[data-summon]')).toBeDisabled()
   expect((await data(page)).round!.turns).toBe(t+1)
 })
+
+test('G8 · награды книги и недели',async({page})=>{
+  const p=initial()
+  p.level=151;p.tasks.total.combo=100
+  await load(page,p)
+  await tap(page,'book')
+  await tap(page,'album')
+  await expect(page.locator('.collection')).toContainText('Хранительница источника')
+  await tap(page,'badge-0')
+  await expect(page.locator('[data-do=badge-0]')).toBeDisabled()
+  expect((await data(page)).shop.owned).toContain(0)
+})

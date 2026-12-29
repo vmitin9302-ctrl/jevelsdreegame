@@ -1,3 +1,4 @@
+import { curriculum } from '../config/school'
 import { price, rewards, tools, type Tool } from '../config/economy'
 
 import { kennel,readKennel } from './nursery'
@@ -39,7 +40,7 @@ export function restore(raw:string|null): Save {
     p.coins = count(data.coins,p.coins)
     for (const [key,n] of Object.entries(data.stars ?? {}))
       if (count(+key) && +key < p.level && count(n)) p.stars[+key] = Math.min(3,count(n))
-    if(Array.isArray(data.school))p.school=[...new Set<number>(data.school.filter((n:number)=>Number.isSafeInteger(n)&&n>=0))]
+    if(Array.isArray(data.school))p.school=[...new Set<number>(data.school.filter((n:number)=>Number.isSafeInteger(n)&&n>=0&&n<curriculum.length))]
     p.garden=readGarden(data.garden)
     p.kennel=readKennel(data.kennel)
     p.shop=readShop(data.shop)

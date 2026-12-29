@@ -8,18 +8,22 @@ import { breedCount } from './pets'
 
 const counters=()=>({wins:0,feed:0,combo:0})
 export function tasks() {
-  return {total:counters(),today:counters(),day:-1,gift:false,claims:[] as number[],earned:[] as number[]}
+  return {week:-1,weekly:counters(),badges:[] as number[],paid:[] as number[],total:counters(),today:counters(),day:-1,gift:false,claims:[] as number[],earned:[] as number[]}
 }
 export function readTasks(input:ReturnType<typeof tasks>|undefined) {
   const t=mergeFields(tasks(),input)
   mergeFields(t.today,input?.today)
   mergeFields(t.total,input?.total)
+  mergeFields(t.weekly,input?.weekly)
+  for(const k of ['badges','paid'] as const)if(Array.isArray(input?.[k]))t[k]=input![k].filter(Number.isSafeInteger)
   if(Array.isArray(input?.claims))t.claims=input.claims.filter(Number.isSafeInteger)
   if(Array.isArray(input?.earned))t.earned=input.earned.filter(Number.isSafeInteger)
   return t
 }
 export function refresh(p:Save,now:number) {
   const day=Math.floor(now/rules.day)
+  const week=Math.floor((day+3)/7)
+  if(p.tasks.week<week)Object.assign(p.tasks,{week,weekly:counters(),paid:[]})
   if(p.tasks.day>=day) return false
   Object.assign(p.tasks,{day,today:counters(),claims:[],gift:false})
   return true
@@ -27,6 +31,7 @@ export function refresh(p:Save,now:number) {
 export function countTask(p:Save,k:keyof ReturnType<typeof counters>,n=1) {
   p.tasks.total[k]+=n
   p.tasks.today[k]+=n
+  p.tasks.weekly[k]+=n
 }
 export function scores(p:Save) {
   const s=p.land
