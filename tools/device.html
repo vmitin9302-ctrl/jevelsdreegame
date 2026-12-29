@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка подготовки полян</title>
+<style>body{font:18px/1.55 system-ui;background:#fff5d5;color:#462c22;max-width:34em;margin:3em auto;padding:1em}button{font:inherit;color:white;background:#26592e;padding:.6em 1em;border:0;border-radius:1em}pre{white-space:pre-wrap}</style>
+<h1>Подготовка полян</h1>
+<p>200 запросов в рабочий поток. Оставьте окно открытым. Результат останется на экране. Игра и сохранения не используются.</p>
+<button>Начать замер</button><pre role="status"></pre>
+<script type="module">
+const button=document.querySelector('button'),status=document.querySelector('pre')
+const url='WORKER_PATH'
+function generate(n,trial){
+  return new Promise((resolve,reject)=>{
+    const start=performance.now()
+    const worker=new Worker(url,{type:'module'})
+    const timer=setTimeout(()=>finish(false),15000)
+    function finish(ok){
+      clearTimeout(timer)
+      worker.terminate()
+      if(ok)resolve(performance.now()-start)
+      else reject(new Error('Ошибка подготовки поляны '+n))
+    }
+    worker.onmessage=event=>finish(!!event.data.level)
+    worker.onerror=()=>finish(false)
+    worker.postMessage({n,trial})
+  })
+}
+button.onclick=async()=>{
+  button.disabled=true
+  const times=[]
+  let frame=performance.now(),max=0,hidden=false,handle
+  function observe(){
+    const now=performance.now()
+    max=Math.max(max,now-frame)
+    frame=now
+    handle=requestAnimationFrame(observe)
+  }
+  const visibility=()=>{if(document.hidden)hidden=true}
+  document.addEventListener('visibilitychange',visibility)
+  try{
+    observe()
+    for(let i=0;i<200;i++){
+      const trial=i%20===19
+      const n=trial?(i+1)*1.5:i<30?i+1:(i*313)%10000+1
+      status.textContent=(i+1)+' / 200'
+      times.push(await generate(n,trial))
+    }
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    times.sort((a,b)=>a-b)
+    status.textContent=hidden?'Окно скрывалось, повторите замер.':[
+      'Запросов 200, в том числе 10 испытаний',
+      'p99 с запуском потока, мс · '+times[197].toFixed(1),
+      'Максимум запроса, мс · '+times[199].toFixed(1),
+      'Максимум между кадрами, мс · '+max.toFixed(1),
+      'Запросов дольше 100 мс · '+times.filter(n=>n>100).length
+    ].join('\n')
+  }catch(e){status.textContent=e.message}
+  finally{cancelAnimationFrame(handle);document.removeEventListener('visibilitychange',visibility);button.disabled=false}
+}
+</script></html>

@@ -510,3 +510,35 @@ test('запрет вибрации не теряет ход с комбинац
   const state=await stored(page)
   expect(state.level===2||state.round.turns<p.round.turns).toBe(true)
 })
+
+
+test('полная глава без подмены прогресса, хранитель и испытание',async({page})=>{
+  test.setTimeout(360_000)
+  await page.emulateMedia({reducedMotion:'reduce'})
+  await open(page)
+  async function finishBoard(n:number,trial=false){
+    const expected=generate(n,trial)
+    await click(page,'start')
+    await page.locator(field+' canvas').waitFor()
+    const {level}=(await stored(page)).round
+    expect([level.number,level.seed]).toEqual([n,expected.seed])
+    if(n===20)expect(level.design.quest).toBe('keeper')
+    for(const pair of expected.solution)await move(page,pair)
+    await expect(page.getByText('Победа!')).toBeVisible()
+  }
+  for(let n=1;n<=30;n++){
+    await click(page,'prepare')
+    await finishBoard(n)
+    const p=await stored(page)
+    expect(p.level).toBe(n+1)
+    expect(p.stars[n]).toBeGreaterThanOrEqual(1)
+  }
+  await page.reload()
+  await click(page,'levels')
+  await click(page,'page-0')
+  await click(page,'trial-30')
+  await finishBoard(30,true)
+  const result=await stored(page)
+  expect(result.level).toBe(31)
+  expect(result.land.trials).toContain(30)
+})

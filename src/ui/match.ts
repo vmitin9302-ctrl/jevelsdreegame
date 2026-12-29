@@ -141,6 +141,8 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
     } else void action(null,key)
   }
   let down:{x:number;y:number;i:number}|null=null
+  // A fast win can replace the board before the browser sends its synthetic click.
+  host.addEventListener('touchend',event=>event.preventDefault(),{passive:false})
   host.onpointerdown=e=>{
     if (busy || !e.isPrimary) return
     clear()

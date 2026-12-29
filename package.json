@@ -14,7 +14,9 @@
     "balance": "vitest run --mode balance tests/balance.test.ts --disableConsoleIntercept",
     "smoke": "playwright test",
     "soak": "node tools/soak.mjs",
-    "startup": "node tools/startup.mjs"
+    "startup": "node tools/startup.mjs",
+    "upgrade": "node tools/upgrade.mjs",
+    "device": "node tools/device.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "6.0.1",
