@@ -103,9 +103,9 @@
       640
     ],
     "transparent": true,
-    "purpose": "Титульный логотип и иконка",
-    "prompt": "Original high-end casual fantasy puzzle game Jevels Dree. Charming cozy European storybook gouache with sculpted softly rounded volumes, deliberate shape language, hand-painted sharp highlights, warm soft directional light top left, luminous jewel tones, ochre, deep pine emerald, plum, cream and brass. One compact beautiful illustrated game logotype with only the exact words “Jevels Dree”, spelled J e v e l s (with v) D r e e. Big chunky hand lettered whimsical storybook serif, upright yet playful with curved swashes. Two lines, top 'Jevels' and bottom 'Dree'. Thick ivory to golden yellow lettering with layered burnished chestnut 3D bevel extrusion and fine dark plum silhouette for readability over sky. Large sparkling emerald faceted gem, bright green foliage, a few pink wildflowers surrounding the words, antique gold flourishes. Letters dominate. No plaque, no scenery. Isolated on transparent canvas.",
-    "negative": "No watermark, labels, writing, UI text, numbers, grids, divider strokes, placeholder symbols, photorealism or copyrighted characters."
+    "purpose": "Рамка названия игры",
+    "prompt": "Create a premium fantasy mobile game title decoration with NO LETTERS and NO TEXT or text-like shapes. Transparent cutout, horizontal landscape 3:2 canvas. An airy oval wreath framing a TRANSPARENT EMPTY CENTER using a delicate curling brass and gold vine at the lower edge. Large luminous faceted emerald heart jewel in a fine gold mounting at bottom center. Short branches forming S-shaped golden flourishes carrying clusters of jewel-green apple leaves and small creamy pink apple flowers at far right and far left edges. A small second leafy sprig centered at top. Keep the entire middle huge negative space empty for two lines of future logo text. Rich fairy-tale gouache painting with dimensional sculpted forms, vivid jewel highlights, warm sunlight, clean alpha. No wood block, no shield, no people, no lettering.",
+    "negative": "No words, brand, watermark, labels, logos, text or unrelated elements."
   },
   {
     "id": "farm0",
@@ -2574,5 +2574,125 @@
     "prompt": "High end casual fantasy farming game. Cohesive sculptural storybook gouache with bright emerald, ochre, soft cream, warm copper, saturated plum. Hand-painted with sunlight from top left. Readable small icons, crisp clean silhouette with strong volume. No text, no writing, no labels, no watermarks, no panels, no scene background. Horizontal landscape 3:2 edge-to-edge TRIPTYCH of THREE different portrait game backgrounds. Exactly three EQUAL vertical strips side by side, seamless edges, no margins no borders or dividers. Each vertical panel has aspect 1:2. Looking down at ground at a steep angle, a winding path running from bottom up to the top, tiny flowers and leaves framing sides only. Center 70% open clear grassy lawn for placing buildings later. Rich lush painterly pastoral landscapes, soft atmospheric depth, distant scenery restricted to upper 15 percent. No characters, no UI or writing. Left panel: Summer paddock dotted with fences and hay bales. Center panel: Cozy rustic village courtyard with stone cobbles and a bakery in the far distance. Right panel: Enchanted moonlit violet woodland with glowing mushrooms and fireflies.",
     "negative": "No text, frame, UI labels, watermark, logos, extra limbs or cropped edges.",
     "frames": []
+  },
+  {
+    "id": "arrival",
+    "file": "public/assets/art/arrival.webp",
+    "size": [
+      865,
+      1730
+    ],
+    "transparent": false,
+    "purpose": "Пролог",
+    "prompt": "An original vertical 1:2 mobile game storybook fantasy illustration. A young gardener in broad natural straw hat with small pink apple blossoms, long brown wavy hair, ivory puff sleeves and dark green overalls, seen entirely from behind, stands at a threshold carrying a little basket. Tiny cream and ginger winged fox spirit flies before her. They are looking at a beautiful but wilted overgrown rustic cottage and old windmill in a golden summer mountain valley where the little brook has dried. Winding dry stony riverbed between them, floating blue lights. Emotional wonder and longing. Premium hand-painted stylized storybook gouache, lush detailed sculpted leaves, atmospheric distance, no text, no lettering, no symbols. Keep figures centered in upper two thirds with wildflowers foreground framing the very bottom.",
+    "negative": "No words, brand, watermark, labels, logos, text or unrelated elements."
+  },
+  {
+    "id": "revival",
+    "file": "public/assets/art/revival.webp",
+    "size": [
+      865,
+      1730
+    ],
+    "transparent": false,
+    "purpose": "Пролог",
+    "prompt": "Portrait 1:2 fantasy mobile game splash painting, high quality sculptural painterly storybook gouache. Little magical ivory kitten-like baby fox with peach ears and cream feathered wings, luminous peach nose, large amber eyes and flowing fluffy tail, hovering above a gigantic sparkling blue faceted sapphire half submerged in an enchanted woodland spring which is filling with water. One little stream of blue magical sparks arcs from the jewel into the sky. Gentle dawn sunlight, pink blossom orchard and emerald fern leaves framing the scene. Rolling hills and a cozy mill in the distance. Saturated sapphire, honey and emerald. Subject occupies the top-central two thirds, room for interface over foreground. No text no letters no symbols.",
+    "negative": "No words, brand, watermark, labels, logos, text or unrelated elements."
+  },
+  {
+    "id": "splash-1170",
+    "file": "public/splash-1170.jpg",
+    "size": [
+      1170,
+      2532
+    ],
+    "transparent": false,
+    "purpose": "iOS startup",
+    "prompt": "Portrait 1:2 fantasy mobile game splash painting, high quality sculptural painterly storybook gouache. Little magical ivory kitten-like baby fox with peach ears and cream feathered wings, luminous peach nose, large amber eyes and flowing fluffy tail, hovering above a gigantic sparkling blue faceted sapphire half submerged in an enchanted woodland spring which is filling with water. One little stream of blue magical sparks arcs from the jewel into the sky. Gentle dawn sunlight, pink blossom orchard and emerald fern leaves framing the scene. Rolling hills and a cozy mill in the distance. Saturated sapphire, honey and emerald. Subject occupies the top-central two thirds, room for interface over foreground. No text no letters no symbols.",
+    "negative": "No text or watermarks"
+  },
+  {
+    "id": "splash-1290",
+    "file": "public/splash-1290.jpg",
+    "size": [
+      1290,
+      2796
+    ],
+    "transparent": false,
+    "purpose": "iOS startup",
+    "prompt": "Portrait 1:2 fantasy mobile game splash painting, high quality sculptural painterly storybook gouache. Little magical ivory kitten-like baby fox with peach ears and cream feathered wings, luminous peach nose, large amber eyes and flowing fluffy tail, hovering above a gigantic sparkling blue faceted sapphire half submerged in an enchanted woodland spring which is filling with water. One little stream of blue magical sparks arcs from the jewel into the sky. Gentle dawn sunlight, pink blossom orchard and emerald fern leaves framing the scene. Rolling hills and a cozy mill in the distance. Saturated sapphire, honey and emerald. Subject occupies the top-central two thirds, room for interface over foreground. No text no letters no symbols.",
+    "negative": "No text or watermarks"
+  },
+  {
+    "id": "splash-750",
+    "file": "public/splash-750.jpg",
+    "size": [
+      750,
+      1334
+    ],
+    "transparent": false,
+    "purpose": "iOS startup",
+    "prompt": "Portrait 1:2 fantasy mobile game splash painting, high quality sculptural painterly storybook gouache. Little magical ivory kitten-like baby fox with peach ears and cream feathered wings, luminous peach nose, large amber eyes and flowing fluffy tail, hovering above a gigantic sparkling blue faceted sapphire half submerged in an enchanted woodland spring which is filling with water. One little stream of blue magical sparks arcs from the jewel into the sky. Gentle dawn sunlight, pink blossom orchard and emerald fern leaves framing the scene. Rolling hills and a cozy mill in the distance. Saturated sapphire, honey and emerald. Subject occupies the top-central two thirds, room for interface over foreground. No text no letters no symbols.",
+    "negative": "No text or watermarks"
+  },
+  {
+    "id": "splash-1125",
+    "file": "public/splash-1125.jpg",
+    "size": [
+      1125,
+      2436
+    ],
+    "transparent": false,
+    "purpose": "iOS startup",
+    "prompt": "Portrait 1:2 fantasy mobile game splash painting, high quality sculptural painterly storybook gouache. Little magical ivory kitten-like baby fox with peach ears and cream feathered wings, luminous peach nose, large amber eyes and flowing fluffy tail, hovering above a gigantic sparkling blue faceted sapphire half submerged in an enchanted woodland spring which is filling with water. One little stream of blue magical sparks arcs from the jewel into the sky. Gentle dawn sunlight, pink blossom orchard and emerald fern leaves framing the scene. Rolling hills and a cozy mill in the distance. Saturated sapphire, honey and emerald. Subject occupies the top-central two thirds, room for interface over foreground. No text no letters no symbols.",
+    "negative": "No text or watermarks"
+  },
+  {
+    "id": "splash-1536",
+    "file": "public/splash-1536.jpg",
+    "size": [
+      1536,
+      2048
+    ],
+    "transparent": false,
+    "purpose": "iOS startup",
+    "prompt": "Portrait 1:2 fantasy mobile game splash painting, high quality sculptural painterly storybook gouache. Little magical ivory kitten-like baby fox with peach ears and cream feathered wings, luminous peach nose, large amber eyes and flowing fluffy tail, hovering above a gigantic sparkling blue faceted sapphire half submerged in an enchanted woodland spring which is filling with water. One little stream of blue magical sparks arcs from the jewel into the sky. Gentle dawn sunlight, pink blossom orchard and emerald fern leaves framing the scene. Rolling hills and a cozy mill in the distance. Saturated sapphire, honey and emerald. Subject occupies the top-central two thirds, room for interface over foreground. No text no letters no symbols.",
+    "negative": "No text or watermarks"
+  },
+  {
+    "id": "icon-64",
+    "file": "public/icon-64.png",
+    "size": [
+      64,
+      64
+    ],
+    "transparent": false,
+    "purpose": "Значок устанавливаемой игры",
+    "prompt": "A full bleed square app icon for an original fantasy cozy orchard puzzle game. No rounded corners. Single huge centrally placed heart-shaped faceted red ruby gemstone with luminous coral and white highlights, bright deep red gradient facets, outlined with exactly one thick antique golden bevel. Small fresh apple leaves and two little creamy flowers curled around its lower rim. One four-point magical spark on top left facet. Very clean clear simple silhouette readable at thumbnail size. Rich softly painted deep dark peacock teal background edge-to-edge, smooth vignette and diffused turquoise light behind the ruby, no edge margins or border. Premium whimsical illustrated fairytale game art, softly hand painted, high contrast. No text, no words, no characters, no logos.",
+    "negative": "No letters, logo, brand mark, border or rounded corners."
+  },
+  {
+    "id": "icon-128",
+    "file": "public/icon-128.png",
+    "size": [
+      128,
+      128
+    ],
+    "transparent": false,
+    "purpose": "Значок устанавливаемой игры",
+    "prompt": "A full bleed square app icon for an original fantasy cozy orchard puzzle game. No rounded corners. Single huge centrally placed heart-shaped faceted red ruby gemstone with luminous coral and white highlights, bright deep red gradient facets, outlined with exactly one thick antique golden bevel. Small fresh apple leaves and two little creamy flowers curled around its lower rim. One four-point magical spark on top left facet. Very clean clear simple silhouette readable at thumbnail size. Rich softly painted deep dark peacock teal background edge-to-edge, smooth vignette and diffused turquoise light behind the ruby, no edge margins or border. Premium whimsical illustrated fairytale game art, softly hand painted, high contrast. No text, no words, no characters, no logos.",
+    "negative": "No letters, logo, brand mark, border or rounded corners."
+  },
+  {
+    "id": "icon-256",
+    "file": "public/icon-256.png",
+    "size": [
+      256,
+      256
+    ],
+    "transparent": false,
+    "purpose": "Значок устанавливаемой игры",
+    "prompt": "A full bleed square app icon for an original fantasy cozy orchard puzzle game. No rounded corners. Single huge centrally placed heart-shaped faceted red ruby gemstone with luminous coral and white highlights, bright deep red gradient facets, outlined with exactly one thick antique golden bevel. Small fresh apple leaves and two little creamy flowers curled around its lower rim. One four-point magical spark on top left facet. Very clean clear simple silhouette readable at thumbnail size. Rich softly painted deep dark peacock teal background edge-to-edge, smooth vignette and diffused turquoise light behind the ruby, no edge margins or border. Premium whimsical illustrated fairytale game art, softly hand painted, high contrast. No text, no words, no characters, no logos.",
+    "negative": "No letters, logo, brand mark, border or rounded corners."
   }
 ]

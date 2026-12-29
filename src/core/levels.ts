@@ -1,3 +1,4 @@
+import { words } from '../content/ru'
 import { appleRows, cycle, lessons, solverChoices, steps, type Plan } from '../config/levels'
 import { lessonsAt, schedule } from '../config/levelTemplates'
 import { cells, size } from '../config/tuning'
@@ -11,7 +12,7 @@ import { matches } from './matches'
 export type Level=Plan&{number:number; salt:number; target:number; board:Board; solution:Pair[]; design:Template}
 
 export function plan(number:number):Plan {
-  if(!Number.isSafeInteger(number)||number<1)throw new Error('Неверный номер поляны')
+  if(!Number.isSafeInteger(number)||number<1)throw new Error(words.badLevel)
   if(number<=lessons.length)return lessons[number-1]
   const goal=cycle[(number-1)%cycle.length]
   const step=steps.filter(s=>s.start<=number).at(-1)!

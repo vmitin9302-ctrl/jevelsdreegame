@@ -1,11 +1,14 @@
 import { price, rewards, tools, type Tool } from '../config/economy'
 
 import { homestead, reviveLand } from './homestead'
+import { readTasks, tasks } from './tasks'
+import { restoreRound, type Round } from './round'
 import { plots, stages } from '../config/farm'
 
 export function initial() {
   return {
-    version:4 as const, land:homestead(), farm:plots.map(()=>0), coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
+    version:5 as const, intro:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
+    round:null as Round|null, lostAt:0, failures:0, land:homestead(), farm:plots.map(()=>0), coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
     inventory:{ hammer:rewards.stock, mix:rewards.stock, extra:rewards.stock },
     ranks:{ hammer:1, mix:1, extra:1 }, sound:true, music:true
   }
@@ -23,7 +26,7 @@ export function restore(raw:string|null): Save {
     if (data.version === 1) {
       data.level = count(data.completed)+1
       data.inventory = data.boosters
-    } else if (data.version !== 2 && data.version !== 3 && data.version !== 4) return p
+    } else if (data.version !== 2 && data.version !== 3 && data.version !== 4 && data.version !== 5) return p
     p.farm = plots.map((_,i)=>Math.min(stages.length,count(data.farm?.[i])))
     p.land=reviveLand(data.land)
     if (data.version<4 && p.farm[0]) p.land.free=false
@@ -35,6 +38,15 @@ export function restore(raw:string|null): Save {
       p.inventory[k] = count(data.inventory?.[k],p.inventory[k])
       p.ranks[k] = Math.max(1,Math.min(price.length+1,count(data.ranks?.[k],1)))
     }
+    p.intro=data.version<5 || data.intro===true
+    p.reduced=data.reduced===true
+    p.shake=data.shake!==false
+    p.vibration=data.vibration!==false
+    p.autoHint=data.autoHint!==false
+    p.tasks=readTasks(data.tasks)
+    p.lostAt=count(data.lostAt)
+    p.failures=count(data.failures)
+    p.round=restoreRound(data.round,p)
     p.sound = data.sound !== false
     p.music = data.music !== false
     return p

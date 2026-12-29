@@ -1,3 +1,4 @@
+import { words } from '../content/ru'
 import { cells, scoring, size, type Combo } from '../config/tuning'
 import { type Source } from '../config/obstacles'
 import { Apple, Bomb, Rainbow, color, copyBoard, draw, inside, kind, legal, moves, shuffle, special, swap,
@@ -70,7 +71,7 @@ function resolve(b:Board,hits:Hits,pair?:Pair):Result {
       chain--
       continue
     }
-    if(chain>scoring.maxCascades)throw new Error('Слишком длинный каскад')
+    if(chain>scoring.maxCascades)throw new Error(words.tooLong)
     const activated=new Set<number>()
     let combo:Combo|undefined,target:number|undefined
     let ordinary=!!f&&!tool?new Set(clear):undefined

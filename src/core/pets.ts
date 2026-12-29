@@ -5,6 +5,7 @@ import { bonding as f, guestNeeds } from '../config/friendship'
 import { comfort, hasPet } from './farm'
 import type { Pet } from './homestead'
 import { cycles, day, exchangeGoods } from './products'
+import { countTask } from './tasks'
 import { next } from './random'
 import type { Save } from './save'
 
@@ -59,6 +60,7 @@ export function feed(p:Save,i:number,now:number) {
   if(pet.end) return false
   const food=p.land.supply[s.food]?s.food:a.feed
   if(!exchangeGoods(p,[[food,1]],[])) return false
+  countTask(p,'feed')
   pet.love+=f.care
   pet.attention=now
   pet.mood=Math.min(f.max,pet.mood+1)

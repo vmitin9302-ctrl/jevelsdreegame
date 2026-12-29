@@ -1,3 +1,4 @@
+import { journalEntry } from './storage'
 import { plots, rules, zones } from '../config/farm'
 import { species } from '../config/breeds'
 import { ru as t } from '../content/ru'
@@ -8,6 +9,7 @@ import { craft, deliver, pick, plant, sell } from '../core/products'
 import type { Save } from '../core/save'
 import { cue, petVoice } from './audio'
 import { farm, regions, detail, designs, summary } from './farm'
+import { button } from './components'
 import { go, time } from './farmArt'
 import * as panes from './barn'
 import './yard.css'
@@ -48,13 +50,13 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       pet:()=>[t.pet[i],panes.friend(p,i,now,motion)],closet:()=>[t.hat,panes.closet(p,i)],
       breed:()=>[t.choice,panes.family(p,i)],book:()=>[t.album,panes.book(p)],
       fair:()=>[t.feast,panes.exhibit(p,now)],visit:()=>[t.event,panes.visitor(p)],
-      locked:()=>[t.farm,t.farmLock]
+      locked:()=>[t.farm,(s.work.length?t.faster+' · '+t.building[0]+'<br>':'')+t.farmLock]
     }
     let overlay=''
     const view=views[parse(current).name]
     if(view) {
       const [title,html]=view()
-      overlay=`<div class="overlay sheet"><div class="folio"><h2>${title}</h2>${html}</div>${go('map',t.close)}</div>`
+      overlay=`<div class="overlay sheet"><div class="folio"><h2>${title}</h2>${html}</div>${hasFarm(p)?go('map',t.close):button('home',t.home)}</div>`
     }
     screen(farm(p,now,notice||message)+overlay,'farm',motion==='harvest'?'harvest':notice||message?'build':'idle')
     if(previous.name===name&&previous.i===i) root.querySelector('.folio')?.scrollTo(0,scroll)
@@ -82,8 +84,14 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
   }
   return (route:string)=>{
     const {name,i,j}=parse(route),now=Date.now(),s=p.land
+    const cash=p.coins
     const result=(ok:boolean,page:string,fail=t.enough,gesture='joy',success=t.got)=>{
-      if(ok){save();cue(gesture==='harvest'?'reward':'build')}
+      if(ok){
+        if(cash>p.coins||name==='build'||name==='cancel')
+          journalEntry('farm.'+name+'.'+i,p.level,cash-p.coins)
+        save()
+        cue(gesture==='harvest'?'reward':name==='give'?'order':'build')
+      }
       else cue('bad')
       render(page,ok?success:fail,ok?gesture:'idle')
     }

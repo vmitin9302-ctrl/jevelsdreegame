@@ -1,19 +1,30 @@
 import { rewards, tools, toolsConfig, type Tool } from '../config/economy'
-import { Apple, col, copyBoard, row, shuffle, type Pair } from './board'
-import { cleared, gain, type Level } from './levels'
+import { Apple, col, copyBoard, row, shuffle, type Board, type Pair } from './board'
+import { cleared, gain, generate, type Level } from './levels'
 import { hammer, play, type Result } from './play'
 import type { Save } from './save'
 
+import { journey } from '../config/progress'
+import { countTask } from './tasks'
+import { cells } from '../config/tuning'
+import { obstacles } from '../config/obstacles'
+import { traps } from '../config/traps'
+import { mechanics } from '../config/mechanics'
 import { schedule } from '../config/levelTemplates'
 import { bonuses } from './farm'
 import { initial } from './save'
 
-export function begin(level:Level,p:Save=initial()) {
+export function begin(level:Level,p:Save=initial(),kit:readonly Tool[]=tools,easy=false):Round {
   const bonus=bonuses(p,level.number)
-  return { level, board:copyBoard(level.board), turns:level.turns+bonus.turns, bonus, progress:0, points:0,
+  return {level,board:copyBoard(level.board),turns:level.turns+bonus.turns+(easy?journey.helpTurns:0),bonus,progress:0,points:0,
+    kit:kit.slice(),easy,revived:false,turn:0,
     uses:{ hammer:0,mix:0,extra:0 }, freeMix:0, settled:false }
 }
-export type Round = ReturnType<typeof begin>
+export type Round={
+  level:Level; board:Board; turns:number; progress:number;points:number;
+  bonus:Record<Tool|'percent'|'flat'|'first'|'turns',number>; kit:Tool[]; easy:boolean;
+  revived:boolean;turn:number;uses:Record<Tool,number>; freeMix:number; settled:boolean
+}
 export function status(r:Round) {
   return cleared(r.level,r.board,r.progress) ? 'won' : r.turns <= 0 ? 'lost' : 'active'
 }
@@ -34,7 +45,7 @@ export function exchange(r:Round,pair:Pair) {
 }
 
 export const power = (p:Save,k:Tool) => toolsConfig[k].power[p.ranks[k]-1]
-export const available = (r:Round,p:Save,k:Tool) => status(r) === 'active' &&
+export const available = (r:Round,p:Save,k:Tool) => status(r) === 'active' && r.kit.includes(k) &&
   (k === 'mix' && r.freeMix > 0 || r.uses[k] < toolsConfig[k].limit && p.inventory[k]+r.bonus[k] > 0)
 
 export function useTool(r:Round,p:Save,k:Tool,at=-1): Result | true | null {
@@ -67,6 +78,9 @@ export function useTool(r:Round,p:Save,k:Tool,at=-1): Result | true | null {
 export function collect(p:Save,r:Round) {
   if (status(r) !== 'won' || r.settled) return null
   r.settled = true
+  countTask(p,'wins')
+  p.failures=0
+  p.lostAt=0
   const n = r.level.number
   if(r.level.design.quest==='trial'){
     const coins=p.land.trials.includes(n)?0:schedule.trialCoins
@@ -76,8 +90,10 @@ export function collect(p:Save,r:Round) {
   }
   const first = n === p.level
   const rating = 1 + rewards.starsAt.filter(x => r.turns >= r.level.turns*x).length
-  const base = (first ? rewards.first : rewards.repeat) + rating*rewards.perStar
-  const coins = Math.round(base * (100+r.bonus.percent)/100) + r.bonus.flat + r.bonus.first + (r.board.field?.coins??0)
+  const base = rewards.first + rating*rewards.perStar
+  const gainStars=Math.max(0,rating-(p.stars[n]??0))
+  const coins=first?Math.round(base*(100+r.bonus.percent)/100)+r.bonus.flat+r.bonus.first+(r.board.field?.coins??0):
+    Math.min(Math.floor(base*journey.replayCap),gainStars*journey.repeatGain)
   const gift = first && n % rewards.toolEvery === 0 ? tools[(n/rewards.toolEvery-1) % tools.length] : null
   if (gift) p.inventory[gift]++
   p.coins += coins
@@ -85,3 +101,34 @@ export function collect(p:Save,r:Round) {
   p.stars[n] = Math.max(p.stars[n] ?? 0,rating)
   return { rating, coins, gift }
 }
+
+export function restoreRound(r:Round|undefined,p:Save):Round|null {
+  if(!r?.level||r.settled||!Number.isSafeInteger(r.level.number)||r.level.number<1||r.level.number>p.level)return null
+  const level=generate(r.level.number,r.level.design.quest==='trial')
+  const b=r.board, f=b?.field
+  const safe=(n:number)=>Number.isSafeInteger(n)&&n>=0
+  const indices=(v:number[])=>Array.isArray(v)&&v.every(i=>safe(i)&&i<cells)
+  if(!b||b.tiles?.length!==cells||b.ice?.length!==cells||!b.tiles.every(v=>safe(v)&&v<=Apple)||
+    !b.ice.every(safe)||!safe(b.seed)||b.palette!==level.palette||!!f!==!!level.board.field)return null
+  if(f&&(f.quest!==level.design.quest||!indices(f.targets)||![f.done,f.phase,f.turn,f.coins,f.seed].every(safe)||
+    f.blocks.length!==cells||!f.blocks.every(v=>!v||obstacles.includes(v.kind)&&safe(v.hp))||
+    !f.motion.every(k=>mechanics.includes(k))||f.hazard&&(!traps.includes(f.hazard.kind)||
+      !indices(f.hazard.aim)||!safe(f.hazard.left)||!safe(f.hazard.count)||!indices([f.hazard.at]))))return null
+  if(!Array.isArray(r.kit)||!r.kit.every(k=>tools.includes(k))||!Number.isSafeInteger(r.turn)||
+    ![r.turns,r.points,r.progress,r.freeMix,r.bonus.percent,r.bonus.flat,r.bonus.first,r.bonus.turns,...tools.flatMap(k=>[r.uses[k],r.bonus[k]])].every(safe))return null
+  return {...r,level}
+}
+export function lose(p:Save,r:Round) {
+  if(status(r)!=='lost')return
+  p.failures=p.lostAt===r.level.number?p.failures+1:1
+  p.lostAt=r.level.number
+}
+export function revive(p:Save,r:Round) {
+  if(status(r)!=='lost'||r.revived||p.coins<journey.revivePrice)return false
+  p.coins-=journey.revivePrice
+  r.revived=true
+  r.turns=journey.reviveMoves
+  p.failures=Math.max(0,p.failures-1)
+  return true
+}
+export const selectable=(p:Save)=>tools.filter((_,i)=>p.level>=journey.unlocked[i])

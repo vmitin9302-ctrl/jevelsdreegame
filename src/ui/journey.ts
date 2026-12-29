@@ -1,0 +1,92 @@
+import { price, rewards, tools, toolsConfig, type Tool } from '../config/economy'
+import { schedule } from '../config/levelTemplates'
+import { journey } from '../config/progress'
+import { guide, words as t, ru, toolDescription, toolNames } from '../content/ru'
+import { bonuses } from '../core/farm'
+import type { Level } from '../core/levels'
+import { power, selectable } from '../core/round'
+import type { Save } from '../core/save'
+import { format } from '../core/templates'
+import { button, friends, gem, icon, panel, roundButton, wallet } from './components'
+import { backdrop, bonusLine } from './farm'
+import { frame, pad } from './farmArt'
+import { goal, label, lesson } from './guide'
+import type { Prize } from './match'
+
+export const chapter=(n:number)=>Math.floor((n-1)/schedule.chapter)
+export const chapterImage=(n:number)=>backdrop(chapter(n)%t.chapters.length)
+export function intro(i:number) {
+  return `<div class="vista" style="background-image:url(./assets/art/${i?'revival':'arrival'}.webp)"></div>
+    ${panel(`<h2>${t.intro[i][0]}</h2><p>${t.intro[i][1]}</p>
+    ${button(i?'first':'intro-1',i?t.start:t.next)}
+    ${button('skip',t.skip,'wood')}`)}`
+}
+export function menu(p:Save,report:string) {
+  const resume=p.round&&p.round.turns>0
+  return `<header>${wallet(p)}<div class="links">
+      <button class="daily" data-do="awards" aria-label="${t.awards}">${frame('riddles',14)}${p.tasks.gift?'':gem(15)}</button>
+      ${roundButton('levels',6,t.levels)}${roundButton('settings',0,t.settings)}</div></header>
+    <h1 class="logo">${t.brand.map(v=>`<span>${v}</span>`).join(' ')}</h1>
+    ${friends()}${report?`<div class="toast">${report}</div>`:''}
+    <nav>${button(resume?'continue':'prepare',(resume?t.resume:ru.play)+' · '+(resume?p.round!.level.number:p.level))}
+      ${resume?button('prepare',t.next+' · '+p.level,'wood new-run'):''}
+      <div class="shortcuts">${button('shop',icon(2)+t.shop,'wood')}
+      ${button('farm',icon(1)+ru.farm,'wood')}</div></nav>`
+}
+export function ready(p:Save,l:Level,kit:Tool[],easy:boolean,fresh:boolean) {
+  const n=l.number,bonus=bonuses(p,n)
+  const canHelp=p.lostAt===n&&p.failures>=journey.helpAt
+  const list=selectable(p).map(k=>button('kit-'+k,gem(toolsConfig[k].image)+(p.inventory[k]+bonus[k]),
+    kit.includes(k)?'green':'wood dim',p.inventory[k]+bonus[k]===0)).join('')
+  return `${friends()}${panel(`<h2>${t.zone} ${n}</h2><div class="goal">${goal(l)} × ${l.amount}</div>
+    <h3>${label(l)}</h3><p>${t.left} · ${l.turns+bonus.turns+(easy?journey.helpTurns:0)}</p>
+    <small>${bonusLine(bonus)}</small>
+    <small>${t.threshold} · <b>${gem(11)}2 ≥ ${Math.ceil(l.turns*rewards.starsAt[0])} · ${gem(11)}3 ≥ ${Math.ceil(l.turns*rewards.starsAt[1])}</b></small>
+    ${lesson(l,fresh)}
+    ${list?`<div class="kit" aria-label="${t.kit}">${list}</div><small>${t.spent}</small>`:`<small>${t.noKit}</small>`}
+    ${canHelp?button('easy',(easy?'✓ ':'')+t.assist,'plum'):''}
+    ${pad(button('start',t.start)+button('home',ru.home,'wood'))}`)}`
+}
+export function outcome(p:Save,level:Level,prize:Prize) {
+  const canBuy=p.round&&!p.round.revived
+  const n=level.number
+  const bonus=n===5?t.nearFarm:n===8?t.helloPet:''
+  return `${friends()}${panel(prize?`<h2>${t.win}</h2>
+    <div class="rating">${[1,2,3].map(i=>`<span class="${i>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
+    <h3>${t.zone} ${n} ${t.finished}</h3><div class="goal">${gem(10)} +${prize.coins}</div>
+    ${level.design.quest==='trial'?frame('riddles',14)+guide.medal:''}
+    ${prize.gift?`<p>${ru.gift} · ${toolNames[prize.gift]}</p>`:''}
+    ${bonus?`<small>${bonus}</small>`:''}
+    ${button('prepare',t.next)}
+    ${p.level>3 && p.land.free && !p.land.work.length ? button('yard-plot-0',t.starter,'plum'):''}`:
+    `<h2>${t.lost}</h2>
+    <p>${t.retryLine}</p>${button('retry',t.retry)}
+    ${canBuy?button('revive',t.revive+gem(10)+journey.revivePrice,'plum',p.coins<journey.revivePrice):''}`)}
+    <div class="return shortcuts">${button('farm',icon(1)+ru.farm,'wood')}${button('home',ru.home,'wood')}</div>`
+}
+export function workshop(p:Save) {
+  return `<header>${roundButton('home',3,ru.back)}${wallet(p)}</header>
+    ${panel(`<h2>${t.shop}</h2>${tools.map(k=>{
+      const cost=price[p.ranks[k]-1]
+      const next=toolsConfig[k].power[p.ranks[k]]
+      return `<article><h3>${gem(toolsConfig[k].image)} ${toolNames[k]} × ${p.inventory[k]}</h3>
+        <small>${t.rank} ${p.ranks[k]} · ${toolDescription(k,power(p,k))}${next?` → ${next}`:''}</small>
+        ${button('up-'+k,cost?ru.improve+' '+gem(10)+cost:t.max,'green',!cost || p.coins<cost)}</article>`
+    }).join('')}<small>${t.supply}</small>`)}`
+}
+export function chapters(p:Save,page:number) {
+  const first=page*schedule.chapter+1,end=first+schedule.chapter-1
+  const line=t.chapters[page%t.chapters.length]
+  const list=Array.from({length:schedule.chapter},(_,i)=>{
+    const n=first+i,kind=format(n)
+    const marker=kind==='normal'?'':frame('riddles',kind==='keeper'?5:0)
+    const stars=p.stars[n]??0
+    return button('level-'+n,`<b>${n}</b>${marker}<small>${gem(11).repeat(stars)}</small>`,n===p.level?'green':kind==='keeper'?'plum':'wood',n>p.level)
+  }).join('')
+  return `<div class="vista" style="background-image:url(${chapterImage(first)})"></div>
+    <header>${roundButton('home',3,ru.home)}<h2>${t.chapter} ${page+1}</h2>${roundButton('awards',2,t.awards)}</header>
+    <div class="folio"><h3>${line[0]}</h3><small>${line[p.level>=first+15?2:1]}</small>
+    <div class="journey">${list}</div>
+    ${button('trial-'+end,(p.land.trials.includes(end)?frame('riddles',14):'')+guide.try,'plum',p.level<=end)}
+    ${pad(button('page-'+(page-1),t.prev,'wood',page===0)+button('page-'+(page+1),t.next,'wood',p.level<=end))}</div>`
+}

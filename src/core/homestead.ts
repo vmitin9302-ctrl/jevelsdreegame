@@ -19,8 +19,8 @@ export function homestead() {
     beds:Array.from<Bed|null>({length:rules.plotCount}).fill(null),
     pets:species.map(companion), guests:[] as number[], visit:-1, guestDay:-1,
     fairDay:-1, prize:false, orders:[0,1,2], delivered:0, turn:0, harvests:0,
-    free:true, adopted:false, gifted:-1, taskDay:-1, done:[] as number[],
-    seed:81947, earned:0, soldDay:-1, sales:0, designs:[] as string[], opened:[] as number[]
+    free:true, adopted:false, gifted:-1,
+    seed:81947, soldDay:-1, sales:0, designs:[] as string[], opened:[] as number[]
   }
 }
 export type Land=ReturnType<typeof homestead>
@@ -45,7 +45,7 @@ export function reviveLand(input:Partial<Land>|undefined) {
   if (!valid(s.zone,6)) s.zone=0
   s.styles=s.styles.map((_,i)=>valid(input.styles?.[i],2)?input.styles![i]:0)
   s.supply=s.supply.map((v,i)=>valid(input.supply?.[i],9999)?input.supply![i]:v)
-  for(const key of ['visited','guests','done','opened','trials'] as const) s[key]=nums(input[key],1000)
+  for(const key of ['visited','guests','opened','trials'] as const) s[key]=nums(input[key],Number.MAX_SAFE_INTEGER)
   if(Array.isArray(input.designs)) s.designs=input.designs.filter(x=>typeof x==='string' && /^\d+-\d$/.test(x))
   const tickets=nums(input.orders,18)
   if(tickets.length===rules.seats) s.orders=tickets

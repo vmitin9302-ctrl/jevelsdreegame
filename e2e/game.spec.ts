@@ -1,4 +1,5 @@
 import { chromium,test,expect,type Page } from '@playwright/test'
+import { pack } from '../src/core/archive'
 import { initial } from '../src/core/save'
 import { generate } from '../src/core/levels'
 import { begin, exchange, status } from '../src/core/round'
@@ -7,6 +8,7 @@ import { play } from '../src/core/play'
 
 async function fixture(page:Page,n:number,developed=false) {
   const p=initial()
+  p.intro=true
   p.level=n
   p.coins=3000
   for(let i=1;i<n;i++)p.stars[i]=3
@@ -17,19 +19,33 @@ async function fixture(page:Page,n:number,developed=false) {
     p.land.delivered=6
   }
   await page.addInitScript(save=>{
-    if(!localStorage.getItem('jevels.dree'))localStorage.setItem('jevels.dree',JSON.stringify(save))
-  },p)
+    if(!localStorage.getItem('jevels.dree'))localStorage.setItem('jevels.dree',save)
+  },pack(p))
 }
+test.beforeEach(async({page})=>{
+  const errors:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',e=>{if(e.type()==='error')errors.push(e.text())})
+  observed.set(page,errors)
+})
+const observed=new WeakMap<Page,string[]>()
+test.afterEach(async({page})=>{expect(observed.get(page)).toEqual([])})
 const click=(page:Page,id:string)=>page.locator(`[data-do="${id}"]`).click()
 const field='#field[data-busy="false"]'
-async function start(page:Page) {
+async function open(page:Page) {
   await page.goto('./')
+  await page.locator('.intro,.home,.match').first().waitFor()
+  if(await page.locator('.intro').count())await click(page,'skip')
+}
+async function start(page:Page) {
+  await open(page)
   await click(page,'prepare')
   await click(page,'start')
   await page.locator(field+' canvas').waitFor()
 }
 async function move(page:Page, [a,b]:Pair, drag=false) {
   const box=(await page.locator(field).boundingBox())!
+  expect(Math.abs(box.width-box.height)).toBeLessThan(1)
   const pos=(i:number):Pair=>[box.x+(i%8+.5)*box.width/8,box.y+(Math.floor(i/8)+.5)*box.height/8]
   if (drag) {
     await page.mouse.move(...pos(a))
@@ -46,7 +62,7 @@ async function move(page:Page, [a,b]:Pair, drag=false) {
 test('меню, отмена, свайп, касание, победа и сохранение', async ({page},info)=>{
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto('./')
+  await open(page)
   await expect(page.locator('[data-do="prepare"]')).toBeVisible()
   await page.evaluate(()=>document.fonts.ready)
   await page.waitForTimeout(800)
@@ -77,7 +93,7 @@ test('меню, отмена, свайп, касание, победа и сох
   expect(errors).toEqual([])
 })
 
-test('поражение без награды, повтор, расход инструмента и пауза', async ({page},info)=>{
+test('поражение без награды, ещё три хода, повтор и пауза', async ({page},info)=>{
   await start(page)
   const r=begin(generate(1))
   while(status(r)==='active') {
@@ -91,11 +107,14 @@ test('поражение без награды, повтор, расход ин�
   await expect(page.locator('h2')).toHaveText('Ходы закончились')
   await page.waitForTimeout(350)
   await page.screenshot({path:info.outputPath('lost.png')})
-  await click(page,'retry')
-  await click(page,'start')
+  await click(page,'revive')
   await page.locator(field+' canvas').waitFor()
-  await page.locator('[data-tool="extra"]').click()
-  await expect(page.locator('.hud strong').last()).toHaveText('23')
+  await expect(page.locator('.hud strong').last()).toHaveText('3')
+  await click(page,'pause')
+  await click(page,'restart')
+  await page.locator(field+' canvas').waitFor()
+  await expect(page.locator('.hud strong').last()).toHaveText('20')
+  await expect(page.locator('[data-tool]')).toHaveCount(0)
   await click(page,'pause')
   await click(page,'resume')
   await click(page,'leave')
@@ -106,7 +125,7 @@ test('поражение без награды, повтор, расход ин�
 test('карта, покупка, закрытая зона и дополнительный ход при 430 × 932', async({page},info)=>{
   await fixture(page,6)
   await page.setViewportSize({width:430,height:932})
-  await page.goto('./')
+  await open(page)
   await click(page,'farm')
   await expect(page.locator('.property')).toHaveCount(4)
   await page.waitForTimeout(650)
@@ -132,6 +151,8 @@ test('карта, покупка, закрытая зона и дополнит�
   await expect(page.locator('.hud strong').last()).toHaveText('21')
   await page.waitForTimeout(600)
   await page.screenshot({path:info.outputPath('large.png')})
+  await page.locator('[data-tool="extra"]').click()
+  await expect(page.locator('.hud strong').last()).toHaveText('24')
   await page.locator('[data-tool="mix"]').click()
   await expect(page.locator('[data-tool="mix"] b')).toHaveText('2')
   // First construction awards a hammer in addition to the initial three.
@@ -153,7 +174,7 @@ test('PWA запускает первую партию, ферму и звук �
   test.setTimeout(120_000)
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto('./')
+  await open(page)
   await click(page,'settings')
   await expect(page.locator('#offline')).toHaveText('Можно играть без сети',{timeout:60_000})
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
@@ -173,9 +194,10 @@ test('PWA запускает первую партию, ферму и звук �
   const audio=await page.evaluate(async()=>{
     const data=await fetch('./assets/audio/orchard.mp3',{headers:{Range:'bytes=4-35'}})
     const sfx=await fetch('./assets/audio/spark.mp3')
-    return [data.status,(await data.arrayBuffer()).byteLength,sfx.status]
+    const ios=await fetch('./assets/audio/pasture.m4a',{headers:{Range:'bytes=0-1'}})
+    return [data.status,(await data.arrayBuffer()).byteLength,sfx.status,ios.status,(await ios.arrayBuffer()).byteLength]
   })
-  expect(audio).toEqual([206,32,200])
+  expect(audio).toEqual([206,32,200,206,2])
   await click(page,'prepare')
   await click(page,'start')
   await page.locator(field+' canvas').waitFor()
@@ -186,6 +208,8 @@ test('PWA запускает первую партию, ферму и звук �
   await expect(page.locator('[data-do="prepare"]')).toContainText('2')
   await click(page,'farm')
   await expect(page.getByText(/после пятой поляны/)).toBeVisible()
+  await page.locator('.sheet [data-do="home"]').click()
+  await expect(page.locator('.home')).toBeVisible()
   expect(errors).toEqual([])
 })
 
@@ -198,6 +222,7 @@ test('PWA проходит проверку установки в чистом �
   try {
     const page=await context.newPage()
     await page.goto(process.env.PLAY_URL!)
+    await click(page,'skip')
     await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
     const cdp=await context.newCDPSession(page)
     const {installabilityErrors}=await cdp.send('Page.getInstallabilityErrors')
@@ -211,7 +236,7 @@ test('PWA проходит проверку установки в чистом �
 
 test('долина, дизайн, питомец, семена и заказ',async({page},info)=>{
   await fixture(page,31,true)
-  await page.goto('./')
+  await open(page)
   await click(page,'farm')
   await page.waitForTimeout(2400)
   await page.screenshot({path:info.outputPath('valley.png')})
@@ -254,4 +279,104 @@ for(const n of [20,61])test('особая поляна '+n+' · фазы, под
   await page.locator('.tip').click()
   for(const pair of generate(n).solution)await move(page,pair)
   await expect(page.getByText('Победа!')).toBeVisible()
+})
+
+const stored=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('jevels.dree')!))
+
+test('вступление, три победы и учебная стройка при 360 × 640',async({page},info)=>{
+  await page.setViewportSize({width:360,height:640})
+  await page.goto('./')
+  await expect(page.locator('.intro')).toBeVisible()
+  await page.waitForTimeout(750)
+  await page.screenshot({path:info.outputPath('intro.png')})
+  await click(page,'intro-1')
+  await click(page,'first')
+  for(let n=1;n<=3;n++){
+    if(n>1)await click(page,'prepare')
+    await click(page,'start')
+    await page.locator(field+' canvas').waitFor()
+    await expect(page.locator('[data-tool]')).toHaveCount(n===3?1:0)
+    if(n===1)await expect(page.locator('.finger')).toBeVisible()
+    for(const pair of generate(n).solution)await move(page,pair)
+    await expect(page.getByText('Победа!')).toBeVisible()
+  }
+  await click(page,'yard-plot-0')
+  const coins=(await stored(page)).coins
+  await click(page,'yard-build-0')
+  const p=await stored(page)
+  expect(p.coins).toBeGreaterThanOrEqual(coins)
+  expect(p.farm[0]+p.land.work.length).toBeGreaterThan(0)
+})
+
+test('после хода и расхода инструмента можно восстановить партию и резервную копию',async({page})=>{
+  await fixture(page,20)
+  await start(page)
+  await move(page,generate(20).solution[0])
+  await page.locator('[data-tool="extra"]').click()
+  const before=await stored(page)
+  await page.reload()
+  await page.locator(field).waitFor()
+  const state=await stored(page)
+  expect(state.round).toEqual(before.round)
+  expect(state.inventory).toEqual(before.inventory)
+  await expect(page.locator('.hud strong').last()).toHaveText(String(state.round.turns))
+  await page.evaluate(()=>localStorage.setItem('jevels.dree','xxx'))
+  await page.reload()
+  await page.locator(field).waitFor()
+  await expect(page.locator('.warning')).toContainText('резервная')
+  expect((await stored(page)).round).toEqual(before.round)
+  await click(page,'pause')
+  await click(page,'home')
+  await click(page,'continue')
+  await expect(page.locator('.hud strong').last()).toHaveText(String(state.round.turns))
+})
+
+test('две вкладки, подарок, экспорт, двойное подтверждение и перенос',async({page,context})=>{
+  await open(page)
+  const twin=await context.newPage()
+  await open(twin)
+  await click(page,'awards')
+  await click(page,'gift')
+  await expect(twin.locator('.conflict')).toBeVisible()
+  await click(twin,'reload')
+  await expect(twin.locator('.home')).toBeVisible()
+  expect((await stored(twin)).tasks.gift).toBe(true)
+  await twin.close()
+  await click(page,'home')
+  await click(page,'settings')
+  await click(page,'export')
+  const code=await page.locator('#code').inputValue()
+  await page.getByRole('button',{name:'Назад'}).click()
+  await click(page,'reset')
+  await click(page,'confirm')
+  expect((await stored(page)).tasks.gift).toBe(true)
+  await click(page,'erase')
+  await click(page,'skip')
+  expect((await stored(page)).tasks.gift).toBe(false)
+  await click(page,'settings')
+  await click(page,'import')
+  await page.locator('#code').fill(code.slice(0,-7))
+  await click(page,'decode')
+  await expect(page.locator('#notice')).toContainText('повреждён')
+  await page.locator('#code').fill(code)
+  await click(page,'decode')
+  await click(page,'accept')
+  expect((await stored(page)).tasks.gift).toBe(true)
+})
+
+test('главы и журнал на планшете',async({page},info)=>{
+  await fixture(page,32)
+  await page.setViewportSize({width:768,height:1024})
+  await open(page)
+  await click(page,'levels')
+  await click(page,'page-0')
+  await expect(page.locator('.journey button')).toHaveCount(30)
+  await expect(page.locator('[data-do="trial-30"]')).toBeEnabled()
+  await page.waitForTimeout(650)
+  await page.screenshot({path:info.outputPath('chapters.png')})
+  await click(page,'home')
+  await click(page,'settings')
+  const exported=page.waitForEvent('download')
+  await click(page,'log')
+  expect((await exported).suggestedFilename()).toBe('jevels-dree.json')
 })

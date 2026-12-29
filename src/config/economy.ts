@@ -7,5 +7,5 @@ export const toolsConfig = {
   extra:{ image:14, limit:1, power:[3,4,5,6,7] }
 }
 export const rewards = {
-  wallet:120, stock:3, first:90, repeat:20, perStar:10, toolEvery:2, starsAt:[0.15,0.35]
+  wallet:120, stock:3, first:90, perStar:10, toolEvery:2, starsAt:[0.15,0.35]
 }

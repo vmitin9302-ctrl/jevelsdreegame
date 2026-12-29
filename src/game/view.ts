@@ -15,7 +15,7 @@ export class Field extends Phaser.Scene {
   private suggest?: Phaser.Time.TimerEvent
   private rings: Phaser.GameObjects.Image[] = []
   private ready: () => void
-  constructor(ready: () => void,readonly reduced=false) {
+  constructor(ready: () => void,public reduced=false) {
     super('field')
     this.ready = ready
   }

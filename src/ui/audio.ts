@@ -11,13 +11,22 @@ let audio:AudioContext|undefined
 let effects:AudioBuffer|undefined, animals:AudioBuffer|undefined
 let enabled=false, prepared=false
 let area:Music='menu'
+const alternate=(file:string)=>file.replace(/\.mp3$/,sound.fallback)
+const best=(file:string)=>track.canPlayType('audio/mpeg')?file:alternate(file)
+let music=false
+track.onerror=()=>{
+  if(!track.src.endsWith('.mp3'))return
+  track.src=alternate(track.src)
+  if(music&&!document.hidden)void track.play().catch(()=>{})
+}
 
 export function setAudio(p:Save,scene:Music=area) {
   enabled=p.sound
-  if (!prepared) return
+  music=p.music
+  if(!prepared){area=scene;return}
   if (scene!==area||!track.src) {
     area=scene
-    track.src=source+sound.tracks[scene]
+    track.src=source+best(sound.tracks[scene])
   }
   if (p.music && !document.hidden) void track.play().catch(()=>{})
   else track.pause()
@@ -29,7 +38,8 @@ export function prepareAudio(p:Save) {
   if(!window.AudioContext) return
   const ctx=audio=new AudioContext()
   void ctx.resume()
-  const load=async(file:string)=>ctx.decodeAudioData(await (await fetch(source+file)).arrayBuffer())
+  const decode=async(file:string)=>ctx.decodeAudioData(await (await fetch(source+file)).arrayBuffer())
+  const load=(file:string)=>decode(best(file)).catch(()=>decode(alternate(file)))
   void load(sound.sfx).then(b=>{ effects=b }).catch(()=>{})
   void load(sound.pets).then(b=>{ animals=b }).catch(()=>{})
 }

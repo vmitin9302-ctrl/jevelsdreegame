@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest'
 import { initial, restore } from '../src/core/save'
-import { bonuses, construct, plotInfo, settle, changeWork, crews, unlockedDesigns, redesign, unlocks, effectValue } from '../src/core/farm'
+import { bonuses, construct, plotInfo, settle, changeWork, hasFarm, crews, unlockedDesigns, redesign, unlocks, effectValue } from '../src/core/farm'
 import { begin, collect, exchange, useTool } from '../src/core/round'
 import { generate } from '../src/core/levels'
 import { plots, rules, stages } from '../src/config/farm'
@@ -37,6 +37,9 @@ it('бесплатная учебная стройка работает офла
   const r=reload(p)
   expect(settle(r,now+30000)).toEqual([{site:0,coins:40,tool:'hammer'}])
   expect(settle(r,now+40000)).toEqual([])
+  expect(hasFarm(r)).toBe(false)
+  r.level=6
+  expect(hasFarm(r)).toBe(true)
   expect([r.coins,r.farm[0],r.land.free]).toEqual([coins+40,1,false])
 })
 it('вторая бригада, отмена, возврат, ускорение, защита от повторов',()=>{

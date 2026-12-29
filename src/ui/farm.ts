@@ -1,14 +1,15 @@
-import { effects, milestones, plots, positions, zones, type Effect } from '../config/farm'
+import { effects, milestones, plots, positions, rules, zones, type Effect } from '../config/farm'
 import { tools } from '../config/economy'
 import { species } from '../config/breeds'
 import { keySites } from '../config/buildings'
 import { type bonuses, buildingCount, plotInfo, comfort, crews, hasPet, openZone, refund, rushPrice, unlockedDesigns } from '../core/farm'
 import type { Save } from '../core/save'
 import { toolNames } from '../content/story'
-import { ru as t } from '../content/ru'
+import { ru as t, words } from '../content/ru'
 import { button, gem, icon, roundButton, wallet, spirit } from './components'
 import { frame, go, pad, petArt, picture, product, time, timer } from './farmArt'
-import { day } from '../core/products'
+import { orders } from '../config/farmGoods'
+import { day,exchangeGoods } from '../core/products'
 
 export function bonusLine(b:ReturnType<typeof bonuses>) {
   return [
@@ -28,10 +29,11 @@ export function farm(p:Save,now:number,message='') {
   const count=buildingCount(p),next=milestones.find(n=>n>count)
   const areas=plots.flatMap(({zone},i)=>zone===z?[i]:[])
   const guest=s.visit>=0?go('visit',frame('life',s.visit)+t.event):''
+  const ticket=p.level>rules.animalWin&&s.orders.some(id=>exchangeGoods(p,orders[id].needs,[],false))
   const beds=s.beds.some(b=>b&&b.end<=now)
   const food=s.pets.some(pet=>pet.end&&pet.end<=now)
   return `<div class="vista" style="background-image:url(${backdrop(z)})"></div>
-    <header>${roundButton('home',3,t.home)}${wallet(p)}${roundButton('shop',2,t.barn)}</header>
+    <header>${roundButton('home',3,t.home)}${wallet(p)}${roundButton('shop',2,words.shop)}</header>
     <div class="zoneTitle">${go('zone-'+((z+zones.length-1)%zones.length),'‹')}${go('regions',t.zone[z])}${go('zone-'+((z+1)%zones.length),'›')}</div>
     <div class="land">${areas.map((i,j)=>{
       const {stage,work,canBuild}=plotInfo(p,i,now)
@@ -48,7 +50,7 @@ export function farm(p:Save,now:number,message='') {
       `<i class="firefly" style="left:${8+(i*37)%85}%;top:${22+(i*23)%48}%;animation-delay:-${i}s">${frame('life',i%2?10:9)}</i>`).join('')}</div>
     <footer>${guest}
       <div class="dock">${go('beds',product(2)+t.garden+(beds?' !':''))}${go('animals',frame('life',7)+t.pets+(food?' !':''))}${go('storage',product(0)+t.barn)}
-        ${go('recipes',product(15)+t.craft)}${go('orders',icon(6)+t.orders)}${go('book',frame('life',15)+t.album)}</div>
+        ${go('recipes',product(15)+t.craft)}${go('orders',icon(6)+t.orders+(ticket?' !':''))}${go('book',frame('life',15)+t.album)}</div>
       <div class="shortcuts">${button('prepare',t.play+' · '+p.level)}
       ${go('summary',t.cozy+' '+comfort(p)+(next?' · '+count+'/'+next:''))}</div></footer>
     ${message?`<div class="toast">${spirit}${message}</div>`:''}`

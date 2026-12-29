@@ -51,7 +51,7 @@ export function animateActors(root:HTMLElement,motion:Motion) {
   const first=performance.now()
   let last=-1
   function tick(now:number) {
-    if (!anchor.isConnected) return
+    if (!anchor.isConnected||document.documentElement.classList.contains('calm'))return
     const elapsed=now-first, time=elapsed%idle.duration
     if (last<clip.duration) for(const event of cues(clip,last,elapsed)) burst(anchor,event)
     for(const {name,node} of bones) {

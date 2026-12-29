@@ -8,7 +8,7 @@ import type { Work } from './homestead'
 export const buildingCount=(p:Save)=>p.farm.reduce((n,v)=>n+v,0)
 export const crews=(p:Save)=>stars(p)>=rules.crewStars?2:1
 export const openZone=(p:Save,z:number)=>stars(p)>=zones[z][0] && p.level>zones[z][1]
-export const hasFarm=(p:Save)=>p.level>rules.farmWin || buildingCount(p)>0
+export const hasFarm=(p:Save)=>p.level>rules.farmWin || p.farm.slice(1).some(Boolean) || p.farm[0]>1
 export const effectValue=(p:Save,k:Effect)=>p.farm.reduce((v,rank,i)=>
   v+(rank && plots[i].effect===k?effects[k][rank-1]:0),0)
 export const hasPet=(p:Save,i:number)=>p.level>rules.animalWin && p.farm[species[i].site]>0
