@@ -66,7 +66,7 @@ it(`воспроизводит ${total} уровней без бустеров`,
     if (n > total-20) late += level.solution.length/level.turns
   }
   elapsed.sort((a,b)=>a-b)
-  const duration={p50:elapsed[total*.5-1],p95:elapsed[total*.95-1],slow:elapsed.filter(ms=>ms>50).length,max:elapsed.at(-1)}
+  const duration={p50:elapsed[total*.5-1],p95:elapsed[total*.95-1],p99:elapsed[total*.99-1],slow:elapsed.filter(ms=>ms>50).length,max:elapsed.at(-1)}
   console.log({duration,count,normal,mean:turns/total,early:early/20,late:late/20,maxSalt,maxBudget})
   expect(Math.min(...Object.values(count))).toBeGreaterThan(normal*0.15)
   expect(late).toBeGreaterThan(early)

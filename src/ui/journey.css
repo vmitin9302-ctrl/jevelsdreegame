@@ -23,6 +23,11 @@ nav .new-run { height:12.5cqw; min-height:44px; font-size:5.2cqw; width:60cqw }
 .briefing .panel>small .icon { width:4.7cqw; height:4.7cqw }
 .briefing .panel>p { font-size:3.9cqw }
 .result .panel { gap:2.2cqw }
+#pack { display:grid; gap:1.6cqw; justify-items:center }
+#app .return { bottom:max(2cqh,env(safe-area-inset-bottom)) }
+#app .farm { padding-block:max(env(safe-area-inset-top),1.8cqh) max(env(safe-area-inset-bottom),2.1cqh) }
+#app .dialog { padding-bottom:calc(8cqh + env(safe-area-inset-bottom)) }
+#app .folio { max-height:min(78cqh,calc(96cqh - 16cqw - env(safe-area-inset-top) - env(safe-area-inset-bottom))) }
 .chapters { justify-content:flex-start }
 .chapters .folio { margin-block:auto; max-height:85cqh }
 .journey { display:grid; grid-template-columns:repeat(5,1fr); width:100%; gap:.9cqw }

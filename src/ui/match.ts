@@ -101,7 +101,9 @@ export async function match(root:HTMLElement,p:Save,r:Round,save:()=>void,finish
       if(combo){
         countTask(p,'combo')
         if(p.shake&&!reduced())view.cameras.main.shake(journey.tremor,.008)
-        if(p.vibration)navigator.vibrate?.(journey.tap)
+        if(p.vibration){
+          try{navigator.vibrate?.(journey.tap)}catch{ /* Haptics can be blocked by the host. */ }
+        }
       }
       if(result==='won'){
         prize=collect(p,r)

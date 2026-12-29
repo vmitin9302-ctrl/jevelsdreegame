@@ -14,7 +14,7 @@ export function options(p:Save,paused:boolean,offline:string) {
     ${button('jump',t.jump,'plum')}${button('grant',t.grant)}`:''
   return sheet(`<h2>${paused?t.pause:t.settings}</h2>
     ${paused?pad(button('restart',t.restart,'plum')+button('home',ru.home,'wood'))+`<small>${t.spent}</small>`:''}
-    ${!paused?`<small id="offline">${offline}</small>`:''}
+    ${!paused?`<div id="pack">${offline}</div>`:''}
     ${button('manual',guide.rules,'plum')}${toggles}<small>${t.lang}</small>
     ${!paused?button('export',t.export)+button('import',t.import,'wood')+button('log',t.log,'wood')+button('reset',t.reset,'plum'):''}
     ${debug}`,'resume',paused?t.resume:ru.ready)

@@ -1,16 +1,16 @@
-// build and files are injected from the finished Vite output.
-const prefix = 'jevels-dree-'
-const current = prefix + build
+// Build, shell and files are injected by tools/precache.mjs.
+const prefix='jevels-dree-',current=prefix+build
+const absolute=name=>new URL(name,self.registration.scope).href
+const catalog=new Set(files.map(absolute))
+const documentURL=absolute('./index.html')
 
-self.addEventListener('install', event => {
-  const requests = files.map(file=>new Request(file,{cache:'reload'}))
-  event.waitUntil(caches.open(current).then(cache=>cache.addAll(requests)))
+self.addEventListener('install',event=>{
+  event.waitUntil(caches.open(current).then(cache=>cache.addAll(
+    shell.map(file=>new Request(file,{cache:'no-cache'})))))
 })
-
-self.addEventListener('activate', event => {
+self.addEventListener('activate',event=>{
   event.waitUntil(caches.keys().then(keys=>Promise.all(keys
-    .filter(key=>key.startsWith(prefix) && key!==current)
-    .map(key=>caches.delete(key)))).then(()=>self.clients.claim()))
+    .filter(k=>k.startsWith(prefix)&&k!==current).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))
 })
 
 // HTML audio may request just part of the cached track.
@@ -26,23 +26,54 @@ async function audioSlice(response, range) {
   }})
 }
 
-async function cached(request) {
-  const cache = await caches.open(current)
-  const key = request.mode==='navigate' ? './index.html' : request
-  // Only immutable files of this build are stored here. Preloads and
-  // module requests can carry different Origin headers for the same file.
-  const hit = await cache.match(key,{ignoreSearch:true,ignoreVary:true})
-  if (!hit) return fetch(request)
-  const range = request.headers.get('Range')?.match(/^bytes=(\d*)-(\d*)$/)
-  return range && /\.(mp3|m4a)$/.test(new URL(request.url).pathname) ? audioSlice(hit,range) : hit
+async function cached(key,request){
+  const cache=await caches.open(current)
+  let response=await cache.match(key,{ignoreVary:true})
+  if(!response){
+    response=await fetch(key,{cache:'no-cache'})
+    if(response.ok&&response.status===200){
+      try { await cache.put(key,response.clone()) } catch { /* A full disk should not interrupt online play. */ }
+    }
+  }
+  const range=request.headers.get('Range')?.match(/^bytes=(\d*)-(\d*)$/)
+  return response.ok&&range&&/\.(mp3|m4a)$/.test(key)?audioSlice(response,range):response
 }
-
-self.addEventListener('fetch', event => {
-  const request=event.request
-  if (request.method==='GET' && request.url.startsWith(self.registration.scope))
-    event.respondWith(cached(request))
+self.addEventListener('fetch',event=>{
+  const r=event.request
+  if(r.method!=='GET')return
+  const url=new URL(r.url)
+  url.search=''
+  const key=url.href===self.registration.scope?documentURL:url.href
+  if(catalog.has(key))event.respondWith(cached(key,r))
 })
 
+async function populate(port,download){
+  const cache=await caches.open(current)
+  const missing=async()=>{
+    const have=new Set((await cache.keys()).map(r=>r.url))
+    return [...catalog].filter(k=>!have.has(k))
+  }
+  const list=await missing()
+  let done=catalog.size-list.length
+  if(download){
+    async function fill(){
+      while(list.length){
+        const key=list.pop()
+        const response=await fetch(key,{cache:'no-cache'})
+        if(!response.ok||response.status!==200)throw Error('cache')
+        await cache.put(key,response)
+        port.postMessage({done:++done,total:catalog.size})
+      }
+    }
+    await Promise.all(Array.from({length:4},fill))
+  }
+  port.postMessage({ready:(await missing()).length===0})
+}
+
 self.addEventListener('message',event=>{
-  if(event.data==='activate') event.waitUntil(self.skipWaiting())
+  if(event.data==='activate')event.waitUntil(self.skipWaiting())
+  if(event.data==='pack'||event.data==='status'){
+    const port=event.ports[0]
+    event.waitUntil(populate(port,event.data==='pack').catch(()=>port.postMessage({failed:true})))
+  }
 })

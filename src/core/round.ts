@@ -1,6 +1,6 @@
 import { rewards, tools, toolsConfig, type Tool } from '../config/economy'
 import { Apple, col, copyBoard, row, shuffle, type Board, type Pair } from './board'
-import { cleared, gain, generate, type Level } from './levels'
+import { cleared, gain, candidate, type Level } from './levels'
 import { hammer, play, type Result } from './play'
 import type { Save } from './save'
 
@@ -104,7 +104,9 @@ export function collect(p:Save,r:Round) {
 
 export function restoreRound(r:Round|undefined,p:Save):Round|null {
   if(!r?.level||r.settled||!Number.isSafeInteger(r.level.number)||r.level.number<1||r.level.number>p.level)return null
-  const level=generate(r.level.number,r.level.design.quest==='trial')
+  if(!Number.isSafeInteger(r.level.salt)||r.level.salt<0)return null
+  const level=candidate(r.level.number,r.level.design.quest==='trial',r.level.salt)
+  if(!level||r.level.seed!==level.seed)return null
   const b=r.board, f=b?.field
   const safe=(n:number)=>Number.isSafeInteger(n)&&n>=0
   const indices=(v:number[])=>Array.isArray(v)&&v.every(i=>safe(i)&&i<cells)

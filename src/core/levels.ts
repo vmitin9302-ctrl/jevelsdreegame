@@ -1,3 +1,4 @@
+import codes from '../config/salts.json' with {type:'json'}
 import { words } from '../content/ru'
 import { appleRows, cycle, lessons, solverChoices, steps, type Plan } from '../config/levels'
 import { lessonsAt, schedule } from '../config/levelTemplates'
@@ -103,11 +104,21 @@ export function solve(level:Level,deep=false):Pair[]|null {
   }
   return null
 }
-export function generate(number:number,trial=false):Level {
-  for(let salt=0;;salt++){
-    const level=layout(number,salt,trial)
-    if(matches(masked(level.board.tiles,level.board.field)).clear.size)continue
-    const solution=solve(level)??solve(level,true)
-    if(solution)return {...level,solution}
+// An index of the first successful salt skips rejected boards. Never skip validation.
+export const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
+export function firstSalt(n:number,trial=false){
+  const i=n-1,code=codes[Math.floor(i/100)]?.[i%100]
+  return !trial&&code?Math.max(0,alphabet.indexOf(code)):0
+}
+export function candidate(number:number,trial:boolean,salt:number):Level|undefined{
+  const level=layout(number,salt,trial)
+  if(matches(masked(level.board.tiles,level.board.field)).clear.size)return
+  const solution=solve(level)??solve(level,true)
+  if(solution)return {...level,solution}
+}
+export function generate(number:number,trial=false,start=firstSalt(number,trial)):Level {
+  for(let salt=start;;salt++){
+    const level=candidate(number,trial,salt)
+    if(level)return level
   }
 }

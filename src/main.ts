@@ -2,7 +2,9 @@ import type { Tool } from './config/economy'
 import { journey } from './config/progress'
 import { title, words as t } from './content/ru'
 import { importCode } from './core/archive'
-import { generate, type Level } from './core/levels'
+import { requestLevel } from './ui/generator'
+import { button,panel } from './ui/components'
+import type { Level } from './core/levels'
 import { begin, revive, selectable } from './core/round'
 import { initial, upgrade, type Save } from './core/save'
 import { claim, refresh } from './core/tasks'
@@ -26,12 +28,15 @@ const preference=matchMedia('(prefers-reduced-motion: reduce)')
 let level:Level,kit:Tool[]=[],easy=false,fresh=false
 let game:Awaited<ReturnType<typeof match>>|undefined
 let imported:Save|null=null
+let cancelLevel:(()=>void)|undefined
 function motion() {
   document.documentElement.classList.toggle('calm',p.reduced||preference.matches)
   if(!root.classList.contains('busy'))game?.update()
 }
 preference.addEventListener('change',motion)
 function screen(body:string,type='',clip:Parameters<typeof animateActors>[1]='idle') {
+  cancelLevel?.()
+  cancelLevel=undefined
   game?.close()
   game=undefined
   root.className=''
@@ -58,12 +63,15 @@ function home() {
 function showReady() { screen(ready(p,level,kit,easy,fresh),'dialog briefing') }
 function prepare(n=p.level,trial=false) {
   if(progress(p,Date.now()))save()
-  level=generate(n,trial)
-  fresh=!p.land.visited.includes(n)
-  if(fresh&&level.design.lesson){p.land.visited.push(n);save()}
-  kit=selectable(p)
-  easy=false
-  showReady()
+  screen(panel(`<h2>${t.zone} ${n}</h2><p role="status">${t.planning}</p>${button('home',t.cancel,'wood')}`),'preparing')
+  cancelLevel=requestLevel(n,trial,result=>{
+    level=result
+    fresh=!p.land.visited.includes(n)
+    if(fresh&&level.design.lesson){p.land.visited.push(n);save()}
+    kit=selectable(p)
+    easy=false
+    showReady()
+  },()=>screen(panel(t.retryLine+button('home',t.exit))))
 }
 function finish(prize:Prize) {
   cue(prize?'won':'lost')
@@ -93,7 +101,7 @@ function start() {
 }
 function settings() {
   const scroll=root.querySelector('.folio')?.scrollTop??0
-  overlay(options(p,!!game,sw.status()))
+  overlay(options(p,!!game,sw.controls()))
   root.querySelector('.folio')?.scrollTo(0,scroll)
   if(import.meta.env.DEV)fps(root.querySelector('#fps')!)
 }
@@ -120,8 +128,9 @@ function boot() {
   else home()
 }
 const openYard=yard(root,p,save,screen)
-root.addEventListener('pointerdown',()=>prepareAudio(p),{once:true})
-root.addEventListener('keydown',()=>prepareAudio(p),{once:true})
+root.addEventListener('pointerdown',()=>prepareAudio(p))
+root.addEventListener('keydown',()=>prepareAudio(p))
+window.addEventListener('pageshow',()=>setAudio(p))
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden&&refresh(p,Date.now()))save()
   setAudio(p)
@@ -212,6 +221,7 @@ root.onclick=async event=>{
     case 'reset':overlay(confirmAction(t.verify,'confirm',t.next));break
     case 'confirm':overlay(confirmAction(t.last,'erase',t.erase));break
     case 'erase':store.reset();Object.assign(p,initial());save();boot();break
+    case 'download':sw.download();break
     case 'update':sw.apply();break
     case 'grant':
       if(import.meta.env.DEV){p.coins+=journey.debugGift;save();home()}
@@ -226,7 +236,7 @@ root.onclick=async event=>{
 
 root.querySelector('.logo')!.innerHTML=t.brand.map(v=>`<span>${v}</span>`).join(' ')
 root.querySelector('p')!.textContent=t.loading
-const preload=[p.intro?'valley':'arrival','logo','buttons','icons','gems'].map(name=>{
+const preload=(p.intro?['valley','friends','logo','buttons','icons','gems']:['arrival','buttons','panel']).map(name=>{
   const image=new Image()
   image.src=`./assets/art/${name}.webp`
   return image.decode()

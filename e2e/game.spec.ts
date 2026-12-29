@@ -176,6 +176,11 @@ test('PWA запускает первую партию, ферму и звук �
   page.on('pageerror',e=>errors.push(e.message))
   await open(page)
   await click(page,'settings')
+  await expect(page.locator('[data-do="download"]')).toBeVisible({timeout:30000})
+  const cached=await page.evaluate(async()=>(await Promise.all((await caches.keys()).map(async k=>
+    (await (await caches.open(k)).keys()).map(r=>r.url)))).flat())
+  expect(cached.some(u=>u.includes('pets4.webp')||u.includes('pasture.m4a'))).toBe(false)
+  await click(page,'download')
   await expect(page.locator('#offline')).toHaveText('Можно играть без сети',{timeout:60_000})
   await page.waitForFunction(()=>!!navigator.serviceWorker.controller)
   await expect(page.locator('#debug')).toHaveCount(0)
@@ -441,4 +446,67 @@ test('обновление ждёт меню и сохраняет партию'
   await Promise.all([page.waitForEvent('load'),click(page,'update')])
   await page.locator(field).waitFor()
   expect((await stored(page)).round).toEqual(before.round)
+})
+
+
+test('отмена подготовки и резервный подбор без Worker',async({page})=>{
+  await page.addInitScript(()=>{
+    let calls=0
+    Object.defineProperty(window,'Worker',{value:class{
+      constructor(){if(calls++)throw new Error('blocked')}
+      postMessage(){}
+      terminate(){document.body.dataset.terminated='yes'}
+    }})
+  })
+  await open(page)
+  await click(page,'prepare')
+  await click(page,'home')
+  await expect(page.locator('body')).toHaveAttribute('data-terminated','yes')
+  await click(page,'prepare')
+  await click(page,'start')
+  await page.locator(field).waitFor()
+  expect((await stored(page)).round.level.seed).toBe(generate(1).seed)
+})
+
+test('звук реагирует на сворачивание и сохраняет выбор игрока',async({page})=>{
+  await page.addInitScript(()=>{
+    const media=HTMLMediaElement.prototype
+    media.play=async function(){this.dataset.state='on';document.body.dataset.music='on'}
+    media.pause=function(){document.body.dataset.music='off'}
+  })
+  await open(page)
+  const hide=async(hidden:boolean)=>page.evaluate(v=>{
+    Object.defineProperty(document,'hidden',{configurable:true,value:v})
+    document.dispatchEvent(new Event('visibilitychange'))
+  },hidden)
+  const sound=async(state:string)=>expect(page.locator('body')).toHaveAttribute('data-music',state)
+  await sound('on')
+  await hide(true);await sound('off')
+  await hide(false);await sound('on')
+  await click(page,'settings')
+  await click(page,'music')
+  await hide(true);await hide(false);await sound('off')
+})
+
+test('запрет вибрации не теряет ход с комбинацией',async({page})=>{
+  const p=initial()
+  p.intro=true
+  p.round=begin(generate(1))
+  p.round.board.tiles[0]+=10
+  p.round.board.tiles[1]+=20
+  await page.addInitScript(value=>{
+    localStorage.setItem('jevels.dree',value)
+  },pack(p))
+  await page.goto('./')
+  await page.locator(field).waitFor()
+  await page.evaluate(()=>{
+    Object.defineProperty(navigator,'vibrate',{value:()=>{
+      document.body.dataset.pulse='yes'
+      throw new DOMException('blocked')
+    }})
+  })
+  await move(page,[0,1])
+  await expect(page.locator('body')).toHaveAttribute('data-pulse','yes')
+  const state=await stored(page)
+  expect(state.level===2||state.round.turns<p.round.turns).toBe(true)
 })
