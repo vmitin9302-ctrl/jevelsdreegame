@@ -5,7 +5,7 @@ import {resolve} from 'node:path'
 import {existsSync} from 'node:fs'
 import {deepStrictEqual,ok} from 'node:assert'
 const previous=process.argv[2]
-if(!previous||!existsSync(resolve(previous,'sw.js')))throw Error('Pass path to unpacked v1.1.0')
+if(!previous||!existsSync(resolve(previous,'sw.js')))throw Error('Pass path to a previous release folder')
 const older=await preview({configFile:false,build:{outDir:resolve(previous)},preview:{host:'127.0.0.1',port:4191}})
 let active=older
 const newer=await preview({configFile:false,preview:{host:'127.0.0.1',port:4192}})
@@ -46,7 +46,20 @@ try{
   await click('settings')
   await page.locator('[data-do="download"]').waitFor()
   deepStrictEqual(errors,[])
-  console.log('v1.1.0 → dist · preserved round at turn',before.round.turn)
+  const resumed=(await state()).round
+  deepStrictEqual(resumed.board,before.round.board)
+  await click('resume')
+  await click('continue')
+  const pair=before.round.level.solution[1]
+  if(pair){
+    const rect=await field.boundingBox()
+    for(const i of pair)await page.touchscreen.tap(rect.x+(i%8+.5)*rect.width/8,rect.y+(Math.floor(i/8)+.5)*rect.height/8)
+    await page.locator('#app:not(.busy)').waitFor()
+    const next=await state()
+    ok(next.level>before.level||next.round.turn>before.round.turn)
+  }
+  deepStrictEqual(errors,[])
+  console.log('Previous release → dist · preserved and continued round at turn',before.round.turn)
 }finally{
   await browser?.close()
   for(const s of [server,older.httpServer,newer.httpServer])s.close()
