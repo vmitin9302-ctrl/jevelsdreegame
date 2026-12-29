@@ -1,5 +1,8 @@
 import type { Tool } from './config/economy'
 import { journey } from './config/progress'
+import { unveil } from './core/story'
+import { finalScene, journal } from './ui/story'
+import './ui/story.css'
 import { title, privacy, words as t } from './content/ru'
 import { importCode } from './core/archive'
 import { requestLevel } from './ui/generator'
@@ -77,7 +80,9 @@ function prepare(n=p.level,trial=false) {
 }
 function finish(prize:Prize) {
   cue(prize?'won':'lost')
-  screen(outcome(p,level,prize),'dialog result',prize?'joy':'sad')
+  const final=!!prize&&unveil(p)
+  if(final)save()
+  screen(outcome(p,level,prize,final),'dialog result',prize?'joy':'sad')
 }
 async function enter() {
   const r=p.round!
@@ -203,7 +208,9 @@ root.onclick=async event=>{
     case 'restart':kit=p.round!.kit;easy=p.round!.easy;start();break
     case 'replace':start();break
     case 'settings':case 'leave':case 'pause':settings();break
-    case 'manual':overlay(reference(!!game));break
+    case 'manual':overlay(reference(!!game,p));break
+    case 'book':overlay(journal(p));break
+    case 'scene':overlay(finalScene(true));break
     case 'resume':overlay();break
     case 'sound':case 'music':case 'vibration':case 'reduced':case 'shake':case 'autoHint':
       p[name]=!p[name]

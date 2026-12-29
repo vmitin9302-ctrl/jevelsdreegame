@@ -2706,5 +2706,29 @@
     "purpose": "Значок Android с полями для системной маски",
     "prompt": "Create a single original square 1:1 full-bleed Android maskable app icon derived from this image of the ruby heart. Keep this exact artwork of the gold-mounted faceted red heart and two small apple blossoms, but zoom far out. Shrink the heart together with the leaves and flowers to about 55 percent of the whole canvas width, perfectly centered so every edge of every important shape is WELL INSIDE an imaginary centered circle of diameter 75 percent. Surround all sides with uninterrupted painted dark peacock teal background matching the source, subtle softly glowing turquoise halo around the heart. Ample teal padding. No new objects. No frame, no inset square, no rounded corners, no letters, no text, no watermark. Preserve the gouache jewel, softly dimensional style, warm light at top left, deep emerald shadows. Square output, no transparency.",
     "negative": "No lettering, transparent regions, border or clipped decorations."
+  },
+  {
+    "id": "wonders",
+    "file": "public/assets/art/wonders.webp",
+    "size": [
+      624,
+      624
+    ],
+    "transparent": true,
+    "purpose": "Ёж и сова, Цапля и Барсук, шесть украшений, корона, кубок, три редкие окраски, дух-помощник. Трюки используют части питомцев и ключевые кадры.",
+    "prompt": "Create one original transparent 4×4 GAME ASSET SPRITE ATLAS, square canvas, exactly 16 isolated hand-painted graphic sprites. Perfect registration is essential, 4 equal columns 4 equal rows, each sprite fully inside its own invisible square cell with 15% clear margins on all sides and NO backgrounds, no ground planes, no grid lines. Centers x and y at 12.5%, 37.5%, 62.5%, 87.5% exactly. No text, no letters, no numerals, no watermarks. Premium whimsical cozy fantasy orchard mobile game sprites. Warm honey top-left light, deep forest-teal shadows, rich hand-painted gouache with dimensional highlights, clean chunky readable silhouettes. A charming original cast. Row one, left to right: a chubby adorable hedgehog gardener wearing a straw hat and green vest carrying a tiny spade; a wise small russet owl librarian in brass spectacles holding a tiny teal book; an imposing blue storm heron with a dew tiara and wings raised, fantasy boss; a stout russet badger forest king with amber oak-leaf mantle, fantasy boss. Row two: ornate golden garden lamp with pink blossoms; short path of four pale mossy stepping stones; carved garden bench with pink spring flowers; miniature water lily pond with a stone rim. Row three: orange harvest pumpkin cart filled with apples; a festive snow-covered fir arch; radiant gold crown with central ruby; a celebratory golden trophy decorated with green leaves. Row four: a rare silver spotted puppy with floppy ears; a creamy moon cat with blue tail and golden eyes; a cute golden fluffy baby chick with a plume; a smiling guardian spirit like a teardrop of mint glow with two leafy ears. All cast members are full body, viewed in 3/4. Each asset is independent, floating on clear alpha, edges well separated.",
+    "negative": "No lettering, labels, brands, watermarks or grid lines."
+  },
+  {
+    "id": "spring",
+    "file": "public/assets/art/spring.webp",
+    "size": [
+      800,
+      450
+    ],
+    "transparent": false,
+    "purpose": "Финал пятой главы и повтор в энциклопедии",
+    "prompt": "Landscape 16:9 storybook painting for the finale of an original cozy fantasy orchard puzzle game. In the center an ancient mossy circular stone spring, a luminous turquoise stream of water bursts out in a joyous curving rush and spills down glowing steps through a valley of pink apple blossoms. A single tiny mint-green glowing spirit with leaf ears is flying over the water at the right. A distant honey coloured mill wheel turns again and there are half-timbered cottages with warm roofs. Lush dark teal fern leaves, golden sunlight, pollen, rim light. The spring and the flowing water are unmistakably the focus. Hand-painted gouache, charming theatrical light, premium animated feature production painting. No people. No letters, no borders, no interface, no typography or logo. Full bleed.",
+    "negative": "No lettering, labels, brands, watermarks or grid lines."
   }
 ]

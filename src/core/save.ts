@@ -1,5 +1,6 @@
 import { price, rewards, tools, type Tool } from '../config/economy'
 
+import { story, readStory } from './story'
 import { homestead, reviveLand } from './homestead'
 import { readTasks, tasks } from './tasks'
 import { restoreRound, type Round } from './round'
@@ -7,7 +8,7 @@ import { plots, stages } from '../config/farm'
 
 export function initial() {
   return {
-    version:5 as const, intro:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
+    version:5 as const, story:story(), intro:false, vibration:true, reduced:false, shake:true, autoHint:true, tasks:tasks(),
     round:null as Round|null, lostAt:0, failures:0, land:homestead(), farm:plots.map(()=>0), coins:rewards.wallet, level:1, stars:{} as Record<number,number>,
     inventory:{ hammer:rewards.stock, mix:rewards.stock, extra:rewards.stock },
     ranks:{ hammer:1, mix:1, extra:1 }, sound:true, music:true
@@ -34,6 +35,7 @@ export function restore(raw:string|null): Save {
     p.coins = count(data.coins,p.coins)
     for (const [key,n] of Object.entries(data.stars ?? {}))
       if (count(+key) && +key < p.level && count(n)) p.stars[+key] = Math.min(3,count(n))
+    p.story=readStory(data.story,p.level,p.stars)
     for (const k of tools) {
       p.inventory[k] = count(data.inventory?.[k],p.inventory[k])
       p.ranks[k] = Math.max(1,Math.min(price.length+1,count(data.ranks?.[k],1)))

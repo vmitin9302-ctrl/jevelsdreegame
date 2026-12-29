@@ -1,0 +1,47 @@
+import {test,expect,type Page} from '@playwright/test'
+import { initial,type Save } from '../src/core/save'
+import { pack } from '../src/core/archive'
+import { finale } from '../src/config/story'
+import type { Pair } from '../src/core/board'
+
+const tap=(page:Page,id:string)=>page.locator(`[data-do="${id}"]`).click()
+const data=(page:Page):Promise<Save>=>page.evaluate(()=>JSON.parse(localStorage.getItem('jevels.dree')!))
+async function load(page:Page,p=initial()){
+  p.intro=p.reduced=true
+  await page.addInitScript(raw=>{if(!localStorage.getItem('jevels.dree'))localStorage.setItem('jevels.dree',raw)},pack(p))
+  await page.goto('./')
+  await page.locator('.home').waitFor()
+}
+const failures=new WeakMap<Page,string[]>()
+test.beforeEach(({page})=>{
+  const errors:string[]=[]
+  failures.set(page,errors)
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+})
+test.afterEach(({page})=>{expect(failures.get(page)).toEqual([])})
+async function swap(page:Page,pair:Pair){
+  const box=(await page.locator('#field[data-busy="false"]').boundingBox())!
+  for(const i of pair)await page.touchscreen.tap(box.x+(i%8+.5)*box.width/8,box.y+(Math.floor(i/8)+.5)*box.height/8)
+  await page.locator('#app:not(.busy)').waitFor()
+}
+async function solve(page:Page){
+  await page.locator('#field[data-busy="false"]').waitFor()
+  for(const pair of (await data(page)).round!.level.solution)await swap(page,pair)
+}
+test('G1 · ручей и повтор финала',async({page})=>{
+  const p=initial()
+  p.level=finale
+  await load(page,p)
+  await tap(page,'prepare')
+  await tap(page,'start')
+  await solve(page)
+  await expect(page.locator('.spring')).toBeVisible()
+  await tap(page,'home')
+  await page.reload()
+  await tap(page,'book')
+  await tap(page,'manual')
+  await tap(page,'scene')
+  await expect(page.locator('.spring')).toBeVisible()
+  expect((await data(page)).level).toBe(finale+1)
+})

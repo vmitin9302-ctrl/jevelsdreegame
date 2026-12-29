@@ -1,3 +1,5 @@
+import { finalScene } from './story'
+import { finale } from '../config/story'
 import { price, rewards, tools, toolsConfig, type Tool } from '../config/economy'
 import { schedule } from '../config/levelTemplates'
 import { journey } from '../config/progress'
@@ -27,6 +29,7 @@ export function menu(p:Save,report:string) {
   return `<header>${wallet(p)}<div class="links">
       <button class="daily" data-do="awards" aria-label="${t.awards}">${frame('riddles',14)}${p.tasks.gift?'':gem(15)}</button>
       ${roundButton('levels',6,t.levels)}${roundButton('settings',0,t.settings)}</div></header>
+    <button class="book-tab btn plum" data-do="book">${frame('riddles',14)} Дневник</button>
     <h1 class="logo">${t.brand.map(v=>`<span>${v}</span>`).join(' ')}</h1>
     ${friends()}${report?`<div class="toast">${report}</div>`:''}
     <nav>${button(resume?'continue':'prepare',(resume?t.resume:ru.play)+' · '+(resume?p.round!.level.number:p.level))}
@@ -48,7 +51,8 @@ export function ready(p:Save,l:Level,kit:Tool[],easy:boolean,fresh:boolean) {
     ${canHelp?button('easy',(easy?'✓ ':'')+t.assist,'plum'):''}
     ${pad(button('start',t.start)+button('home',ru.home,'wood'))}`)}`
 }
-export function outcome(p:Save,level:Level,prize:Prize) {
+export function outcome(p:Save,level:Level,prize:Prize,final=false) {
+  if(final)return finalScene(false)
   const canBuy=p.round&&!p.round.revived
   const n=level.number
   const bonus=n===5?t.nearFarm:n===8?t.helloPet:''
@@ -56,6 +60,7 @@ export function outcome(p:Save,level:Level,prize:Prize) {
     <div class="rating">${[1,2,3].map(i=>`<span class="${i>prize.rating?'dim':''}">${gem(11)}</span>`).join('')}</div>
     <h3>${t.zone} ${n} ${t.finished}</h3><div class="goal">${gem(10)} +${prize.coins}</div>
     ${level.design.quest==='trial'?frame('riddles',14)+guide.medal:''}
+    ${prize.crown?'<h3>Корона мастерства!</h3>':''}
     ${prize.gift?`<p>${ru.gift} · ${toolNames[prize.gift]}</p>`:''}
     ${bonus?`<small>${bonus}</small>`:''}
     ${button('prepare',t.next)}
@@ -77,10 +82,10 @@ export function workshop(p:Save) {
 }
 export function chapters(p:Save,page:number) {
   const first=page*schedule.chapter+1,end=first+schedule.chapter-1
-  const line=t.chapters[page%t.chapters.length]
+  const line=end===finale?['Сердце источника','Отыщи родник под корнями яблони.','Ещё немного, и вода вернётся в долину!']:t.chapters[page%t.chapters.length]
   const list=Array.from({length:schedule.chapter},(_,i)=>{
     const n=first+i,kind=format(n)
-    const marker=kind==='normal'?'':frame('riddles',kind==='keeper'?5:0)
+    const marker=p.story.crowns.includes(n)?frame('wonders',10):kind==='normal'?'':frame('riddles',kind==='keeper'?5:0)
     const stars=p.stars[n]??0
     return button('level-'+n,`<b>${n}</b>${marker}<small>${gem(11).repeat(stars)}</small>`,n===p.level?'green':kind==='keeper'?'plum':'wood',n>p.level)
   }).join('')

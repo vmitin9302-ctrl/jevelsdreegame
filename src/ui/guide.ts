@@ -1,3 +1,4 @@
+import type { Save } from '../core/save'
 import { progression, phaseTargets, type Feature } from '../config/levelTemplates'
 import { matrix, obstacles, sources, type Obstacle } from '../config/obstacles'
 import { hazardRules, traps, type Trap } from '../config/traps'
@@ -24,9 +25,9 @@ export function lesson(l:Level,fresh:boolean) {
   const k=l.design.lesson
   return fresh&&k?`<p class="lesson">${symbol(k)} <b>${g.entries[k][0]}</b> · ${g.entries[k][1]}</p>`:`<p>${briefing(l)}</p>`
 }
-export function reference(paused:boolean) {
+export function reference(paused:boolean,p:Save) {
   return `<div class="overlay sheet manual"><div class="folio"><h2>${g.rules}</h2>
-    <p>${g.manual}</p><small>${g.layers}</small>
+    ${p.story.restored?button('scene','Как вернулся ручей'):''}<p>${g.manual}</p><small>${g.layers}</small>
     ${progression.map(({item:k,n})=>{
       const b=matrix[k as Obstacle]
       return `<article><h3>${symbol(k)} ${g.entries[k][0]} · ${n}</h3><p>${g.entries[k][1]}</p>

@@ -1,3 +1,4 @@
+import { markVictory } from './story'
 import { rewards, tools, toolsConfig, type Tool } from '../config/economy'
 import { Apple, col, copyBoard, row, shuffle, type Board, type Pair } from './board'
 import { cleared, gain, candidate, type Level } from './levels'
@@ -97,9 +98,10 @@ export function collect(p:Save,r:Round) {
   const gift = first && n % rewards.toolEvery === 0 ? tools[(n/rewards.toolEvery-1) % tools.length] : null
   if (gift) p.inventory[gift]++
   p.coins += coins
+  const crown=markVictory(p,r)
   if (first) p.level++
   p.stars[n] = Math.max(p.stars[n] ?? 0,rating)
-  return { rating, coins, gift }
+  return { rating, coins, gift, crown }
 }
 
 export function restoreRound(r:Round|undefined,p:Save):Round|null {
