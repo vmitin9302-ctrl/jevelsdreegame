@@ -10,7 +10,7 @@ import type { Save } from '../core/save'
 import { cue, petVoice } from './audio'
 import { farm, regions, detail, designs, summary } from './farm'
 import { button } from './components'
-import { go, time } from './farmArt'
+import { go, time, timer } from './farmArt'
 import * as panes from './barn'
 import './yard.css'
 
@@ -50,7 +50,13 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       pet:()=>[t.pet[i],panes.friend(p,i,now,motion)],closet:()=>[t.hat,panes.closet(p,i)],
       breed:()=>[t.choice,panes.family(p,i)],book:()=>[t.album,panes.book(p)],
       fair:()=>[t.feast,panes.exhibit(p,now)],visit:()=>[t.event,panes.visitor(p)],
-      locked:()=>[t.farm,(s.work.length?t.faster+' · '+t.building[0]+'<br>':'')+t.farmLock]
+      locked:()=>{
+        const w=s.work.find(item=>item.site===0)
+        const lesson=w?timer(w.end,w.start,now)+'<p>'+t.workHint+'</p>':
+          p.farm[0]?'<p>'+t.houseDone+'</p>':
+          p.level>rules.lessonWin?go('plot-0',t.first):''
+        return [w?t.faster+' · '+t.building[0]:t.farm,lesson+'<p>'+t.farmLock+'</p>']
+      }
     }
     let overlay=''
     const view=views[parse(current).name]

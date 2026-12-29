@@ -552,3 +552,17 @@ test('полная глава без подмены прогресса, хран
   expect(result.level).toBe(31)
   expect(result.land.trials).toContain(30)
 })
+
+
+test('пропущенная бесплатная стройка доступна на ферме до пятой победы',async({page})=>{
+  await fixture(page,4)
+  await page.clock.install()
+  await open(page)
+  await click(page,'farm')
+  await page.locator('.sheet [data-do="yard-plot-0"]').click()
+  await click(page,'yard-build-0')
+  await expect(page.locator('.sheet .timer')).toBeVisible()
+  await page.clock.fastForward(31000)
+  await expect(page.locator('.sheet')).toContainText('Дом Миры готов!')
+  expect((await stored(page)).farm[0]).toBe(1)
+})
