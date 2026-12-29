@@ -1,6 +1,7 @@
 name: Jevels Dree Pages
 on:
   push:
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 
@@ -14,6 +15,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,8 +25,32 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm test
-      - run: npm run build
+      - name: TypeScript
+        run: npm run typecheck
+      - name: Vitest
+        run: npm test
+      - name: Replay 10000 levels and chapter trials
+        run: npm run validate -- --disableConsoleIntercept
+      - name: Check the economy
+        run: npm run balance
+      - name: Profile level generation
+        run: npm run benchmark
+      - name: Build and verify assets
+        run: |
+          npm run build
+          npm run packaging
+      - name: Install browser for release checks
+        run: npx playwright install --with-deps chromium
+      - name: Cold start and browser smoke on the release build
+        env:
+          PLAY_URL: http://127.0.0.1:4173/
+        run: |
+          npm run startup
+          npm run preview -- --port 4173 --strictPort &
+          preview=$!
+          trap 'kill "$preview" 2>/dev/null || true' EXIT
+          curl --fail --silent --retry 15 --retry-connrefused --retry-delay 1 "$PLAY_URL" >/dev/null
+          npm run smoke -- --reporter=list
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist

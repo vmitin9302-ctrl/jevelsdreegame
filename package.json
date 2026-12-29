@@ -1,6 +1,6 @@
 {
   "name": "jevelsdreegame",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -18,7 +18,8 @@
     "upgrade": "node tools/upgrade.mjs",
     "device": "node tools/device.mjs",
     "playtest": "node tools/playtest.mjs",
-    "packaging": "node tools/packaging.mjs"
+    "packaging": "node tools/packaging.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "6.0.1",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"

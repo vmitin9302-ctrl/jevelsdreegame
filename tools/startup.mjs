@@ -6,8 +6,16 @@ const server=await preview({configFile:false,preview:{host:'127.0.0.1',port:4190
   name:'byte-counter',
   configurePreviewServer(s){
     s.middlewares.use((req,res,next)=>{
+      // Count payload chunks too. The preview server can send compressed JS without Content-Length.
+      let size=0
+      for(const method of ['write','end']){
+        const send=res[method]
+        res[method]=function(data,...rest){
+          if(typeof data==='string'||ArrayBuffer.isView(data))size+=Buffer.byteLength(data)
+          return send.call(this,data,...rest)
+        }
+      }
       res.on('finish',()=>{
-        const size=Number(res.getHeader('content-length')??0)
         if(res.statusCode===200){
           bytes+=size
           paths.push(req.url)
