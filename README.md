@@ -1,6 +1,6 @@
 # Jevels Dree · Яблоневый ручей
 
-[**Открыть игру**](https://vmitin9302-ctrl.github.io/jevelsdreegame/) · [Снимки, видео и FAQ](https://vmitin9302-ctrl.github.io/jevelsdreegame/about/) · [Отчёт 1.4](docs/REPORT-1.4.md) · [Отчёт 1.3](docs/REPORT-1.3.md) · [Аудит 1.2](docs/AUDIT.md) · [Выпуски](https://github.com/vmitin9302-ctrl/jevelsdreegame/releases) · [История изменений](CHANGELOG.md) · [Сборки](https://github.com/vmitin9302-ctrl/jevelsdreegame/actions/workflows/pages.yml)
+[**Открыть игру**](https://vmitin9302-ctrl.github.io/jevelsdreegame/) · [Снимки, видео и FAQ](https://vmitin9302-ctrl.github.io/jevelsdreegame/about/) · [Отчёт 1.5](docs/REPORT-1.5.md) · [Отчёт 1.4](docs/REPORT-1.4.md) · [Отчёт 1.3](docs/REPORT-1.3.md) · [Аудит 1.2](docs/AUDIT.md) · [Выпуски](https://github.com/vmitin9302-ctrl/jevelsdreegame/releases) · [История изменений](CHANGELOG.md) · [Сборки](https://github.com/vmitin9302-ctrl/jevelsdreegame/actions/workflows/pages.yml)
 
 ![Мира и Искра в долине Яблоневого ручья](public/about/cover.webp)
 
@@ -10,6 +10,18 @@
   <img src="docs/screenshots/menu.webp" width="31%" alt="Мира и Искра в главном меню">
   <img src="docs/screenshots/field20.webp" width="31%" alt="Встреча с хранителем">
   <img src="docs/screenshots/valley.webp" width="31%" alt="Ферма с питомцами">
+</p>
+
+## Что изменилось в 1.5
+
+Очки, лёд и яблоки засчитываются в момент сбора. Подсказки первых полян учитывают цель. Нажмите на число ходов, чтобы узнать прогноз звёзд. Чтобы опустить яблоко в корзину, освободите клетки под ним или сдвиньте его так, чтобы соседние камни составили ряд.
+
+На ферме теперь видны свободный участок, стройка и готовая постройка. В карточках указаны расходы и награды, а перед стартом видно, откуда взялись дополнительные ходы. После первой, пятой и десятой побед загляните в дневник Миры. В нём остаётся последняя сцена у ручья.
+
+<p>
+  <img src="docs/screenshots/v15/banner.webp" width="31%" alt="Начисление 40 очков в первой волне">
+  <img src="docs/screenshots/v15/work.webp" width="31%" alt="Дом уже построен, у колодца идут работы">
+  <img src="docs/screenshots/v15/brook-10.webp" width="31%" alt="На берег возвращается стрекоза">
 </p>
 
 ## Радуга и эффекты в 1.4

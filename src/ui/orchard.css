@@ -24,6 +24,8 @@
 .home:has(.toast) .logo { width:min(65cqw,33cqh); top:15cqh }
 .home .toast { top:38%; font-size:3.7cqw; padding-inline:5cqw }
 .home:has(.new-run) .mira { width:min(52cqw,22cqh) }
+.result>.pollen { top:16%; left:22%; z-index:-1 }
+.farm>.pollen { z-index:-1 }
 .result .friends { height:29cqh }
 .result .mira { width:min(49cqw,21cqh) }
 .result .friends .fox { width:30cqw; bottom:17%; right:6% }
