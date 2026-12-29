@@ -1,4 +1,5 @@
 import { chromium,test,expect,type Page } from '@playwright/test'
+import app from '../package.json' with {type:'json'}
 import { pack } from '../src/core/archive'
 import { initial } from '../src/core/save'
 import { generate } from '../src/core/levels'
@@ -620,7 +621,7 @@ test('публичное обращение не получает имя пит�
   await click(page,'settings')
   await click(page,'support')
   const text=await page.locator('#code').inputValue()
-  expect(text).toContain('Jevels Dree ')
+  expect(text).toContain('Jevels Dree '+app.version)
   expect(text).toContain('seed '+generate(1).seed)
   expect(text).not.toMatch(/JD5|Ласточка/)
   await expect(page.locator('a[href*="github.com"]')).toHaveAttribute('href','https://github.com/vmitin9302-ctrl/jevelsdreegame/issues/new')

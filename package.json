@@ -19,7 +19,8 @@
     "device": "node tools/device.mjs",
     "playtest": "node tools/playtest.mjs",
     "packaging": "node tools/packaging.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "live": "node tools/live.mjs"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "6.0.1",
