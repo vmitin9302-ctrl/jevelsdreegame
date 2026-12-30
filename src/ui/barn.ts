@@ -51,7 +51,10 @@ export function ordersPanel(p:Save) {
 }
 export function stable(p:Save,now:number) {
   if(p.level<=rules.animalWin) return t.petLock
-  return pad(go('feedall',t.mass)+go('takeall',t.all))+
+  const first=species.findIndex((_,i)=>hasPet(p,i))
+  const play=first<0?'':go('park-'+first,frame('life',7)+'На игровую поляну',false,'green')+
+    '<small>Проведи пальцем по питомцу во дворе, чтобы погладить. На поляне перетащи игрушку на траву.</small>'
+  return play+pad(go('feedall',t.mass)+go('takeall',t.all))+
     grid(species.map((s,i)=>{
       const pet=p.land.pets[i]
       if(!hasPet(p,i))return go('plot-'+s.site,icon(7)+t.building[s.site])
@@ -73,6 +76,7 @@ export function friend(p:Save,i:number,now:number,motion:string) {
   return `${petArt(p,i,happy<2&&motion==='idle'?'sleep':motion)}<h3>${pet.name||t.names[i]} · ${t.breed[b]}</h3>
     <small>${t.talks[i][talk]} ${t.nature[i]}</small>
     <small>${t.friend} ${'♥'.repeat(heart)} · ${t.mood} ${happy}/5 · ${t.fed} ${remaining}/5</small>
+    ${go('park-'+i,frame('life',6+s.toy)+'Играть на поляне',false,'green')}
     ${food}${pad(go('petting-'+i,t.petting)+go('clean-'+i,frame('life',5)+t.brush))}
     ${pad(go('fun-'+i,frame('life',6+s.toy)+t.fun)+go('closet-'+i,t.hat))}
     ${pet.request!==day(now)+1?go('want-'+i,t.request+product(s.food)+' −1 · '+gem(10)+'+'+bonding.requestCoins):''}

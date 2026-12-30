@@ -10,6 +10,7 @@
 .stride .paw { display:block; animation:footfall var(--pace) linear infinite }
 .stride .fore { clip-path:inset(var(--ankle) calc(100% - var(--split)) 0 0); transform-origin:27% var(--ankle) }
 .stride .hind { clip-path:inset(var(--ankle) 0 0 var(--split)); transform-origin:65% var(--ankle); animation-delay:calc(-.5 * var(--pace)) }
+.land .track { position:absolute; inset:0 auto auto 0; width:4cqw; aspect-ratio:1; translate:-50% -50%; pointer-events:none }
 .critter .animal { pointer-events:none; animation-iteration-count:1 }
 .critter[data-do=yard-pet-1] .animal { width:90% }
 .farm [data-do=yard-plot-12] .building { scale:calc(.90 * var(--stage)); translate:-4% -9% }

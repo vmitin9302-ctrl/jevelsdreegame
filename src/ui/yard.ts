@@ -1,4 +1,6 @@
 import { crops,gather,sowEmpty } from '../core/harvest'
+import { meadow,playTogether } from './meadow'
+import { greetWalkers } from './touchPet'
 import { planting,sendToBarn } from './garden'
 import './garden.css'
 import { animateActors } from './actors'
@@ -14,7 +16,7 @@ import { effects, plots, rules, zones } from '../config/farm'
 import { species } from '../config/breeds'
 import { tools } from '../config/economy'
 import { ru as t,toolNames } from '../content/ru'
-import { changeWork, comfort, construct, hasFarm, openZone, redesign, settle, unlocks } from '../core/farm'
+import { changeWork, comfort, construct, hasFarm, hasPet, openZone, redesign, settle, unlocks } from '../core/farm'
 import { safeName } from '../core/homestead'
 import { care, dress, feed, greet, milk, show, switchBreed, visit } from '../core/pets'
 import { craft, deliver, pick, plant, sell } from '../core/products'
@@ -73,6 +75,12 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     next=Math.min(...changes,...s.pets.map(pet=>pet.end>now?pet.end:Infinity))
     if(message) { save();cue('reward') }
     if(!hasFarm(p)&&!(i===0&&name==='plot'&&p.level>rules.lessonWin)) current='locked'
+    if(current===key&&name==='park'&&hasPet(p,i)){
+      clearTimeout(timeout)
+      screen(meadow(p,i),'farm meadow')
+      playTogether(root,p,i,save)
+      return
+    }
     if(current===key&&(beds||name==='sow'||name==='sowall')){
       const panel=root.querySelector<HTMLElement>('.garden-page .folio')
       const html=planting(p,now,name,i)
@@ -142,6 +150,7 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     }
     const edit=name==='decorate'&&current===key?{slot:i,undo:!!undo}:undefined
     screen(farm(p,now,notice||message,completed,!!overlay,edit)+overlay,'farm',motion==='harvest'?'harvest':notice||message?'build':'idle')
+    if(current==='map')greetWalkers(root,p,save)
     if(previous.name===name&&previous.i===i) root.querySelector('.folio')?.scrollTo(0,scroll)
     if(overlay) root.querySelectorAll<HTMLElement>('.farm > :not(.sheet,.toast)').forEach(el=>{el.inert=true})
     if(!openZone(p,s.zone)&&!s.work.length&&s.zone!==0) s.zone=0

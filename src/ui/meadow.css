@@ -1,0 +1,64 @@
+.farm.meadow {
+  background:#97b338 url('/assets/art/play-meadow.webp') center / 100% 100% no-repeat;
+  justify-content:start; gap:1cqh; padding-inline:3cqw
+}
+.meadow header { gap:1cqw }
+.meadow header>.btn { width:19cqw; font-size:4.2cqw; min-height:max(44px,11.5cqw) }
+.pet-name { flex:1; display:flex; align-items:center; justify-content:space-between; min-width:0; gap:1cqw }
+.pet-name h2 { font-size:6cqw; overflow-wrap:anywhere; flex:1; text-shadow:0 2px 2px #472706,0 0 6px #462b02 }
+.pet-name .btn { width:max(44px,11cqw); min-height:max(44px,11cqw) }
+.friendship { display:flex; gap:.7cqw; filter:drop-shadow(0 2px 2px #4f250a94) }
+.friendship .empty { filter:brightness(.4) saturate(.55) }
+.friendship .icon { width:6.8cqw; height:6.8cqw }
+.lawn { position:absolute; inset:28% 0 26%; touch-action:none }
+.lawn .butterfly {
+  position:absolute; left:84%; top:16%; width:max(44px,14cqw); aspect-ratio:1;
+  translate:-50% -50%; filter:drop-shadow(0 3px 2px #49250072)
+}
+.lawn .butterfly .sprite { width:100%; height:100%; animation:flutter .53s steps(1) infinite,bob 2.7s ease-in-out infinite }
+@keyframes flutter {
+  0%,100% { background-position:0 0 }
+  25%,75% { background-position:100% 0 }
+  50% { background-position:0 100% }
+}
+.lawn .destination { position:absolute; width:10cqw; aspect-ratio:1; translate:-50% -50%; pointer-events:none }
+.lawn .paw-mark,.track .paw-mark { width:100%; height:100% }
+.lawn .call { position:absolute; inset:0; width:100% }
+.lawn .call:enabled:active { transform:none }
+.lawn .companion {
+  position:absolute; width:38%; aspect-ratio:1; left:50%; top:57%; transform:translate(-50%,-50%);
+  touch-action:none; filter:drop-shadow(0 .9cqw .9cqw #44220a65)
+}
+.lawn .companion:enabled:active { transform:translate(-50%,-50%) }
+.lawn .animal { width:90%; animation:none; pointer-events:none; transform-origin:50% 87% }
+.lawn .animal[data-pet="4"] .torso { animation:hoverBee .7s ease-in-out infinite }
+.thrown,.carried,.brushing,.affection { position:absolute; display:block; aspect-ratio:1; pointer-events:none }
+.thrown { width:11cqw; translate:-50% -50%; filter:drop-shadow(0 3px 2px #4925006b) }
+.carried { width:31%; left:7%; top:53% }
+.brushing { width:38%; top:7%; left:13%; filter:drop-shadow(0 1px 2px #40240e8a) }
+.thrown .sprite,.carried .sprite,.brushing .sprite { width:100%; height:100% }
+.affection {
+  display:flex; align-items:center; gap:.6cqw; justify-content:center;
+  top:-20%; left:50%; translate:-50% 0; aspect-ratio:auto; white-space:nowrap;
+  color:#fff; font:800 5.7cqw/1 Alegreya,serif; text-shadow:0 2px 1px #40110f,0 0 4px #4e1212;
+  animation:hearts-up 1.45s both
+}
+.critter .affection { font-size:4.4cqw; top:-12% }
+.critter.greeting .animal { animation:happy-pet .7s ease-out }
+.critter.greeting>.sprite { visibility:hidden }
+@keyframes hearts-up { 0% { opacity:0; transform:scale(.6) } 18% { opacity:1 } 75% { opacity:1; transform:translateY(-45%) } to { opacity:0; transform:translateY(-70%) } }
+@keyframes happy-pet { 26% { translate:0 -18%; rotate:6deg } 66% { translate:0 -4%; rotate:-6deg } }
+.calm .affection { animation:expire 1.45s step-end both!important }
+.play-kit {
+  margin-top:auto; width:100%; display:grid; gap:1.2cqw;
+  border:solid 4cqw transparent; border-image:url('/assets/art/panel.webp') 17% fill / 8cqw stretch;
+  padding:1.6cqw 1cqw
+}
+.play-kit p { font-size:3.65cqw; line-height:1.14; min-height:2.28em; display:grid; place-items:center }
+.pet-games { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1cqw }
+#app .pet-games>.btn {
+  width:100%; flex-direction:column; gap:0; min-height:max(51px,16cqw);
+  font-size:4.05cqw; line-height:1; touch-action:none
+}
+.pet-games .btn>.sprite,.pet-games .btn>.icon { width:8.3cqw; height:8.3cqw }
+.play-kit small { font-size:3.45cqw }
