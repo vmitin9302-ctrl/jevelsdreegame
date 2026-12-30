@@ -15,9 +15,35 @@
 #app .briefing .panel>* {flex-shrink:0}
 #exercise { display:grid; justify-items:center }
 .classes .folio { margin:auto }
-.ornament { position:absolute; top:47%; width:15cqw; aspect-ratio:1; pointer-events:none }
+.ornament {
+  position:absolute; top:46%; width:15cqw; aspect-ratio:1; translate:0 -50%;
+  pointer-events:auto; filter:drop-shadow(0 3px 2px #4d290a65); z-index:1
+}
 .ornament>.sprite { width:100%; height:100% }
-.pos0 { left:2% } .pos1 { left:42%; top:43% } .pos2 { right:2% }
+.ornament>.icon { position:absolute; width:9cqw; height:9cqw; top:-28%; left:20%; animation:bob 1.6s infinite }
+.ornament.chosen { filter:drop-shadow(0 0 3px #ffe592) drop-shadow(0 2px 1px #663606) }
+.pos0 { left:2% } .pos1 { left:42.5%; top:46.5% } .pos2 { right:2%; top:48% }
+.sites-3 .pos2 { top:57% }
+.sites-3 .pos1 { left:37%; top:46% }
+.farm:has(.studio) header { font-size:4.3cqw; color:#fff8ca; text-shadow:0 1px 3px #412202,0 2px 1px #45260b,0 0 6px #522814 }
+.farm:has(.studio) header h2 { font-size:5.6cqw }
+.farm:has(.studio) .site .property>b,.farm:has(.studio) .critter>.sprite { display:none }
+.farm footer.studio { gap:1.1cqw }
+.studio .swatches { display:flex; width:100%; gap:.45cqw }
+#app .farm .studio .btn { font-size:4.3cqw; min-height:max(44px,11.6cqw); font-family:Alegreya,serif }
+#app .farm .swatches .btn {
+  flex:1; min-width:0; flex-direction:column; gap:0; min-height:max(50px,15cqw);
+  white-space:nowrap; font:800 3.15cqw/1.1 Alegreya,serif
+}
+.swatches .sprite { width:9cqw; height:9cqw; filter:drop-shadow(0 2px 2px #39170b99) }
+.farm:has(.pos1,.sites-3) footer>[data-do=yard-visit] {
+  top:max(17%,calc(max(1.8cqh,env(safe-area-inset-top)) + 12cqw + max(11cqw,44px) + 1.35cqh));
+  width:16cqw; left:42%; min-height:max(44px,13cqw)
+}
+.farm:has(.pos1,.sites-3) footer>[data-do=yard-visit] span {
+  position:absolute; clip-path:inset(50%)
+}
+.farm:has(.pos1,.sites-3) footer>[data-do=yard-visit] .sprite { width:12cqw; height:12cqw }
 .courier .sprite { animation:deliver 1.4s ease-in-out }
 @keyframes deliver { 0% { transform:translate(-12cqw,9cqw) scale(.5) } 50% { transform:translate(5cqw,-8cqw) scale(2) } }
 .tool>.sprite { width:11cqw; height:11cqw }

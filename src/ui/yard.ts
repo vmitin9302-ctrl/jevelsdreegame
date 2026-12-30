@@ -7,14 +7,14 @@ import { nursery as careConfig } from '../config/nursery'
 import { register,tend } from '../core/nursery'
 import { nursery } from './nursery'
 import { arrange,season,specialize,syncOrders } from '../core/seasons'
-import { landscaper } from './seasons'
+import { landscaper,ornaments } from './seasons'
 import { forge } from '../core/market'
 import { journalEntry } from './statistics'
 import { effects, plots, rules, zones } from '../config/farm'
 import { species } from '../config/breeds'
 import { tools } from '../config/economy'
 import { ru as t,toolNames } from '../content/ru'
-import { changeWork, construct, hasFarm, openZone, redesign, settle, unlocks } from '../core/farm'
+import { changeWork, comfort, construct, hasFarm, openZone, redesign, settle, unlocks } from '../core/farm'
 import { safeName } from '../core/homestead'
 import { care, dress, feed, greet, milk, show, switchBreed, visit } from '../core/pets'
 import { craft, deliver, pick, plant, sell } from '../core/products'
@@ -56,11 +56,13 @@ export function progress(p:Save,now:number,completed?:number[]) {
 }
 export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
   let current='map',timeout=0,next=Infinity,returnToBeds=false
+  let undo:number[]|undefined
   function render(key:string,notice='',motion='idle') {
     const now=Date.now(),s=p.land
     const {name,i,j}=parse(key)
     const scroll=root.querySelector('.folio')?.scrollTop??0
     const previous=parse(current)
+    if(name!=='decorate')undo=undefined
     current=key
     const completed:number[]=[]
     const message=progress(p,now,completed)
@@ -87,6 +89,17 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       tick()
       return
     }
+    const studio=root.querySelector('.studio')
+    if(name==='decorate'&&current===key&&studio&&!message&&!notice){
+      const active=(document.activeElement as HTMLElement)?.dataset.do
+      root.querySelectorAll('.ornament').forEach(item=>item.remove())
+      root.querySelector('.land')!.insertAdjacentHTML('afterbegin',ornaments(p,i))
+      root.querySelector('header>b')!.textContent=t.cozy+' '+comfort(p)
+      studio.outerHTML=landscaper(p,now,i,!!undo)
+      if(active)root.querySelector<HTMLElement>('[data-do="'+active+'"]')?.focus({preventScroll:true})
+      tick()
+      return
+    }
     const petPanel=root.querySelector<HTMLElement>('.sheet .pet-state')
     if(name==='pet'&&current===key&&previous.name===name&&previous.i===i&&petPanel){
       const active=(document.activeElement as HTMLElement)?.dataset.do
@@ -103,7 +116,6 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       return
     }
     const views:Record<string,()=>[string,string]>={
-      decorate:()=>['Украшения',landscaper(p,now,i)],
       family:()=>['Питомник',nursery(p,i,now)],
       regions:()=>[t.plots,regions(p)],plot:()=>[t.building[i],detail(p,i,now)],
       summary:()=>[t.cozy,summary(p)],design:()=>[t.design,designs(p,i,j)],
@@ -127,7 +139,8 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       const close=returnToBeds&&name==='storage'?go('backbeds','К грядкам'):go('map',t.close)
       overlay=`<div class="overlay sheet"><div class="folio"><h2>${title}</h2>${html}</div>${hasFarm(p)?close:button('home',t.home)}</div>`
     }
-    screen(farm(p,now,notice||message,completed,!!overlay)+overlay,'farm',motion==='harvest'?'harvest':notice||message?'build':'idle')
+    const edit=name==='decorate'&&current===key?{slot:i,undo:!!undo}:undefined
+    screen(farm(p,now,notice||message,completed,!!overlay,edit)+overlay,'farm',motion==='harvest'?'harvest':notice||message?'build':'idle')
     if(previous.name===name&&previous.i===i) root.querySelector('.folio')?.scrollTo(0,scroll)
     if(overlay) root.querySelectorAll<HTMLElement>('.farm > :not(.sheet,.toast)').forEach(el=>{el.inert=true})
     if(!openZone(p,s.zone)&&!s.work.length&&s.zone!==0) s.zone=0
@@ -193,7 +206,23 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
         const prize=name==='walk'&&!p.kennel.families[i].walk?(p.coins>cash?'Подарок · +'+(p.coins-cash):'В долине гость!'):careConfig.voices[(j+i)%3]
         return result(ok,'family-'+i,'Нужны дружба, корм и свободное место','joy',prize)
       }
-      case 'place':case 'remove':return result(arrange(p,i,name==='remove'?-1:j,now),'map')
+      case 'spot':return render('decorate-'+i)
+      case 'place':case 'remove':{
+        const before=p.garden.layout.slice()
+        if(!arrange(p,i,name==='remove'?-1:j,now))return render(current,t.locked)
+        if(before.every((id,k)=>id===p.garden.layout[k]))return
+        undo=before
+        save()
+        cue('build')
+        return render('decorate-'+i)
+      }
+      case 'undo':
+        if(!undo)return
+        p.garden.layout=undo
+        undo=undefined
+        save()
+        cue('build')
+        return render(current)
       case 'spec':return result(specialize(p,i,j),'plot-'+i)
       case 'barnspace':return render('storage')
       case 'backbeds':return render('beds')

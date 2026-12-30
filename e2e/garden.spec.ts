@@ -156,3 +156,72 @@ test('F2 · выбор участка, сравнение ступеней и н
   await expect(page.locator('.phase-0')).toHaveCount(6)
   expect((await state(page)).farm[6]).toBe(2)
 })
+
+test('F3 · украшения на карте, перестановка, отмена и сохранение',async({page},info)=>{
+  await page.setViewportSize({width:360,height:640})
+  await start(page,p=>{
+    p.land.visit=0
+    p.farm[1]=3;p.farm[5]=2
+    p.shop.owned=[0,1,2,3,4,5]
+  })
+  const layout=async()=>(await state(page)).garden.layout.slice(0,3)
+  await act(page,'yard-summary')
+  await act(page,'yard-decorate-0')
+  await expect(page.locator('.swatches button')).toHaveCount(6)
+  const landscape=await page.locator('.vista').elementHandle()
+  await act(page,'yard-place-0-0')
+  await act(page,'yard-spot-1')
+  await act(page,'yard-place-1-5')
+  await act(page,'yard-spot-2')
+  await act(page,'yard-place-2-2')
+  expect(await layout()).toEqual([0,5,2])
+  expect(await landscape!.evaluate(el=>el.isConnected)).toBe(true)
+  await act(page,'yard-place-2-0')
+  expect(await layout()).toEqual([2,5,0])
+  await act(page,'yard-undo')
+  expect(await layout()).toEqual([0,5,2])
+  await expect(page.locator('[data-do=yard-undo]')).toBeDisabled()
+  await act(page,'yard-remove-2')
+  expect(await layout()).toEqual([0,5,-1])
+  await act(page,'yard-undo')
+  for(const [width,height] of [[320,568],[360,640],[390,844],[430,932]]){
+    await page.setViewportSize({width,height})
+    const overflow=await page.locator('.studio button').evaluateAll(buttons=>buttons.some(b=>
+      b.scrollWidth>b.clientWidth+1||b.getBoundingClientRect().bottom>innerHeight||b.getBoundingClientRect().width<44))
+    expect(overflow,'мастерская '+width).toBe(false)
+    if(width===360||width===390)await page.screenshot({path:info.outputPath('studio'+width+'.png')})
+  }
+  await act(page,'yard-map')
+  await page.reload()
+  await act(page,'farm')
+  expect(await layout()).toEqual([0,5,2])
+  await page.waitForTimeout(480)
+  await page.screenshot({path:info.outputPath('decorated.png')})
+  await act(page,'yard-spot-1')
+  await expect(page.locator('[data-do=yard-undo]')).toBeDisabled()
+  await act(page,'yard-map')
+  await act(page,'yard-visit')
+  await expect(page.locator('.folio')).toBeVisible()
+})
+
+test('F3 · на семи участках доступны питомцы, гость, украшения и стройки',async({page},info)=>{
+  await page.setViewportSize({width:320,height:568})
+  await start(page,p=>{
+    p.land.visit=1
+    p.farm.fill(3)
+    p.garden.layout=p.garden.layout.map((_,i)=>i%3)
+  })
+  for(let zone=0;zone<7;zone++){
+    if(zone)await act(page,'yard-zone-'+zone)
+    await expect(page.locator('.ornament')).toHaveCount(3)
+    const blocked=await page.locator('.land button,[data-do=yard-visit]').evaluateAll(buttons=>buttons.filter(b=>{
+      const {x,y,width,height}=b.getBoundingClientRect()
+      return !b.contains(document.elementFromPoint(x+width/2,y+height/2))
+    }).map(b=>b.dataset.do))
+    expect(blocked,'Участок '+zone).toEqual([])
+    const clear=await page.locator('.property>b').evaluateAll(signs=>signs.every(b=>
+      b.scrollWidth<=b.clientWidth+1&&b.getBoundingClientRect().bottom<document.querySelector('.dock')!.getBoundingClientRect().top))
+    expect(clear,'Подписи '+zone).toBe(true)
+    if(zone===2||zone===5)await page.screenshot({path:info.outputPath('zone'+zone+'.png')})
+  }
+})

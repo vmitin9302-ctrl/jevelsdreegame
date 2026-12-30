@@ -28,4 +28,4 @@ export const rules={
   maxCycles:2, baseSlots:32, sale:1, premiumSale:6, plotCount:6,
   day:86400000, initialFeed:3, orderTurn:1, seats:3, decorCap:20
 }
-export const positions=[[[30,38],[70,61]],[[30,32],[70,42],[40,65]],[[27,31],[72,34],[27,61],[72,63]]]
+export const positions=[[[30,38],[70,61]],[[30,32],[70,42],[33,62]],[[27,31],[72,34],[27,61],[72,63]]]

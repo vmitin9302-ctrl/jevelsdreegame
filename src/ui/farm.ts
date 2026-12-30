@@ -1,5 +1,5 @@
 import { air } from './air'
-import { ornaments,specialties } from './seasons'
+import { landscaper,ornaments,specialties } from './seasons'
 import { season } from '../core/seasons'
 import { effects, milestones, plots, positions, rules, zones, type Effect } from '../config/farm'
 import { tools } from '../config/economy'
@@ -56,16 +56,19 @@ function shortcuts(p:Save,now:number){
     ${link('book',frame('life',15),t.album)}</div>`
 }
 
-export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=false) {
+export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=false,edit?:{slot:number;undo:boolean}) {
   const s=p.land,z=s.zone
   const count=buildingCount(p),next=milestones.find(n=>n>count)
   const areas=plots.flatMap(({zone},i)=>zone===z?[i]:[])
-  const guest=s.visit>=0?go('visit',frame('life',s.visit)+t.event):''
+  const guest=s.visit>=0?go('visit',frame('life',s.visit)+'<span>'+t.event+'</span>'):''
+  const title=edit?
+    roundButton('yard-map',3,t.close)+`<h2>${season(now).name} · Украшения</h2><b>${t.cozy} ${comfort(p)}</b>`:
+    roundButton('home',3,t.home)+wallet(p)+roundButton('shop',2,words.shop)
   const notice=message&&!overlay?`<span class="toast zone-note" role="status">${message}</span>`:''
   return `<div class="vista" style="filter:${season(now).tone};background-image:url(${backdrop(z)})"></div>${air(z)}
-    <header>${roundButton('home',3,t.home)}${wallet(p)}${roundButton('shop',2,words.shop)}</header>
+    <header>${title}</header>
     <div class="zoneTitle">${go('zone-'+((z+zones.length-1)%zones.length),'‹')}${go('regions',`<span>${t.zone[z]}</span>${notice}`)}${go('zone-'+((z+1)%zones.length),'›')}</div>
-    <div class="land">${ornaments(p)}${areas.map((i,j)=>{
+    <div class="land sites-${areas.length}">${ornaments(p,edit?.slot)}${areas.map((i,j)=>{
       const {stage,work,canBuild,cost}=plotInfo(p,i,now)
       const [x,y]=positions[areas.length-2][j]
       const a=species.findIndex(v=>v.site===i)
@@ -77,16 +80,16 @@ export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=
       const price=cost?gem(10)+cost:t.free
       const sign=t.building[i]+(!work&&stage?' · '+stage+(canBuild?' ↑':''):'')
       const bucket=i===1&&completed.includes(i)?frame('worksite',3,2,2,'bucket'):''
-      return `<div class="site ${work?'building-now':stage?'built':'empty'}" style="left:${x}%;top:${y}%">
+      return `<div ${edit?'inert':''} class="site ${work?'building-now':stage?'built':'empty'}" style="left:${x}%;top:${y}%">
         <button class="property" data-do="yard-plot-${i}" aria-label="${sign}${work?' · Стройка':!stage?cost?' · '+cost+' монет':' · '+t.free:''}">${ground}${building}${bucket}
           ${work?timer(work.end,work.start,now):''}
-          <b>${sign}${!work&&!stage?`<span>${price}</span>`:''}</b></button>${petIcon}</div>`
+          <b>${sign.replace('Кухня-коптильня','Кухня')}${!work&&!stage?`<span>${price}</span>`:''}</b></button>${petIcon}</div>`
     }).join('')}${Array.from({length:Math.min(7,comfort(p))},(_,i)=>
       `<i class="firefly" style="left:${8+(i*37)%85}%;top:${22+(i*23)%48}%;animation-delay:-${i}s">${frame('life',i%2?10:9)}</i>`).join('')}</div>
-    <footer>${guest}
+    ${edit?landscaper(p,now,edit.slot,edit.undo):`<footer>${guest}
       ${shortcuts(p,now)}
       <div class="shortcuts">${button('prepare',t.play+' · '+p.level)}
-      ${go('summary',t.cozy+' '+comfort(p)+(next?' · '+count+'/'+next:''))}</div></footer>
+      ${go('summary',t.cozy+' '+comfort(p)+(next?' · '+count+'/'+next:''))}</div></footer>`}
     ${message&&overlay?`<div class="toast" role="status">${message}</div>`:''}`
 }
 export function regions(p:Save) {
@@ -103,7 +106,7 @@ export function regions(p:Save) {
   }).join('')
 }
 export function summary(p:Save) {
-  return go('decorate-0','Украсить зону',false,'green')+`<h3>${t.workers} · ${p.land.work.length}/${crews(p)}</h3><p>${bonusLineForFarm(p)}</p>`+
+  return go('decorate-0','Украсить зону',false,'green')+`<small>Выбери место и предмет. Каждое украшение даёт +1 к уюту. Можно переставлять бесплатно.</small><h3>${t.workers} · ${p.land.work.length}/${crews(p)}</h3><p>${bonusLineForFarm(p)}</p>`+
     plots.map(({effect:k},i)=>p.farm[i]?`<small>${t.building[i]} · ${effect(k,p.farm[i])}</small>`:'').join('')
 }
 const bonusLineForFarm=(p:Save)=>p.land.turn?t.boost:t.help
