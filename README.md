@@ -1,6 +1,6 @@
 # Jevels Dree · Яблоневый ручей
 
-[**Открыть игру**](https://vmitin9302-ctrl.github.io/jevelsdreegame/) · [Снимки, видео и FAQ](https://vmitin9302-ctrl.github.io/jevelsdreegame/about/) · [Отчёт 1.5](docs/REPORT-1.5.md) · [Отчёт 1.4](docs/REPORT-1.4.md) · [Отчёт 1.3](docs/REPORT-1.3.md) · [Аудит 1.2](docs/AUDIT.md) · [Выпуски](https://github.com/vmitin9302-ctrl/jevelsdreegame/releases) · [История изменений](CHANGELOG.md) · [Сборки](https://github.com/vmitin9302-ctrl/jevelsdreegame/actions/workflows/pages.yml)
+[**Открыть игру**](https://vmitin9302-ctrl.github.io/jevelsdreegame/) · [Снимки, видео и FAQ](https://vmitin9302-ctrl.github.io/jevelsdreegame/about/) · [Отчёт 1.6](docs/REPORT-1.6.md) · [Отчёт 1.5](docs/REPORT-1.5.md) · [Отчёт 1.4](docs/REPORT-1.4.md) · [Отчёт 1.3](docs/REPORT-1.3.md) · [Аудит 1.2](docs/AUDIT.md) · [Выпуски](https://github.com/vmitin9302-ctrl/jevelsdreegame/releases) · [История изменений](CHANGELOG.md) · [Сборки](https://github.com/vmitin9302-ctrl/jevelsdreegame/actions/workflows/pages.yml)
 
 ![Мира и Искра в долине Яблоневого ручья](public/about/cover.webp)
 
@@ -9,7 +9,19 @@
 <p>
   <img src="docs/screenshots/menu.webp" width="31%" alt="Мира и Искра в главном меню">
   <img src="docs/screenshots/field20.webp" width="31%" alt="Встреча с хранителем">
-  <img src="docs/screenshots/valley.webp" width="31%" alt="Ферма с питомцами">
+  <img src="docs/screenshots/v16/homestead.webp" width="31%" alt="Ферма с питомцами">
+</p>
+
+## Свой огород в версии 1.6
+
+После пятой победы откройте «Ферма» → «Посевы». Коснитесь грядки и выберите семена. Чтобы посадить одну культуру на всех пустых грядках, сначала нажмите «Засеять все свободные». Готовые растения можно собрать и тут же посадить снова. То, что не помещается в амбар, останется на грядках.
+
+Чтобы обустроить двор, откройте «Уют» → «Украсить зону». Выберите место и коснитесь фонаря, дорожки или другого предмета. Для перестановки можно коснуться уже установленного украшения. Пока редактор открыт, кнопка «Отменить» возвращает предыдущую расстановку.
+
+<p>
+  <img src="docs/screenshots/v16/ten390.webp" width="31%" alt="Зрелый урожай на шести грядках">
+  <img src="docs/screenshots/v16/studio390.webp" width="31%" alt="Выбор места для украшений прямо на карте">
+  <img src="docs/screenshots/v16/regions.webp" width="31%" alt="Семь участков фермы">
 </p>
 
 ## Что изменилось в 1.5
