@@ -54,8 +54,10 @@ export function stable(p:Save,now:number) {
   return pad(go('feedall',t.mass)+go('takeall',t.all))+
     grid(species.map((s,i)=>{
       const pet=p.land.pets[i]
-      return hasPet(p,i)?go('pet-'+i,portrait(s.first+pet.breed)+(pet.name||t.names[i])):
-        go('plot-'+s.site,icon(7)+t.building[s.site])
+      if(!hasPet(p,i))return go('plot-'+s.site,icon(7)+t.building[s.site])
+      const ready=cycles(pet.end,pet.delay,now)
+      const status=ready?t.ready:pet.end?`<span data-until="${pet.end}">${time(pet.end-now)}</span>`:t.feed
+      return go('pet-'+i,portrait(s.first+pet.breed)+`<span>${pet.name||t.names[i]}<br>${status}</span>`,false,ready?'green':'wood')
     }).join(''))+go('fair',t.feast)+`<small>${fairReady(p,now)?t.fairNote:t.fairWait}</small>`
 }
 export function friend(p:Save,i:number,now:number,motion:string) {

@@ -1,10 +1,18 @@
 .vista { position:absolute; inset:0; background:center / cover; z-index:-1 }
+.farm.screen { animation:none }
 .farm .land { inset:0; pointer-events:none }
 .farm .site { position:absolute; translate:-50% -50%; width:min(40cqw,21cqh); aspect-ratio:1; pointer-events:auto }
 .property,.building,.look,.animal,.torso,.face,.wear { display:block; aspect-ratio:1; position:relative; width:100% }
 .sprite { display:inline-block; width:1.6em; height:1.6em; vertical-align:middle; background-repeat:no-repeat; flex-shrink:0; pointer-events:none }
 .building>.sprite,.torso>.sprite,.face>.sprite,.wear>.sprite,.action-fx>.sprite { width:100%; height:100% }
 .building { scale:var(--stage); transform-origin:50% 92%; filter:drop-shadow(0 3px 3px #35221566) }
+.grounds { position:absolute; left:-8%; top:18%; width:116%; height:86%; pointer-events:none }
+.property>.building,.property>.scaffold,.facade .building { translate:0 -10% }
+.property>.scaffold { position:relative }
+.facade { display:flex; align-items:center; justify-content:center; width:100%; gap:1cqw }
+.facade .look { width:min(31cqw,16cqh) }
+.facade .look:only-child { width:min(39cqw,19cqh) }
+.facade b { font-size:6cqw }
 .property>.lot,.property>.scaffold { width:86%; height:86%; margin-top:-3%; filter:drop-shadow(0 2px 2px #43230c88) }
 .farm .empty .property>b { height:32%; flex-direction:column; gap:0; line-height:1.05; background-position-y:100% }
 .farm .empty .property>b span { font-size:3.1cqw; color:#ffed91 }
@@ -13,8 +21,20 @@
 .property>.bucket { position:absolute; width:28%; height:28%; top:27%; left:36%; animation:draw-water 1.6s both }
 @keyframes draw-water { 0%,100% { opacity:0 } 42% { translate:0 75%; opacity:1 } 76% { translate:0 -12%; opacity:1 } }
 .calm .property>.bucket { animation:none }
-.folio .btn.area { width:100%; padding:2cqw; white-space:normal; line-height:1.1 }
-.folio .area small { display:block; padding-top:.7cqw; font-size:3.45cqw }
+.folio:has(.area) { padding-block:1.4cqw; gap:1.5cqw }
+.folio:has(.area) h2 { font-size:6.6cqw }
+.folio .btn.area { font-size:4.35cqw; width:100%; padding:1.5cqw 4cqw 1.5cqw 3cqw; white-space:normal; line-height:1.08; justify-content:flex-start; text-align:left }
+.landscape>.building { width:80%; margin:-2.5cqw auto 0 }
+.folio .landscape {
+  width:16cqw; height:10cqw; flex:none; border:.5cqw solid #efc35b; border-radius:3cqw;
+  background:center 39% / cover; box-shadow:0 2px 3px #301706a8
+}
+#app .farm .folio .area:disabled { filter:saturate(.45) }
+.area:disabled .landscape { filter:brightness(.65) }
+.folio .area small { display:block; padding-top:.2cqw; font-size:3.22cqw; color:#ffedb3 }
+@media (max-height:649px) {
+  .folio:has(.area) { padding-block:.8cqw; gap:1cqw }
+}
 .property>b,.timer,.farm .toast,.flash {
   color:#fff7da; text-shadow:0 2px 1px #442310; background:url('/assets/art/buttons.webp') center 20%/100% 600% no-repeat;
   display:flex; align-items:center; justify-content:center; gap:1cqw
@@ -39,8 +59,10 @@
 .farm footer>.btn { position:absolute; top:44%; left:32%; width:36cqw; min-height:12cqw; font-size:4cqw; z-index:3 }
 .farm footer>.btn .sprite { width:8cqw; height:8cqw; animation:bob 3s infinite }
 .dock,.tilelist { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.2cqw }
-.dock .btn { width:100%; font-size:3.75cqw; gap:.65cqw; min-height:max(44px,12cqw) }
-.dock .sprite,.dock .icon { width:6.4cqw; height:6.4cqw }
+.farm footer .dock .btn { width:100%; font-size:3.8cqw; padding-right:.6cqw; gap:.2cqw; line-height:1.05; min-height:max(44px,12cqw) }
+.dock .sprite,.dock .icon { width:7.6cqw; height:7.6cqw; filter:drop-shadow(0 2px 1px #3c190b8a) }
+.dock small { display:block; color:#fff0a7; font:900 2.85cqw/1.08 'Nunito Variable',sans-serif }
+.dock .green>.sprite,.dock .green>.icon { animation:bob 2.8s ease-in-out infinite }
 .farm .toast,.flash { z-index:8; top:14%; min-height:14cqw; padding:2cqw 5cqw; pointer-events:none; gap:1em; font-size:3.7cqw; animation:toast 2.25s both }
 .farm>.toast { top:max(.45cqh,env(safe-area-inset-top)); width:94cqw; min-height:6cqh; height:auto; padding:1cqw 6cqw; font-size:3.3cqw; line-height:1.08; animation:expire 2.4s step-end both }
 .zoneTitle [data-do=yard-regions] { position:relative }
@@ -59,7 +81,6 @@
 .folio .pet-state>.btn { white-space:normal; padding-inline:5cqw }
 .folio:has(.pet-state)>h2 { font-size:6.6cqw }
 .folio .btn,.farm footer .btn,.pair .btn { min-height:max(44px,11.7cqw); font-size:4.75cqw; max-width:100% }
-.farm .dock .btn { width:100%; font-size:3.7cqw }
 .folio>.building,.folio>.look,.folio>.animal { width:min(43cqw,21cqh) }
 .folio article { padding-block:1cqw }
 .pair>.btn,.tilelist .btn { flex:1; width:100%; min-width:0; gap:.8cqw; font-size:4.1cqw; white-space:normal; padding:1.7cqw 3cqw; overflow-wrap:anywhere }
@@ -75,7 +96,7 @@
 .missing { color:#992a1d }
 .shadow { filter:brightness(.25) }
 .sheet input,.sheet textarea { font:inherit; max-width:100%; background:#fff6db; padding:.5em; border:2px solid #b78b45; color:#4d2e1c; border-radius:12px }
-.critter { position:absolute; right:-9%; bottom:7%; width:43%; aspect-ratio:1; filter:drop-shadow(0 1px 1px #34282055) }
+.critter { position:absolute; right:-9%; bottom:18%; width:42%; aspect-ratio:1; filter:drop-shadow(0 1px 1px #34282055) }
 .critter>.sprite,.critter>.icon { position:absolute; right:-5%; top:-15%; animation:bob 2s infinite }
 .roam .torso { animation:stroll 5s infinite alternate }
 @keyframes stroll { from { translate:-9% 0 } to { translate:9% 0 } }

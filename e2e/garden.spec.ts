@@ -1,6 +1,7 @@
 import { test,expect,type Page } from '@playwright/test'
 import { pack } from '../src/core/archive'
 import { initial,type Save } from '../src/core/save'
+import { feed } from '../src/core/pets'
 import { plant } from '../src/core/products'
 import { rules } from '../src/config/farm'
 
@@ -87,4 +88,71 @@ test('F1 · урожай на малом и высоком экране',async({
     expect(box[0],name).toBeLessThanOrEqual(box[1]+1)
     expect(box[2],name).toBeLessThanOrEqual(box[3]+1)
   }
+})
+
+test('F2 · с карты видно, что уже можно собрать или сдать',async({page},info)=>{
+  await page.setViewportSize({width:390,height:844})
+  await start(page,p=>{
+    p.farm[1]=3
+    p.farm[5]=2
+    p.coins=900
+    feed(p,0,now-180000)
+    p.land.supply[0]++
+    plant(p,0,0,now)
+    plant(p,1,2,now)
+  })
+  const dock=page.locator('.dock')
+  await expect(dock.locator('[data-do=yard-beds]')).toContainText('30с')
+  await expect(dock.locator('[data-do=yard-animals]')).toContainText('Готово · 1')
+  await expect(dock.locator('[data-do=yard-orders]')).toContainText('Готово · 1')
+  await expect(page.locator('.site .grounds')).toHaveCount(4)
+  await page.clock.setFixedTime(now+60000)
+  await expect(dock.locator('[data-do=yard-beds]')).toContainText('Готово · 2')
+  await page.waitForTimeout(2500)
+  await page.screenshot({path:info.outputPath('homestead.png')})
+  for(const [width,height] of [[320,568],[360,640],[430,932]]){
+    await page.setViewportSize({width,height})
+    const conflicts=await page.locator('.site').evaluateAll(sites=>sites.filter(site=>{
+      const pet=site.querySelector('.critter')?.getBoundingClientRect()
+      const sign=site.querySelector('.property>b')!.getBoundingClientRect()
+      return pet&&pet.bottom>sign.top+1||sign.bottom>document.querySelector('.dock')!.getBoundingClientRect().top
+    }).length)
+    expect(conflicts,'двор '+width).toBe(0)
+    if(width===360)await page.screenshot({path:info.outputPath('yard360.png')})
+  }
+  await act(page,'yard-animals')
+  await expect(page.locator('.folio [data-do=yard-pet-0]')).toContainText('Готово')
+  await act(page,'yard-takeall')
+  await act(page,'yard-map')
+  await expect(dock.locator('[data-do=yard-animals]')).not.toContainText('Готово')
+  await act(page,'yard-orders')
+  await act(page,'yard-give-0')
+  expect((await state(page)).land.delivered).toBe(1)
+  const available=await page.locator('.folio [data-do^=yard-give-]:enabled').count()
+  await act(page,'yard-map')
+  await expect(dock.locator('[data-do=yard-orders]')).toHaveText('Заказы'+(available?'Готово · '+available:''))
+})
+
+test('F2 · выбор участка, сравнение ступеней и новые грядки после стройки',async({page},info)=>{
+  await page.setViewportSize({width:360,height:640})
+  await start(page,p=>{p.farm[6]=1;p.coins=500})
+  await act(page,'yard-regions')
+  const sheet=page.locator('.folio')
+  await expect(sheet.locator('.landscape')).toHaveCount(7)
+  await expect(sheet.locator('.area.green')).toContainText('Вы здесь')
+  await page.waitForTimeout(420)
+  await page.screenshot({path:info.outputPath('regions.png')})
+  await sheet.locator('[data-do=yard-zone-1]').click()
+  await act(page,'yard-plot-6')
+  await expect(sheet.locator('.facade .look')).toHaveCount(2)
+  await expect(sheet).toContainText('Грядки · 4 → 6')
+  await page.waitForTimeout(410)
+  await page.screenshot({path:info.outputPath('upgrade.png')})
+  await act(page,'yard-build-6')
+  await expect(page.locator('.building-now .grounds')).toBeVisible()
+  await page.clock.setFixedTime(now+780000)
+  await expect(page.locator('.building-now')).toHaveCount(0)
+  await act(page,'yard-beds')
+  await expect(page.locator('.phase-0')).toHaveCount(6)
+  expect((await state(page)).farm[6]).toBe(2)
 })

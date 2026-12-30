@@ -9,9 +9,9 @@ import { type bonuses, buildingCount, plotInfo, comfort, crews, hasPet, openZone
 import { stars,type Save } from '../core/save'
 import { ru as t, words, toolNames } from '../content/ru'
 import { button, gem, icon, roundButton, wallet } from './components'
-import { frame, go, pad, petArt, picture, product, time, timer } from './farmArt'
-import { orders } from '../config/farmGoods'
-import { day,exchangeGoods } from '../core/products'
+import { frame, go, pad, petArt, portrait, picture, product, time, timer } from './farmArt'
+import { orders,plants } from '../config/farmGoods'
+import { bedCount,capacity,day,exchangeGoods,orderRewards,total } from '../core/products'
 
 export function bonusLine(b:ReturnType<typeof bonuses>,order=0) {
   return [
@@ -24,18 +24,43 @@ export function bonusLine(b:ReturnType<typeof bonuses>,order=0) {
 }
 function effect(k:Effect,rank:number) {
   const v=effects[k][rank-1]
-  if(k==='mix'||k==='hammer'||k==='extra') return `${t.bonus[k]} · ${v===1?t.daily:t.toolCycle+' '+v}`
+  if(k==='mix'||k==='hammer'||k==='extra') return `${t.bonus[k]} · ${v===1?t.daily:t.toolCycle+' '+v+' поляны'}`
   return t.bonus[k]+' +'+v+(['percent','discount','growth','yield','speed'].includes(k)?'%':'')
 }
 export const backdrop=(z:number)=>'./assets/art/'+(z?'place'+(z-1):'meadow')+'.webp'
+const grounds=(rank:number,work=false)=>frame('homestead',work?3:rank-1,2,2,'grounds')
+
+function shortcuts(p:Save,now:number){
+  const s=p.land
+  const ready=(ends:number[])=>{
+    const count=ends.filter(end=>end>0&&end<=now).length
+    const first=Math.min(...ends.filter(end=>end>now))
+    if(count)return count
+    return isFinite(first)?`<span data-until="${first}">${time(first-now)}</span>`:''
+  }
+  const beds=ready(s.beds.slice(0,bedCount(p)).map(b=>b?.end??0))
+  const food=ready(s.pets.map((v,i)=>hasPet(p,i)?v.end:0))
+  const rare=orderRewards(p).rare
+  const tickets=p.level>rules.animalWin?s.orders.filter(id=>exchangeGoods(p,orders[id].needs,rare?[[23,1]]:[],false)).length:0
+  const link=(id:string,art:string,label:string,status:string|number='')=>{
+    const ready=typeof status==='number'&&status>0
+    const note=ready?t.ready+' · '+status:status
+    return go(id,art+`<span>${label}${note?`<small>${note}</small>`:''}</span>`,false,ready?'green':'wood')
+  }
+  return `<div class="dock">
+    ${link('beds',product(2),t.garden,beds)}
+    ${link('animals',portrait(s.pets[0].breed),t.pets,food)}
+    ${link('storage',frame('worksite',2,2,2),t.barn,total(p)+' / '+capacity(p))}
+    ${link('recipes',product(15),t.craft)}
+    ${link('orders',icon(6),t.orders,tickets)}
+    ${link('book',frame('life',15),t.album)}</div>`
+}
+
 export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=false) {
   const s=p.land,z=s.zone
   const count=buildingCount(p),next=milestones.find(n=>n>count)
   const areas=plots.flatMap(({zone},i)=>zone===z?[i]:[])
   const guest=s.visit>=0?go('visit',frame('life',s.visit)+t.event):''
-  const ticket=p.level>rules.animalWin&&s.orders.some(id=>exchangeGoods(p,orders[id].needs,[],false))
-  const beds=s.beds.some(b=>b&&b.end<=now)
-  const food=s.pets.some(pet=>pet.end&&pet.end<=now)
   const notice=message&&!overlay?`<span class="toast zone-note" role="status">${message}</span>`:''
   return `<div class="vista" style="filter:${season(now).tone};background-image:url(${backdrop(z)})"></div>${air(z)}
     <header>${roundButton('home',3,t.home)}${wallet(p)}${roundButton('shop',2,words.shop)}</header>
@@ -47,19 +72,19 @@ export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=
       const pet=s.pets[a]
       const petIcon=a>=0&&hasPet(p,a)?`<button data-do="yard-pet-${a}" class="critter ${a>6?'roam':''}" aria-label="${t.pet[a]}">
         ${petArt(p,a)}${pet.end&&pet.end<=now?gem(15):pet.request!==day(now)+1?frame('life',15):''}</button>`:''
+      const ground=stage||work?grounds(stage,!!work):''
       const building=work?frame('worksite',1,2,2,'scaffold'):stage?picture(i,stage,s.styles[i]):frame('worksite',0,2,2,'lot')
       const price=cost?gem(10)+cost:t.free
       const sign=t.building[i]+(!work&&stage?' · '+stage+(canBuild?' ↑':''):'')
       const bucket=i===1&&completed.includes(i)?frame('worksite',3,2,2,'bucket'):''
       return `<div class="site ${work?'building-now':stage?'built':'empty'}" style="left:${x}%;top:${y}%">
-        <button class="property" data-do="yard-plot-${i}" aria-label="${sign}${work?' · Стройка':!stage?cost?' · '+cost+' монет':' · '+t.free:''}">${building}${bucket}
+        <button class="property" data-do="yard-plot-${i}" aria-label="${sign}${work?' · Стройка':!stage?cost?' · '+cost+' монет':' · '+t.free:''}">${ground}${building}${bucket}
           ${work?timer(work.end,work.start,now):''}
           <b>${sign}${!work&&!stage?`<span>${price}</span>`:''}</b></button>${petIcon}</div>`
     }).join('')}${Array.from({length:Math.min(7,comfort(p))},(_,i)=>
       `<i class="firefly" style="left:${8+(i*37)%85}%;top:${22+(i*23)%48}%;animation-delay:-${i}s">${frame('life',i%2?10:9)}</i>`).join('')}</div>
     <footer>${guest}
-      <div class="dock">${go('beds',product(2)+t.garden+(beds?' !':''))}${go('animals',frame('life',7)+t.pets+(food?' !':''))}${go('storage',product(0)+t.barn)}
-        ${go('recipes',product(15)+t.craft)}${go('orders',icon(6)+t.orders+(ticket?' !':''))}${go('book',frame('life',15)+t.album)}</div>
+      ${shortcuts(p,now)}
       <div class="shortcuts">${button('prepare',t.play+' · '+p.level)}
       ${go('summary',t.cozy+' '+comfort(p)+(next?' · '+count+'/'+next:''))}</div></footer>
     ${message&&overlay?`<div class="toast" role="status">${message}</div>`:''}`
@@ -69,7 +94,12 @@ export function regions(p:Save) {
     const open=openZone(p,z)
     const count=stars(p),done=p.level-1
     const required=`${count>=need?'Звёзд хватает':'Звёзды '+count+' из '+need} · Поляны ${Math.min(done,n)} из ${n}`
-    return go('zone-'+z,`<span>${t.zone[z]}${open?'':`<small>${required}</small>`}</span>`,!open,'wood area')
+    const current=z===p.land.zone
+    const sites=plots.flatMap((plot,i)=>plot.zone===z?[p.farm[i]]:[])
+    const info=open?(current?'Вы здесь · ':'')+'Построено '+sites.filter(Boolean).length+' из '+sites.length:required
+    const landmark=[0,6,2,7,9,4,11][z]
+    const image=`<i class="landscape" style="background-image:url(${backdrop(z)})">${picture(landmark,2,0)}</i>`
+    return go('zone-'+z,`${image}<span>${t.zone[z]}<small>${info}</small></span>`,!open,(current?'green':'wood')+' area')
   }).join('')
 }
 export function summary(p:Save) {
@@ -87,7 +117,15 @@ export function detail(p:Save,i:number,now:number) {
     go('cancel-'+i,t.cancel+' +'+refund(work)):
     full?t.max:`<small>${time(delay)} · ${t.workers} ${p.land.work.length}/${crews(p)}</small>`+
     go('build-'+i,label+' '+(lesson?t.free:gem(10)+cost),!canBuild,'green')
-  return `${picture(i,rank,p.land.styles[i])}<h3>${t.stage} ${rank}/3 · ${effect(plot.effect,rank)}</h3>
+  const before=i===6?bedCount(p):i===3?capacity(p):0
+  const after=i===6?Math.min(rules.plotCount,before+plants.step):rules.baseSlots+effects.storage[rank-1]
+  const places=before?`<strong>${i===6?t.building[6]:t.barn} · ${before}${after>before?' → '+after:''}</strong>`:''
+  const need=work||full||canBuild?'':cost>p.coins?'Не хватает '+(cost-p.coins)+' монет':'Все бригады заняты'
+  const look=(n:number)=>`<div class="look">${grounds(n)}${picture(i,n,p.land.styles[i])}</div>`
+  const pair=stage&&!full?look(stage)+'<b>→</b>':''
+  return `<div class="facade">${pair}${look(rank)}</div>
+    <h3>${t.stage} ${rank}/3 · ${effect(plot.effect,rank)}</h3>${places}
+    ${need?`<small class="missing">${need}</small>`:''}${i===6?go('backbeds','К посевам'):''}
     ${lesson?`<p>${t.help}</p>`:''}${action}${specialties(p,i)}${stage?go('design-'+i+'-'+p.land.styles[i],t.design):''}
     ${a>=0&&hasPet(p,a)?go('pet-'+a,t.pet[a]):''}`
 }
