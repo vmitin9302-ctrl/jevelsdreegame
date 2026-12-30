@@ -26,11 +26,33 @@ async function audioSlice(response, range) {
   }})
 }
 
+// A media request can leave a 206 in the HTTP cache even for a fetch without
+// Range. Cache Storage only accepts a full response. Never save a fragment.
+async function wholeFile(key){
+  const response=await fetch(key,{cache:'no-cache'})
+  if(response.status!==206)return response
+  const range=response.headers.get('Content-Range')?.match(/^bytes 0-(\d+)\/(\d+)$/)
+  if(range&&Number(range[1])+1===Number(range[2])&&!response.headers.has('Content-Encoding')){
+    const bytes=await response.arrayBuffer()
+    if(bytes.byteLength===Number(range[2])){
+      const headers=new Headers(response.headers)
+      headers.delete('Content-Range')
+      headers.set('Content-Length',String(bytes.byteLength))
+      return new Response(bytes,{headers})
+    }
+  }
+  const url=new URL(key)
+  url.searchParams.set('full',build)
+  const full=await fetch(url,{cache:'no-store'})
+  if(full.status!==200)throw Error('Incomplete download')
+  return full
+}
+
 async function cached(key,request){
   const cache=await caches.open(current)
   let response=await cache.match(key,{ignoreVary:true})
   if(!response){
-    response=await fetch(key,{cache:'no-cache'})
+    response=await wholeFile(key)
     if(response.ok&&response.status===200){
       try { await cache.put(key,response.clone()) } catch { /* A full disk should not interrupt online play. */ }
     }
@@ -59,7 +81,7 @@ async function populate(port,download){
     async function fill(){
       while(list.length){
         const key=list.pop()
-        const response=await fetch(key,{cache:'no-cache'})
+        const response=await wholeFile(key)
         if(!response.ok||response.status!==200)throw Error('cache')
         await cache.put(key,response)
         port.postMessage({done:++done,total:catalog.size})
