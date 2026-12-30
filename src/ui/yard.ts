@@ -1,3 +1,6 @@
+import { crops,gather,sowEmpty } from '../core/harvest'
+import { planting,sendToBarn } from './garden'
+import './garden.css'
 import { animateActors } from './actors'
 import { constructionScene } from './village'
 import { nursery as careConfig } from '../config/nursery'
@@ -18,8 +21,8 @@ import { craft, deliver, pick, plant, sell } from '../core/products'
 import type { Save } from '../core/save'
 import { cue, petVoice } from './audio'
 import { farm, regions, detail, designs, summary } from './farm'
-import { button,gem } from './components'
-import { go, time, timer } from './farmArt'
+import { button,gem,spirit } from './components'
+import { frame, go, time, timer } from './farmArt'
 import * as panes from './barn'
 import './yard.css'
 
@@ -52,7 +55,7 @@ export function progress(p:Save,now:number,completed?:number[]) {
   return visitor?t.event:''
 }
 export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
-  let current='map',timeout=0,next=Infinity
+  let current='map',timeout=0,next=Infinity,returnToBeds=false
   function render(key:string,notice='',motion='idle') {
     const now=Date.now(),s=p.land
     const {name,i,j}=parse(key)
@@ -62,9 +65,28 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     const completed:number[]=[]
     const message=progress(p,now,completed)
     if(register(p,now)||syncOrders(p))save()
-    next=Math.min(...[...s.beds,...s.pets].map(b=>b&&b.end>now?b.end:Infinity))
+    const beds=name==='beds'
+    const changes=beds?crops(p,now).map(row=>row.next):s.beds.map(b=>b&&b.end>now?b.end:Infinity)
+    next=Math.min(...changes,...s.pets.map(pet=>pet.end>now?pet.end:Infinity))
     if(message) { save();cue('reward') }
     if(!hasFarm(p)&&!(i===0&&name==='plot'&&p.level>rules.lessonWin)) current='locked'
+    if(current===key&&(beds||name==='sow'||name==='sowall')){
+      const panel=root.querySelector<HTMLElement>('.garden-page .folio')
+      const html=planting(p,now,name,i)
+      const toast=notice||message
+      if(panel){
+        const active=(document.activeElement as HTMLElement)?.dataset.do
+        panel.innerHTML=html
+        panel.scrollTop=previous.name===name?scroll:0
+        if(active)panel.querySelector<HTMLElement>('[data-do="'+active+'"]')?.focus({preventScroll:true})
+        root.querySelector('.farm>.toast')?.remove()
+      }else{
+        screen(`<div class="overlay sheet garden-page"><div class="companions" aria-hidden="true">${frame('wonders',8)}${frame('wonders',14)}${spirit}</div><div class="folio">${html}</div></div>`,'farm')
+      }
+      if(toast)root.querySelector('.farm')!.insertAdjacentHTML('beforeend',`<div class="toast garden-note" role="status">${toast}</div>`)
+      tick()
+      return
+    }
     const petPanel=root.querySelector<HTMLElement>('.sheet .pet-state')
     if(name==='pet'&&current===key&&previous.name===name&&previous.i===i&&petPanel){
       const active=(document.activeElement as HTMLElement)?.dataset.do
@@ -85,7 +107,6 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       family:()=>['Питомник',nursery(p,i,now)],
       regions:()=>[t.plots,regions(p)],plot:()=>[t.building[i],detail(p,i,now)],
       summary:()=>[t.cozy,summary(p)],design:()=>[t.design,designs(p,i,j)],
-      beds:()=>[t.garden,panes.garden(p,now)],sow:()=>[t.plant,panes.sow(p,i,now)],
       recipes:()=>[t.craft,panes.kitchen(p)],storage:()=>[t.barn,panes.storage(p,now)],
       orders:()=>[t.orders,panes.ordersPanel(p)],animals:()=>[t.pets,panes.stable(p,now)],
       pet:()=>[t.pet[i],'<div class="pet-state">'+panes.friend(p,i,now,motion)+'</div>'],closet:()=>[t.hat,panes.closet(p,i)],
@@ -103,7 +124,8 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     const view=views[parse(current).name]
     if(view) {
       const [title,html]=view()
-      overlay=`<div class="overlay sheet"><div class="folio"><h2>${title}</h2>${html}</div>${hasFarm(p)?go('map',t.close):button('home',t.home)}</div>`
+      const close=returnToBeds&&name==='storage'?go('backbeds','К грядкам'):go('map',t.close)
+      overlay=`<div class="overlay sheet"><div class="folio"><h2>${title}</h2>${html}</div>${hasFarm(p)?close:button('home',t.home)}</div>`
     }
     screen(farm(p,now,notice||message,completed,!!overlay)+overlay,'farm',motion==='harvest'?'harvest':notice||message?'build':'idle')
     if(previous.name===name&&previous.i===i) root.querySelector('.folio')?.scrollTo(0,scroll)
@@ -116,6 +138,9 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
     if(!root.querySelector('.farm')) return
     const now=Date.now()
     let expired=now>=next||p.land.work.some(w=>w.end<=now)
+    root.querySelectorAll<HTMLElement>('[data-until]').forEach(el=>{
+      el.textContent=time(Number(el.dataset.until)-now)
+    })
     root.querySelectorAll<HTMLElement>('.timer').forEach(el=>{
       if(el.closest('[inert]'))return
       const end=Number(el.dataset.end),start=Number(el.dataset.since),ms=end-now
@@ -124,8 +149,8 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       if(ms<=0) expired=true
     })
     if(expired&&document.activeElement?.id!=='nickname') {
-      cue('timer')
-      render(current,now>=next?t.done:undefined)
+      if(current!=='beds'||crops(p,now).some(c=>c.amount&&c.bed&&c.bed.end<=now&&c.bed.end>=next))cue('timer')
+      render(current,now>=next&&current!=='beds'?t.done:undefined)
       return
     }
     timeout=window.setTimeout(tick,rules.ms)
@@ -138,14 +163,15 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       const changes=tools.flatMap(k=>p.inventory[k]===kit[k]?[]:[toolNames[k]+' +'+(p.inventory[k]-kit[k])])
       const money=p.coins===cash?'':(p.coins>cash?'+':'−')+Math.abs(p.coins-cash)+gem(10)
       const bonus=turn<s.turn?'+'+s.turn+' ход':''
-      const label=({sell:'Продано',pick:'Собрано',pickall:'Собрано',take:'Собрано',takeall:'Собрано',feed:'Кормление',
+      const label=({sell:'Продано',pick:'Собрано',pickall:'Собрано',resow:'Собрано и посажено',take:'Собрано',takeall:'Собрано',feed:'Кормление',
         feedall:'Кормление',make:'Готово',forge:'Готово',give:'Заказ сдан',charge:'Заказ сдан',want:'Угощение',replace:'Заказ заменён'} as Record<string,string>)[name]
       if(name==='plant'||name==='season'){
         const b=s.beds[i]!
         return `Посажено · ${t.product[b.crop]} · ${time(b.delay)}`
       }
       if(!label)return t.got
-      const goods=name==='give'||name==='charge'?'':products.length>2?'Видов продуктов · '+products.length:products.join(' · ')
+      const many=name==='pickall'||name==='resow'?'В амбар +'+s.supply.reduce((sum,v,k)=>sum+v-stock[k],0):'Видов продуктов · '+products.length
+      const goods=name==='give'||name==='charge'?'':products.length>2?many:products.join(' · ')
       return [label,goods,money,...changes,bonus].filter(Boolean).join(' · ')
     }
     const result=(ok:boolean,page:string,fail=t.enough,gesture='joy',success?:string)=>{
@@ -160,6 +186,7 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       render(page,ok?success??receipt():fail,ok?gesture:'idle')
     }
     const pet='pet-'+i
+    if(name!=='sell')returnToBeds=name==='barnspace'
     switch(name) {
       case 'invite':case 'bond':case 'pair':case 'grow':case 'learntrick':case 'walk':case 'guide':{
         const ok=tend(p,i,name,j,now)
@@ -168,6 +195,14 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       }
       case 'place':case 'remove':return result(arrange(p,i,name==='remove'?-1:j,now),'map')
       case 'spec':return result(specialize(p,i,j),'plot-'+i)
+      case 'barnspace':return render('storage')
+      case 'backbeds':return render('beds')
+      case 'plantall':case 'seasonall':{
+        const bonus=name==='seasonall'
+        const crop=bonus?season(now).crop:j
+        const n=sowEmpty(p,crop,now,bonus)
+        return result(!!n,'beds',t.locked,'build',`Посажено · ${t.product[crop]} · грядок ${n}`)
+      }
       case 'season':return result(plant(p,i,season(now).crop,now,true),'beds')
       case 'zone':
         if(!openZone(p,i)) return render('regions',t.need+' '+zones[i][0]+' '+t.stars+' · '+zones[i][1]+' '+t.level)
@@ -179,8 +214,12 @@ export function yard(root:HTMLElement,p:Save,save:()=>void,screen:Screen) {
       case 'rush':case 'cancel':return result(changeWork(p,i,now,name==='rush'),'map',t.locked,'build','')
       case 'apply':return result(redesign(p,i,j),'map')
       case 'plant':return result(plant(p,i,j,now),'beds')
-      case 'pick':return result(pick(p,i,now),'beds',t.full,'harvest')
-      case 'pickall':return result(s.beds.map((_,k)=>pick(p,k,now)).some(Boolean),'beds',t.already,'harvest')
+      case 'pick':case 'pickall':case 'resow':{
+        const before=s.beds.slice()
+        const ok=name==='pick'?pick(p,i,now):!!gather(p,now,name==='resow')
+        if(ok)sendToBarn(root,before,p)
+        return result(ok,'beds',t.full,'harvest')
+      }
       case 'forge':return result(forge(p,i),'recipes')
       case 'make':return result(craft(p,i),'recipes')
       case 'sell':return result(sell(p,i,now),'storage')

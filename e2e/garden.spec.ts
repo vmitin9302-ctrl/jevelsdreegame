@@ -1,0 +1,90 @@
+import { test,expect,type Page } from '@playwright/test'
+import { pack } from '../src/core/archive'
+import { initial,type Save } from '../src/core/save'
+import { plant } from '../src/core/products'
+import { rules } from '../src/config/farm'
+
+const now=Date.UTC(2026,11,29,9)
+const act=(page:Page,id:string)=>page.locator('[data-do="'+id+'"]').first().click()
+const state=(page:Page)=>page.evaluate(()=>JSON.parse(localStorage.getItem('jevels.dree')!) as Save)
+async function start(page:Page,setup:(p:Save)=>void){
+  const p=initial()
+  p.intro=true;p.level=23;p.land.free=false;p.land.adopted=true
+  p.farm[0]=2;p.farm[1]=p.farm[3]=p.farm[5]=1
+  for(let n=1;n<p.level;n++)p.stars[n]=2
+  setup(p)
+  await page.clock.setFixedTime(now)
+  await page.addInitScript(v=>{if(!localStorage.getItem('jevels.dree'))localStorage.setItem('jevels.dree',v)},pack(p))
+  await page.goto('./')
+  await act(page,'farm')
+}
+
+test('F1 · рост и повторная посадка с сохранением',async({page},info)=>{
+  await page.setViewportSize({width:360,height:640})
+  await start(page,()=>{})
+  await act(page,'yard-beds')
+  const shell=await page.locator('.garden-page').elementHandle()
+  await expect(page.locator('.phase-0')).toHaveCount(2)
+  await page.screenshot({path:info.outputPath('empty.png')})
+  await act(page,'yard-sow-0')
+  await act(page,'yard-sowall-0')
+  await page.screenshot({path:info.outputPath('picker.png')})
+  await act(page,'yard-plantall-0-0')
+  await expect(page.locator('.phase-1')).toHaveCount(2)
+  await page.clock.setFixedTime(now+10000)
+  await expect(page.locator('.phase-2')).toHaveCount(2)
+  await page.screenshot({path:info.outputPath('growing.png')})
+  await page.clock.setFixedTime(now+30000)
+  await expect(page.locator('[data-do=yard-pickall]')).toContainText('6')
+  await page.clock.setFixedTime(now+60000)
+  await expect(page.locator('[data-do=yard-pickall]')).toContainText('12')
+  await page.waitForTimeout(500)
+  await page.screenshot({path:info.outputPath('ripe.png')})
+  await act(page,'yard-resow')
+  expect(await shell!.evaluate(el=>el.isConnected)).toBe(true)
+  const saved=await state(page)
+  expect(saved.land.supply[0]).toBe(15)
+  expect(saved.land.harvests).toBe(2)
+  expect(saved.land.beds[0]?.end).toBe(now+90000)
+  await page.reload()
+  await act(page,'farm');await act(page,'yard-beds')
+  await expect(page.locator('.phase-1')).toHaveCount(2)
+  expect((await state(page)).land.supply).toEqual(saved.land.supply)
+})
+
+test('F1 · шесть грядок, полный амбар и возврат после продажи',async({page})=>{
+  await page.setViewportSize({width:360,height:640})
+  await start(page,p=>{
+    p.farm[6]=2
+    for(let i=0;i<6;i++)plant(p,i,[0,2,3,4,5,6][i],now-200000)
+    p.land.supply[0]+=rules.baseSlots+20-12
+  })
+  await act(page,'yard-beds')
+  await expect(page.locator('.phase-3')).toHaveCount(6)
+  await expect(page.locator('[data-do=yard-pick-0]')).toBeDisabled()
+  await expect(page.locator('.crop-actions')).toContainText('Освободить место')
+  await act(page,'yard-barnspace')
+  for(let i=0;i<6;i++)await act(page,'yard-sell-0')
+  await act(page,'yard-backbeds')
+  await act(page,'yard-pickall')
+  expect((await state(page)).land.harvests).toBe(1)
+  await expect(page.locator('.phase-0')).toHaveCount(1)
+  await expect(page.locator('.phase-3')).toHaveCount(5)
+})
+
+test('F1 · урожай на малом и высоком экране',async({page},info)=>{
+  await start(page,p=>{
+    p.farm[6]=2
+    for(let i=0;i<6;i++)plant(p,i,[0,2,3,4,5,6][i],now-200000)
+  })
+  await act(page,'yard-beds')
+  for(const [width,height] of [[320,568],[360,640],[390,844],[430,932],[1366,768]]){
+    await page.setViewportSize({width,height})
+    await page.waitForTimeout(530)
+    const name='ten'+width
+    if(width===360||width===390)await page.screenshot({path:info.outputPath(name+'.png')})
+    const box=await page.locator('.garden-page .folio').evaluate(el=>[el.scrollHeight,el.clientHeight,el.scrollWidth,el.clientWidth])
+    expect(box[0],name).toBeLessThanOrEqual(box[1]+1)
+    expect(box[2],name).toBeLessThanOrEqual(box[3]+1)
+  }
+})

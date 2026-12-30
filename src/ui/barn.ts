@@ -1,16 +1,15 @@
 import { rareAlbum } from './nursery'
-import { season } from '../core/seasons'
 import { seasons } from '../config/seasons'
 import { forgeCards,recipeGuide,materials } from './market'
 import { accessories } from '../config/accessories'
 import { animalRules, species } from '../config/breeds'
 import { rules } from '../config/farm'
-import { delivery,orders, recipes, seeds } from '../config/farmGoods'
+import { delivery,orders, recipes } from '../config/farmGoods'
 import { bonding, guestNeeds } from '../config/friendship'
 import { ru as t,toolNames } from '../content/ru'
 import { hasPet } from '../core/farm'
 import { feedItem,breedCount, fairReady, hearts, mood, production, trait } from '../core/pets'
-import { growthTime,yieldCount,salePrice,orderRewards,bedCount, capacity, cycles, day, total, exchangeGoods } from '../core/products'
+import { salePrice,orderRewards, capacity, cycles, day, total, exchangeGoods } from '../core/products'
 import type { Save } from '../core/save'
 import { gem, icon } from './components'
 import { frame, go, pad, petArt, portrait, product, time, timer } from './farmArt'
@@ -18,18 +17,6 @@ import { frame, go, pad, petArt, portrait, product, time, timer } from './farmAr
 const grid=(s:string)=>`<div class="tilelist">${s}</div>`
 const used=(p:Save)=>`<small>${t.barn} · ${total(p)} / ${capacity(p)}</small>`
 
-export function garden(p:Save,now:number) {
-  return used(p)+grid(p.land.beds.slice(0,bedCount(p)).map((b,i)=>{
-    if(!b) return go('sow-'+i,frame('life',11)+t.plant)
-    const amount=yieldCount(p,i,now)
-    return go('pick-'+i,product(b.crop)+(amount?t.gather+' ×'+amount:timer(b.end,b.end-b.delay,now)),now<b.end)
-  }).join(''))+go('pickall',t.all)+`<small>${t.rows}</small>`
-}
-export function sow(p:Save,i:number,now:number) {
-  const s=season(now)
-  return '<small>Посадка бесплатна</small>'+go('season-'+i,product(s.crop)+s.label+' +'+seasons.bonus+' · '+time(growthTime(p,s.crop)),false,'green')+
-    grid(seeds.map((_,j)=>go('plant-'+i+'-'+j,product(j)+`<span>${t.product[j]}<br>${time(growthTime(p,j))}</span>`)).join(''))
-}
 export function storage(p:Save,now:number) {
   const left=delivery.coinLimit-(p.land.soldDay===day(now)?p.land.sales:0)
   return used(p)+`<small>Сегодня можно выручить ещё ${gem(10)} ${left}</small>`+
