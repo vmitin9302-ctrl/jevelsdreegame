@@ -1,3 +1,4 @@
+import { trails } from '../core/stroll'
 import { air } from './air'
 import { landscaper,ornaments,specialties } from './seasons'
 import { season } from '../core/seasons'
@@ -60,6 +61,13 @@ export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=
   const s=p.land,z=s.zone
   const count=buildingCount(p),next=milestones.find(n=>n>count)
   const areas=plots.flatMap(({zone},i)=>zone===z?[i]:[])
+  const walkers=species.map(({site},a)=>{
+    if(plots[site].zone!==z||!hasPet(p,a))return ''
+    const pet=s.pets[a],[x,y]=trails[a][0]
+    const marker=pet.end&&pet.end<=now?gem(15):!pet.end&&pet.request!==day(now)+1?product(species[a].food):''
+    return `<button data-do="yard-pet-${a}" class="critter" aria-label="${pet.name||t.names[a]} · ${t.pet[a]}"
+      ${edit?'inert':overlay?'':'data-route'} style="transform:translate(${x}cqw,${y}cqh)">${petArt(p,a)}${marker}</button>`
+  }).join('')
   const guest=s.visit>=0?go('visit',frame('life',s.visit)+'<span>'+t.event+'</span>'):''
   const title=edit?
     roundButton('yard-map',3,t.close)+`<h2>${season(now).name} · Украшения</h2><b>${t.cozy} ${comfort(p)}</b>`:
@@ -71,10 +79,6 @@ export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=
     <div class="land sites-${areas.length}">${ornaments(p,edit?.slot)}${areas.map((i,j)=>{
       const {stage,work,canBuild,cost}=plotInfo(p,i,now)
       const [x,y]=positions[areas.length-2][j]
-      const a=species.findIndex(v=>v.site===i)
-      const pet=s.pets[a]
-      const petIcon=a>=0&&hasPet(p,a)?`<button data-do="yard-pet-${a}" class="critter ${a>6?'roam':''}" aria-label="${t.pet[a]}">
-        ${petArt(p,a)}${pet.end&&pet.end<=now?gem(15):pet.request!==day(now)+1?frame('life',15):''}</button>`:''
       const ground=stage||work?grounds(stage,!!work):''
       const building=work?frame('worksite',1,2,2,'scaffold'):stage?picture(i,stage,s.styles[i]):frame('worksite',0,2,2,'lot')
       const price=cost?gem(10)+cost:t.free
@@ -83,8 +87,8 @@ export function farm(p:Save,now:number,message='',completed:number[]=[],overlay=
       return `<div ${edit?'inert':''} class="site ${work?'building-now':stage?'built':'empty'}" style="left:${x}%;top:${y}%">
         <button class="property" data-do="yard-plot-${i}" aria-label="${sign}${work?' · Стройка':!stage?cost?' · '+cost+' монет':' · '+t.free:''}">${ground}${building}${bucket}
           ${work?timer(work.end,work.start,now):''}
-          <b>${sign.replace('Кухня-коптильня','Кухня')}${!work&&!stage?`<span>${price}</span>`:''}</b></button>${petIcon}</div>`
-    }).join('')}${Array.from({length:Math.min(7,comfort(p))},(_,i)=>
+          <b>${sign.replace('Кухня-коптильня','Кухня')}${!work&&!stage?`<span>${price}</span>`:''}</b></button></div>`
+    }).join('')}${walkers}${Array.from({length:Math.min(7,comfort(p))},(_,i)=>
       `<i class="firefly" style="left:${8+(i*37)%85}%;top:${22+(i*23)%48}%;animation-delay:-${i}s">${frame('life',i%2?10:9)}</i>`).join('')}</div>
     ${edit?landscaper(p,now,edit.slot,edit.undo):`<footer>${guest}
       ${shortcuts(p,now)}

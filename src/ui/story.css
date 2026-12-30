@@ -36,14 +36,14 @@
   white-space:nowrap; font:800 3.15cqw/1.1 Alegreya,serif
 }
 .swatches .sprite { width:9cqw; height:9cqw; filter:drop-shadow(0 2px 2px #39170b99) }
-.farm:has(.pos1,.sites-3) footer>[data-do=yard-visit] {
+.farm:has(.pos1,.sites-3,.critter) footer>[data-do=yard-visit] {
   top:max(17%,calc(max(1.8cqh,env(safe-area-inset-top)) + 12cqw + max(11cqw,44px) + 1.35cqh));
   width:16cqw; left:42%; min-height:max(44px,13cqw)
 }
-.farm:has(.pos1,.sites-3) footer>[data-do=yard-visit] span {
+.farm:has(.pos1,.sites-3,.critter) footer>[data-do=yard-visit] span {
   position:absolute; clip-path:inset(50%)
 }
-.farm:has(.pos1,.sites-3) footer>[data-do=yard-visit] .sprite { width:12cqw; height:12cqw }
+.farm:has(.pos1,.sites-3,.critter) footer>[data-do=yard-visit] .sprite { width:12cqw; height:12cqw }
 .courier .sprite { animation:deliver 1.4s ease-in-out }
 @keyframes deliver { 0% { transform:translate(-12cqw,9cqw) scale(.5) } 50% { transform:translate(5cqw,-8cqw) scale(2) } }
 .tool>.sprite { width:11cqw; height:11cqw }

@@ -25,6 +25,7 @@ import { button,gem,spirit } from './components'
 import { frame, go, time, timer } from './farmArt'
 import * as panes from './barn'
 import './yard.css'
+import './stroll.css'
 
 type Page={ name:string; i:number; j:number }
 type Screen=(html:string,css:string,motion?:'idle'|'build'|'harvest')=>void

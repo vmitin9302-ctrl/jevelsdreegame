@@ -2,6 +2,7 @@ import { cues, pose, type Clip } from '../core/rig/pose'
 import petClips from '../content/petClips.json'
 import clips from '../content/clips.json'
 import skeleton from '../content/rig.json'
+import { roaming } from './stroll'
 import { gem, icon } from './components'
 
 type Motion=keyof typeof clips
@@ -43,6 +44,7 @@ export function animateActors(root:HTMLElement,motion:Motion) {
   anchor.dataset.motion=motion
   const bones=[...root.querySelectorAll<HTMLElement>('[data-actor]')].flatMap(assemble)
   const animals=[...root.querySelectorAll<HTMLElement>('[data-gesture]')].map(node=>({
+    walk:node.parentElement?.hasAttribute('data-route')?roaming(node.parentElement,node):null,
     clip:petClips[node.dataset.gesture as keyof typeof petClips],face:node.querySelector<HTMLElement>('.face')!,
     torso:node.querySelector<HTMLElement>('.torso')!,speed:1+Number(node.dataset.pet)%5*0.09
   }))
@@ -61,6 +63,7 @@ export function animateActors(root:HTMLElement,motion:Motion) {
     }
     for (const pet of animals) {
       if(!pet.face.isConnected)continue
+      pet.walk?.(Math.min(64,elapsed-last))
       const t=elapsed*pet.speed
       const c=t<pet.clip.duration||pet.clip===petClips.sleep?pet.clip:petClips.idle
       for(const key of ['face','torso'] as const) {

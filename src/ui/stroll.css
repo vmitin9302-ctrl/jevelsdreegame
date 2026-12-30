@@ -1,0 +1,34 @@
+/* The front and back paws pivot under the painted belly, with opposite footfalls. */
+.animal { --pace:.46s; --ankle:68%; --split:47% }
+.animal:is([data-pet="0"],[data-pet="5"]) { --pace:.34s; --ankle:76%; --split:42% }
+.animal:is([data-pet="1"],[data-pet="2"]) { --pace:.59s; --ankle:66% }
+.animal:is([data-pet="7"],[data-pet="8"]) { --pace:.38s; --ankle:69%; --split:39% }
+.animal.right { scale:-1 1 }
+.paw { display:none; position:absolute; inset:0 }
+.paw>.sprite { width:100%; height:100% }
+.stride:not([data-pet="4"]) .torso>.sprite { clip-path:inset(0 0 calc(94% - var(--ankle)) 0) }
+.stride .paw { display:block; animation:footfall var(--pace) linear infinite }
+.stride .fore { clip-path:inset(var(--ankle) calc(100% - var(--split)) 0 0); transform-origin:27% var(--ankle) }
+.stride .hind { clip-path:inset(var(--ankle) 0 0 var(--split)); transform-origin:65% var(--ankle); animation-delay:calc(-.5 * var(--pace)) }
+.critter .animal { pointer-events:none; animation-iteration-count:1 }
+.critter[data-do=yard-pet-1] .animal { width:90% }
+.farm [data-do=yard-plot-12] .building { scale:calc(.90 * var(--stage)); translate:-4% -9% }
+.critter .animal.stride,.critter .animal.trick0 { animation:none }
+.stride>.torso { animation:tread calc(.5 * var(--pace)) ease-in-out infinite }
+.stride .face { animation:nod var(--pace) ease-in-out infinite }
+.critter .animal:not(.stride) .face { animation:sniff 2s ease-in-out }
+.critter [data-pet="0"]:not(.stride) .face,.critter [data-pet="5"]:not(.stride) .face { animation:peck 1.5s ease-in-out }
+.critter [data-pet="4"] .torso,.animal.stride[data-pet="4"] .torso { animation:hoverBee .53s ease-in-out infinite }
+.critter>.sprite,.critter>.icon { width:35%; height:35%; pointer-events:none }
+.critter:has(.stride)>.sprite { opacity:0 }
+.critter[data-do=yard-pet-1]>.sprite,.critter[data-do=yard-pet-1]>.icon { right:auto; left:-5%; top:0 }
+@keyframes footfall {
+  0%,100% { rotate:15deg }
+  48% { rotate:-14deg }
+  75% { rotate:0deg; translate:0 -6% }
+}
+@keyframes tread { 50% { translate:0 -4% } }
+@keyframes nod { 50% { rotate:5deg; translate:0 4% } }
+@keyframes sniff { 33%,68% { rotate:-9deg; translate:-5% 9% } 51% { rotate:-3deg; translate:-1% 5% } }
+@keyframes peck { 18%,53% { rotate:-23deg; translate:-7% 32% } 32%,74% { rotate:0deg; translate:0 0 } }
+@keyframes hoverBee { 50% { translate:0 -10%; rotate:4deg } }

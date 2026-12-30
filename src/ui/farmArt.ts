@@ -37,8 +37,10 @@ export function petArt(p:Save,i:number,gesture='idle',b=p.land.pets[i].breed) {
   }
   const prop=gesture==='brush'?frame('life',8):gesture==='play'?frame('life',6+species[i].toy):
     gesture==='eat'?product(species[i].food):gesture==='joy'?icon(11):''
+  const body=frame('pets'+Math.floor(f/4),f%4*2+1,2)
+  const legs=i===4?'':`<i class="paw fore">${body}</i><i class="paw hind">${body}</i>`
   return `<i class="animal ${gesture} trick${p.kennel.families[i].trick}" data-pet="${i}" data-gesture="${gesture}">
-    <i class="torso">${frame('pets'+Math.floor(f/4),f%4*2+1,2)}${wear(2)}
+    <i class="torso">${legs}${body}${wear(2)}
       <i class="face">${portrait(f)}${wear(0)}${wear(1)}</i>
     </i><i class="action-fx">${prop}</i></i>`
 }

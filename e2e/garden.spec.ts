@@ -113,9 +113,12 @@ test('F2 · с карты видно, что уже можно собрать и
   for(const [width,height] of [[320,568],[360,640],[430,932]]){
     await page.setViewportSize({width,height})
     const conflicts=await page.locator('.site').evaluateAll(sites=>sites.filter(site=>{
-      const pet=site.querySelector('.critter')?.getBoundingClientRect()
       const sign=site.querySelector('.property>b')!.getBoundingClientRect()
-      return pet&&pet.bottom>sign.top+1||sign.bottom>document.querySelector('.dock')!.getBoundingClientRect().top
+      const overlap=Array.from(document.querySelectorAll('.critter')).some(el=>{
+        const pet=el.getBoundingClientRect()
+        return pet.bottom>sign.top+1&&pet.top<sign.bottom&&pet.left<sign.right&&pet.right>sign.left
+      })
+      return overlap||sign.bottom>document.querySelector('.dock')!.getBoundingClientRect().top
     }).length)
     expect(conflicts,'двор '+width).toBe(0)
     if(width===360)await page.screenshot({path:info.outputPath('yard360.png')})
